@@ -1,0 +1,29 @@
+[
+  {
+    "label": "default",
+    "prefill_tok_s": "2181.95",
+    "decode_tok_s": "105.15",
+    "streamed": "2029",
+    "resident": "5732",
+    "dense_line": "every chunk runs 40 of 40 layers on the FP16 path.",
+    "fused_msg": false
+  },
+  {
+    "label": "fused-off",
+    "prefill_tok_s": "2210.69",
+    "decode_tok_s": "108.05",
+    "streamed": "2028",
+    "resident": "5733",
+    "dense_line": "every chunk runs 40 of 40 layers on the FP16 path.",
+    "fused_msg": false
+  },
+  {
+    "label": "default-2",
+    "prefill_tok_s": "2213.90",
+    "decode_tok_s": "106.83",
+    "streamed": "2010",
+    "resident": "5747",
+    "dense_line": "every chunk runs 40 of 40 layers on the FP16 path.",
+    "fused_msg": false
+  }
+]

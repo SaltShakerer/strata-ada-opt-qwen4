@@ -1,0 +1,158 @@
+cicb-server.patch
+=================
+Worker 3 (Qwen4-35B-A3B Ada campaign, swarm/phase2). Read swarm/phase2/CICB-BLUEPRINT.md sections 2.3, 2.4, 5.4.
+
+Target : control/serve/server.py
+Apply  : cd C:\Strata-Qwen4-Bench ; git apply -p1 swarm/patches/cicb-server.patch
+Status : verified with `git apply --check` and `git apply` against a pristine copy; the patched
+         file passes `python -c "import ast; ast.parse(...)"`.
+         NOT run against a live engine (Worker 1 owns the GPU).
+
+TEST IT ON A COPY FIRST - DO NOT EDIT THE PRODUCTION FILE
+--------------------------------------------------------
+  copy control\serve\server.py  %TEMP%\server.cicb.py
+  cd C:\Strata-Qwen4-Bench
+  python -c "import ast; ast.parse(open(r'%TEMP%\server.cicb.py',encoding='utf-8').read())"
+  set STRATA_CICB=1
+  python %TEMP%\server.cicb.py --config <your config>        # the copy, with its argv unchanged
+To revert nothing is needed: the production server.py was never touched.
+
+WHY
+---
+Today an admission holds self.ctl (server.py:1145) from BGEN to BADM, i.e. for the WHOLE prompt
+read (2530 -> 2587). A second request cannot be admitted until that read ends; gamma section 3
+measures the consequence (7 x 8K prompts, TTFT 3.07 -> 22.10 s, successive deltas = one prompt
+read, ratio 1.07).
+
+The engine ALREADY supports a resumable read: `BYIELD <slot>` (generate.cpp:21672) parks the
+part-read in a slot - copy_to_slot, which is a full GDN + PLE + QSA snapshot (:17449-17499) - and
+the request is re-sent; it continues from the slot with the same chunks, so nothing is re-read.
+The server already drives it (:2499-2513), but only to a waiter whose prompt is under half its
+own length (_shorter_waiting, :2283-2286, #656) and at most twice (YIELDS_MAX = 2, :2048).
+
+This patch widens that policy: under STRATA_CICB=1 any waiter is worth giving way to, and a long
+read may yield once per chunk (CICB_YIELDS_MAX, default 64).
+
+WHAT TO EXPECT - AND WHAT NOT TO
+--------------------------------
+The prize is a LATENCY statement, not a throughput one. Admission is still one read at a time on
+the engine, so a burst's total prefill work is unchanged; what changes is that request k's wait
+becomes O(chunks ahead) instead of O(prompts ahead). Do not claim a prefill throughput gain from
+this patch. gamma measured the bandwidth version of the idea (STRATA_COALESCE_PREFILL) as noise.
+
+Every yield costs one slot copy (~40-90 ms, the engine's own "copied in %.1f ms" line at :21695),
+so CICB_YIELDS_MAX exists: an unbounded yield count would make a long prompt slower than reading
+it in one hold.
+
+Every setting is OFF by default: with STRATA_CICB unset, _shorter_waiting and _yields_max return
+exactly what they returned before, byte for byte.
+
+SETTINGS
+--------
+  STRATA_CICB=1                 on (default 0 = today's behaviour)
+  STRATA_CICB_YIELDS_MAX=N      yields per request under CICB (default 64; YIELDS_MAX=2 applies when off)
+  STRATA_CICB_MIN_PROMPT=N      prompts shorter than this never yield (default 1024 tokens)
+
+REQUIREMENT
+-----------
+--prompt-cache > 0. give_way requires it (generate.cpp:21674); with --prompt-cache 0 the engine
+prints "BYIELD <slot> not taken" and the request reads on, so CICB silently degrades to #656 with
+no deadlock. This is worth asserting in a test (BLUEPRINT 5.4 case S2).
+
+ABORT / LEAK SAFETY (audited; no new state)
+-------------------------------------------
+  * engine, yield not taken: give_way sets bs[ys].cached = false (:21701) and returns false; the
+    caller's error path refills the lent slots (:22295-22309).
+  * engine, window fails at a boundary: batch_fatal + e, read_part returns false (:22110); the
+    caller emits DONE cancel.
+  * server, control lines not re-acquired after a yield: _take_control returns False -> return;
+    the finally (:2696-2760) releases ctl (:2722), frees `reserved` (:2740) and frees the slot at
+    BDONE or clears live/held (:2745-2757). No path leaks slot_busy / slot_claims.
+  * this patch adds `not cancel.is_set()` to both yield sites so a cancelled request never sends
+    a BYIELD a later request would have to drain.
+  * engine restart mid-yield: guarded by born / self.gen (:2510-2513), unchanged.
+
+ACCEPT (CICB-BLUEPRINT.md section 5.4)
+--------------------------------------
+  S1 STRATA_CICB=0 -> identical scheduling.  S2 --prompt-cache 0 -> completes, wall == S1.
+  S3 7 x 8K burst: TTFT spread O(chunk), total wall <= +2 %.
+  S4 cancel mid-yield -> next request must not hang; /metrics shows the slot freed.
+     "slot(s) N were marked busy with no request using them" (:2043) must never print.
+
+warning: in the working copy of 'control/serve/server.py', LF will be replaced by CRLF the next time Git touches it
+diff --git a/control/serve/server.py b/control/serve/server.py
+index 1091a01..4f6a15f 100644
+--- a/control/serve/server.py
++++ b/control/serve/server.py
+@@ -462,6 +462,29 @@ try:
+ except ValueError:
+     ADMIT_SHORT_FIRST = 0
+ ADMIT_MAX_WAIT_S = _timeout_env("STRATA_ADMIT_MAX_WAIT_S", 30.0) or 0.0
++# CICB (continuous batching, research; see swarm/phase2/CICB-BLUEPRINT.md): a prompt read gives the control lines
++# away at a chunk boundary to ANY waiting request, not only to one whose prompt is under half its length (#656's
++# rule, _shorter_waiting).  The engine parks the part read in a slot (BYIELD) and the request is sent again; the read
++# continues from the slot with the same chunks, so nothing is re-read (give_way, generate.cpp:21672).  Off by
++# default: STRATA_CICB=1 turns it on.  The prize is a latency statement, not a throughput one - admission stays one
++# read at a time, so a burst's total prefill work is unchanged; each request's wait becomes O(chunks ahead) instead
++# of O(prompts ahead).  Requires "--prompt-cache" > 0: with the cache off the engine declines every BYIELD and this
++# degrades to today's behaviour.
++try:
++    CICB = max(0, int(os.environ.get("STRATA_CICB") or 0))
++except ValueError:
++    CICB = 0
++# how often one request's read may give way under CICB (the engine has no limit of its own; every yield is one slot
++# copy, ~40-90 ms, so an unbounded count would make a long prompt slower than reading it in one hold).
++try:
++    CICB_YIELDS_MAX = max(0, int(os.environ.get("STRATA_CICB_YIELDS_MAX") or 64))
++except ValueError:
++    CICB_YIELDS_MAX = 64
++# a prompt at least this long is never made to give way (a short prompt's read is cheaper than its park).
++try:
++    CICB_MIN_PROMPT = max(0, int(os.environ.get("STRATA_CICB_MIN_PROMPT") or 1024))
++except ValueError:
++    CICB_MIN_PROMPT = 1024
+ 
+ 
+ VISION_READY_S = _timeout_env("STRATA_VISION_READY_S", 300.0)
+@@ -2280,9 +2303,18 @@ class StrataEngine:
+                                                     self.slot_used[b]))
+             return 0
+ 
++    def _yields_max(self) -> int:
++        """How often one request's prompt read may give way: YIELDS_MAX (#656), or STRATA_CICB_YIELDS_MAX under CICB
++        (a long read yields at every chunk rather than a whole prompt being one lock hold)."""
++        return CICB_YIELDS_MAX if CICB else self.YIELDS_MAX
++
+     def _shorter_waiting(self, plen: int) -> bool:
+-        """#656: someone waits for the control lines with a prompt under half this one's: worth giving way to."""
++        """#656: someone waits for the control lines with a prompt under half this one's: worth giving way to.
++        STRATA_CICB=1: anyone waiting is worth giving way to (a chunk of this read is cheaper than their whole wait);
++        the prompt itself must be long enough for a park to pay (CICB_MIN_PROMPT)."""
+         with self.slot_cv:
++            if CICB and plen >= CICB_MIN_PROMPT:
++                return self.waiting > 0
+             return any(e[0] * 2 <= plen for e in self.wait_lens)
+ 
+     def generate_batched(self, ids, max_new, sampling, cancel, embeddings=None):
+@@ -2398,8 +2430,8 @@ class StrataEngine:
+ 
+                     def give_way():   # at a PP line, and between two far apart (the engine takes it at its next boundary)
+                         nonlocal reserved
+-                        if (reserved is None and not out and not embeddings and yields < self.YIELDS_MAX and
+-                                self._shorter_waiting(len(prompt))):
++                        if (reserved is None and not out and not embeddings and yields < self._yields_max() and
++                                not cancel.is_set() and self._shorter_waiting(len(prompt))):
+                             with self.slot_cv:          # the slot the part read will wait in
+                                 reserved = self.pick_slot(prompt)
+                                 if reserved is not None:
+@@ -2545,8 +2577,8 @@ class StrataEngine:
+ 
+                     def ask():        # as give_way above, for the slot this admission reads into
+                         nonlocal asked
+-                        if (not asked and not embeddings and yields < self.YIELDS_MAX and
+-                                self._shorter_waiting(len(prompt))):
++                        if (not asked and not embeddings and yields < self._yields_max() and
++                                not cancel.is_set() and self._shorter_waiting(len(prompt))):
+                             self._send_for(born, f"BYIELD {slot}")
+                             asked = True
+ 

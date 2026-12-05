@@ -1,0 +1,162 @@
+Add STRATA_STAGE_PROFILE=1: exact per-round host/GPU split
+
+WHY THIS EXISTS
+---------------
+At 100% expert residency the engine takes the all-resident (zero-doorbell) path
+(verify.cpp:3294-3298), so the per-layer spin loop that produces `ms_wait` is
+never entered (verify.cpp:4666 is skipped by the `ar_on()` branch at 4650-4662).
+The result is that `--stats` reports
+
+    verify window   wait for rings 0.000  pool 0.000  host 0.010  commit 0.000 ms/round
+
+for the configuration under investigation (swarm/beta/logs/R-10240-r0-r0.log:5) -
+a 5.88 ms round with 0.01 ms of it accounted for.
+
+STRATA_VERIFY_PROFILE=1 does not close that gap either: its stamps are written by
+kernels *inside* the captured graph (verify.cpp:1718-1721 via gpu_stamp), so it
+splits the graph's interior into stages but cannot report how long the graph as a
+whole took, what the launch call cost, or how much of the round was host staging
+before the launch.
+
+This patch adds exactly those terms, from the host, with no new device buffers,
+no new synchronisation, and no change to any computed value:
+
+    launch    the cudaGraphLaunch call itself
+    graph     launch -> the cudaStreamSynchronize that ends the window
+    commit    the commit graph (a subset of the existing ms_commit)
+    host-pre  run() entry -> just before the launch
+
+`round - (launch + graph + commit)` is the host gap, and `--stats` already prints
+`round` as ms/token at generate.cpp:26196, so the reader subtracts.
+
+Off unless STRATA_STAGE_PROFILE is set; then it costs four Clock::now() calls per
+round (~50 ns) and prints one extra line.  Deliberately no extra sync, no
+cudaEventCreate, no copy-engine call.  STRATA_COMMIT_TIMING=1 already exists for a
+cudaEventElapsedTime measurement of the commit graph (verify.cpp:5264-5282).
+
+NOTE ON THE #if: verify.cpp:5 defines STRATA_VERIFY_HGL unconditionally, so the
+`#else` launch branch at verify.cpp:4593-4602 is dead on every build; the hunk
+below therefore only instruments the live branch.  If that ever changes, the
+same two lines are needed there.
+
+--- a/engine/include/strata/core/verify.hpp
++++ b/engine/include/strata/core/verify.hpp
+@@ -505,6 +505,14 @@ public:
+     double ms_wait = 0, ms_pool = 0, ms_host = 0, ms_commit = 0;
+     int64_t windows = 0;
++    /// STRATA_STAGE_PROFILE=1 - the host-visible round split (see stage_profile_report).  Kept
++    /// apart from ms_wait/ms_pool/ms_commit so the existing `--stats` lines are unchanged.
++    double sp_graph = 0, sp_launch = 0, sp_commit = 0, sp_pre = 0;
++    int64_t sp_windows = 0;
++    /// STRATA_STAGE_PROFILE=1 - launch / graph / commit / host-pre as ms per round, and the sum
++    /// they leave unexplained; empty when off.  Resets.
++    std::string stage_profile_report();
+     /// STRATA_VERIFY_PROFILE=1 - GPU stage times of the windows since the last call (ms per
+     /// window), as one line; empty when off.
+     std::string profile_report();
+
+--- a/engine/src/core/verify.cpp
++++ b/engine/src/core/verify.cpp
+@@ -4508,6 +4508,12 @@ bool Verifier::run(int T, const int32_t* tokens, int64_t pos0, PoolMultiFn pool,
+ #endif
+     const bool test_stall = g_test_stall > 0 && windows + 1 == g_test_stall;   // #267 test hook (off: false)
+     bool flag_raised = false;   // the PLE flag went up before the launch (early_ple_flag_mode)
++    // STRATA_STAGE_PROFILE=1: the split the GPU stamps cannot give at 100% residency (see
++    // stage_profile_report).  sp_t_launch is set immediately before the graph launch below;
++    // a prelaunched window (pre) has none, so its launch cost is not charged to this stage.
++    static const bool sp_on = std::getenv("STRATA_STAGE_PROFILE") != nullptr;
++    const Clock::time_point sp_t_entry = sp_on ? Clock::now() : Clock::time_point{};
++    Clock::time_point sp_t_launch{};
++    double sp_launch_ms = 0.0;
+     bool& graph_launched = ar_off_ ? launched_nr_[sel_long_][T] : launched_[sel_long_][T];
+     if (!pre && ar_on() && !test_stall && (early_ple_flag_mode() == 1 || (early_ple_flag_mode() == 2 && !graph_launched))) {
+         if (do_ple) {
+@@ -4580,8 +4586,11 @@ bool Verifier::run(int T, const int32_t* tokens, int64_t pos0, PoolMultiFn pool,
+                 return false;
+             }
+         }
++        if (sp_on) sp_t_launch = Clock::now();
+         launch_o.emplace(ar_off_ ? exec_nr_[sel_long_][T] : exec_[sel_long_][T], cs_, device_, threaded_launch,
+                          [this] { (void) release_gpu_waits(5000); });
+         const cudaError_t le = launch_o->status();
++        if (sp_on) sp_launch_ms = ms_since(sp_t_launch);
+         if (probe_this) {
+             probe_done.store(true, std::memory_order_release);
+             probe_th.join();
+@@ -4841,6 +4850,19 @@ bool Verifier::run(int T, const int32_t* tokens, int64_t pos0, PoolMultiFn pool,
+     trace_ev("SYNC", -1, -1, 0);
+     const cudaError_t se = cudaStreamSynchronize(cs_);
+     trace_ev("SYNCED", -1, -1, (int64_t) se);
++    if (sp_on) {
++        // `graph` is the window graph's own wall time: from just before its launch to the sync
++        // that ends it.  For a window another stage launched (pre) there is no local launch, so
++        // only host-pre is recorded and the missing graph time shows up as unaccounted, which is
++        // the honest answer for a split.
++        if (sp_t_launch != Clock::time_point{}) {
++            sp_graph += ms_since(sp_t_launch) - sp_launch_ms;
++            sp_launch += sp_launch_ms;
++            sp_pre += std::chrono::duration<double, std::milli>(sp_t_launch - sp_t_entry).count();
++        } else {
++            sp_pre += std::chrono::duration<double, std::milli>(Clock::now() - sp_t_entry).count();
++        }
++        ++sp_windows;
++    }
+     if (se != cudaSuccess) { err = std::string("verify: ") + cudaGetErrorString(se); return false; }
+     if (handoff_failed(err)) return false;   // a stale hand-off: nothing of this window is used
+     if (ar_on() && h_plan_err_ != nullptr && *(volatile uint32_t*) h_plan_err_ != 0) {   // #871: refresh_ar saw the table whole
+@@ -5257,6 +5279,8 @@ bool Verifier::commit(int n_keep, std::string& err) {
+         if (le != cudaSuccess) { err = std::string("verify: commit launch: ") + cudaGetErrorString(le); return false; }
+         // set_commit_async: no wait here - the next window runs on the same stream after it, and the drafter (its own
+         // stream) reads only this window's final rows and its own K/V. h_commit_ is next written after the next window's
+         // results are read, i.e. after this graph has run.  Everything else waits on commit_done_ (wait_commit).
+         if (!g_commit_async || next_ != nullptr) {
+@@ -5269,6 +5292,7 @@ bool Verifier::commit(int n_keep, std::string& err) {
+     ms_commit += ms_since(t0);
++    if (std::getenv("STRATA_STAGE_PROFILE") != nullptr) sp_commit += ms_since(t0);
+     return next_ == nullptr || next_->commit(n_keep, err);
+ }
+ 
+@@ -3762,6 +3786,28 @@ std::string Verifier::route_stats_report() {
+     return out;
+ }
+ 
++// STRATA_STAGE_PROFILE=1: the round split `--stats` cannot show once every expert is resident.
++// The all-resident graph never enters the per-layer doorbell loop, so ms_wait/ms_pool read 0.000
++// while a round takes ~5.9 ms (swarm/beta/logs/R-10240-r0-r0.log).  These are the host-visible
++// terms; `unexplained` is what the round spends outside them (drafting, sampling, the token loop).
++std::string Verifier::stage_profile_report() {
++    if (sp_windows == 0) return std::string();
++    char b[320];
++    const double w = (double) sp_windows;
++    std::snprintf(b, sizeof b,
++                  "stage profile (ms/round over %lld rounds): launch %.3f  graph %.3f  commit %.3f  host-pre %.3f  "
++                  "sum %.3f\n",
++                  (long long) sp_windows, sp_launch / w, sp_graph / w, sp_commit / w, sp_pre / w,
++                  (sp_launch + sp_graph + sp_commit + sp_pre) / w);
++    sp_graph = sp_launch = sp_commit = sp_pre = 0;
++    sp_windows = 0;
++    return std::string(b);
++}
++
+ std::string Verifier::profile_report() {
+     if (!prof_on_ || prof_windows_ == 0) return std::string();
+     static const char* names[kProfPer] = {"-", "hc-read0", "q8+qkv/q-idx gemv", "conv", "ab", "z", "rec", "q8+kv-idx",
+
+--- a/engine/src/program/generate.cpp
++++ b/engine/src/program/generate.cpp
+@@ -26201,6 +26201,11 @@
+         if (phase_tokens > 0) {
+             const double pt = (double) phase_tokens;
+             std::printf("%-24s PLE %.3f  embed %.3f  LAYERS %.3f  head %.3f  readback %.3f  sample %.3f  "
+                         "(sum %.3f of %.3f ms)\n",
+                         "  token host phases", ms_ple / pt, ms_embed / pt, ms_layers / pt, ms_head / pt,
+                         ms_readback / pt, ms_sample / pt,
+                         (ms_ple + ms_embed + ms_layers + ms_head + ms_readback + ms_sample) / pt, decode_ms);
+         }
++        // STRATA_STAGE_PROFILE=1: where a round's ~5.9 ms goes when the all-resident graph has no
++        // doorbell loop to report into ms_wait/ms_pool.  Empty unless the switch is set.
++        if (const std::string sp = ver.stage_profile_report(); !sp.empty())
++            std::printf("  %s", sp.c_str());
+         if (const std::string io = ple_table.io_report(); !io.empty()) std::printf("  %s\n", io.c_str());
+         // **THE DENOMINATOR IS THE POSITIONS THE POOL ACTUALLY RAN ON, NOT THE DECODED TOKENS (A6).**
+         // `drive_pool` is called once per layer per position and PREFILL runs the loop too, so accumulating

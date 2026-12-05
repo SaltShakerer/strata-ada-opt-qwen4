@@ -1,0 +1,20 @@
+[
+ {
+  "variant": "iq2s",
+  "arm": "multi",
+  "ctx": 16384,
+  "slots": 8,
+  "rep": 0,
+  "startup_s": 10.1,
+  "ok": 8,
+  "gen_tokens": 738,
+  "wall_s": 43.8,
+  "agg_tps": 16.9,
+  "decode_tps_median": 31.1,
+  "decode_tps_worst": 25.5,
+  "agg_decode_tps": 344.7,
+  "prefill_ms_median": 5027.8,
+  "ttft_ms_max": 5669.8,
+  "errs": []
+ }
+]

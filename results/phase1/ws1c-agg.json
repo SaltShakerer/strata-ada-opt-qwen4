@@ -1,0 +1,82 @@
+[
+  {
+    "tag": "base",
+    "rep": 0,
+    "slots": 8,
+    "ok": 8,
+    "wall_s": 17.77,
+    "agg_tps": 41.3,
+    "gen_tokens": 734,
+    "prefill_ms_med": 2055.2,
+    "ttft_ms_max": 2127.7,
+    "decode_tps_med": 21.4,
+    "ram_gib": 3.96,
+    "env": [],
+    "errs": []
+  },
+  {
+    "tag": "parallel",
+    "rep": 0,
+    "slots": 8,
+    "ok": 8,
+    "wall_s": 17.22,
+    "agg_tps": 43.2,
+    "gen_tokens": 744,
+    "prefill_ms_med": 2080.9,
+    "ttft_ms_max": 2149.7,
+    "decode_tps_med": 26.2,
+    "ram_gib": 3.58,
+    "env": [
+      "STRATA_CKPT_POOL",
+      "STRATA_CKPT_POOL_READY",
+      "STRATA_SLOT_CKPT_MOVE",
+      "STRATA_SLOT_COPY_DIRECT",
+      "STRATA_SLOT_COPY_BATCHSYNC",
+      "STRATA_BATCH_GDN_GROUPS",
+      "STRATA_BATCH_ATTN_ROWS",
+      "STRATA_BATCH_SELF_COMMIT",
+      "STRATA_QSA_SLOTS"
+    ],
+    "errs": []
+  },
+  {
+    "tag": "parallel",
+    "rep": 1,
+    "slots": 8,
+    "ok": 8,
+    "wall_s": 17.36,
+    "agg_tps": 41.5,
+    "gen_tokens": 720,
+    "prefill_ms_med": 2073.6,
+    "ttft_ms_max": 2126.7,
+    "decode_tps_med": 25.4,
+    "ram_gib": 3.9,
+    "env": [
+      "STRATA_CKPT_POOL",
+      "STRATA_CKPT_POOL_READY",
+      "STRATA_SLOT_CKPT_MOVE",
+      "STRATA_SLOT_COPY_DIRECT",
+      "STRATA_SLOT_COPY_BATCHSYNC",
+      "STRATA_BATCH_GDN_GROUPS",
+      "STRATA_BATCH_ATTN_ROWS",
+      "STRATA_BATCH_SELF_COMMIT",
+      "STRATA_QSA_SLOTS"
+    ],
+    "errs": []
+  },
+  {
+    "tag": "base",
+    "rep": 1,
+    "slots": 8,
+    "ok": 8,
+    "wall_s": 18.18,
+    "agg_tps": 41.0,
+    "gen_tokens": 745,
+    "prefill_ms_med": 2098.8,
+    "ttft_ms_max": 2150.6,
+    "decode_tps_med": 22.6,
+    "ram_gib": 3.93,
+    "env": [],
+    "errs": []
+  }
+]

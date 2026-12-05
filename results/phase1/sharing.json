@@ -1,0 +1,50 @@
+[
+  {
+    "name": "b8-nomtp",
+    "batch": 8,
+    "mtp": false,
+    "batch_mtp": false,
+    "batch_slots": 8,
+    "expert_slots": 8316,
+    "experts": 10240,
+    "vram_free_mib": 371,
+    "drafts_offered": 0,
+    "drafts_accepted": 0,
+    "acceptance": null,
+    "aggregate_tok_s": 33.9,
+    "ok": 8,
+    "wall_s": 8.16
+  },
+  {
+    "name": "b8-mtp",
+    "batch": 8,
+    "mtp": true,
+    "batch_mtp": true,
+    "batch_slots": 8,
+    "expert_slots": 6480,
+    "experts": 10240,
+    "vram_free_mib": 208,
+    "drafts_offered": 156,
+    "drafts_accepted": 105,
+    "acceptance": 0.6731,
+    "aggregate_tok_s": 32.3,
+    "ok": 8,
+    "wall_s": 8.35
+  },
+  {
+    "name": "b4-mtp",
+    "batch": 4,
+    "mtp": true,
+    "batch_mtp": true,
+    "batch_slots": 4,
+    "expert_slots": 7410,
+    "experts": 10240,
+    "vram_free_mib": 382,
+    "drafts_offered": 60,
+    "drafts_accepted": 44,
+    "acceptance": 0.7333,
+    "aggregate_tok_s": 32.8,
+    "ok": 4,
+    "wall_s": 4.24
+  }
+]

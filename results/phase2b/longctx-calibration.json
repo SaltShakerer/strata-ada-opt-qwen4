@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "length": 4096,
+   "chars": 14763,
+   "tokens": 3924,
+   "chars_per_token": 3.76223
+  },
+  {
+   "length": 16384,
+   "chars": 58743,
+   "tokens": 15544,
+   "chars_per_token": 3.77914
+  },
+  {
+   "length": 65536,
+   "chars": 234528,
+   "tokens": 61518,
+   "chars_per_token": 3.81235
+  },
+  {
+   "length": 120000,
+   "chars": 429413,
+   "tokens": 113042,
+   "chars_per_token": 3.7987
+  }
+ ],
+ "mean_chars_per_token": 3.7881
+}

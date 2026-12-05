@@ -1,0 +1,274 @@
+{
+  "suite": "q6-quality",
+  "reps": 5,
+  "arms": {
+    "hyb_q6_0": {
+      "arm": "hyb_q6_0",
+      "reps": 5,
+      "quality": {
+        "py_sum_even": {
+          "pass": 5,
+          "of": 5
+        },
+        "py_reverse_words": {
+          "pass": 5,
+          "of": 5
+        },
+        "py_fib": {
+          "pass": 5,
+          "of": 5
+        },
+        "py_count_vowels": {
+          "pass": 5,
+          "of": 5
+        },
+        "py_balanced": {
+          "pass": 5,
+          "of": 5
+        },
+        "py_median": {
+          "pass": 5,
+          "of": 5
+        },
+        "js_factorial": {
+          "pass": 5,
+          "of": 5
+        },
+        "js_sum_squares": {
+          "pass": 5,
+          "of": 5
+        },
+        "js_unique_sorted": {
+          "pass": 5,
+          "of": 5
+        },
+        "arith_mul": {
+          "pass": 5,
+          "of": 5
+        },
+        "arith_div_add": {
+          "pass": 5,
+          "of": 5
+        },
+        "arith_percent": {
+          "pass": 5,
+          "of": 5
+        },
+        "arith_pow": {
+          "pass": 5,
+          "of": 5
+        },
+        "arith_expr": {
+          "pass": 0,
+          "of": 5
+        },
+        "reason_avg_speed": {
+          "pass": 0,
+          "of": 5
+        },
+        "reason_discount_tax": {
+          "pass": 0,
+          "of": 5
+        },
+        "reason_workers": {
+          "pass": 5,
+          "of": 5
+        },
+        "reason_sequence": {
+          "pass": 5,
+          "of": 5
+        },
+        "json_person": {
+          "pass": 5,
+          "of": 5
+        },
+        "json_array": {
+          "pass": 5,
+          "of": 5
+        },
+        "json_nested": {
+          "pass": 5,
+          "of": 5
+        },
+        "json_extract": {
+          "pass": 5,
+          "of": 5
+        },
+        "agentic_country_population": {
+          "pass": 5,
+          "of": 5
+        },
+        "agentic_stock_value": {
+          "pass": 5,
+          "of": 5
+        }
+      },
+      "rc": 0,
+      "artifact": "C:\\Strata-Qwen4-Bench\\raw\\phase3\\quality-hyb_q6_0-20261205-054152.json",
+      "totals": {
+        "pass": 105,
+        "of": 120
+      },
+      "summary": {
+        "code_python": {
+          "pass": 30,
+          "n": 30
+        },
+        "code_js": {
+          "pass": 15,
+          "n": 15
+        },
+        "arithmetic": {
+          "pass": 20,
+          "n": 25
+        },
+        "reasoning": {
+          "pass": 10,
+          "n": 20
+        },
+        "json": {
+          "pass": 20,
+          "n": 20
+        },
+        "agentic": {
+          "pass": 10,
+          "n": 10
+        }
+      }
+    },
+    "hyb_q6_1": {
+      "arm": "hyb_q6_1",
+      "reps": 5,
+      "quality": {
+        "py_sum_even": {
+          "pass": 5,
+          "of": 5
+        },
+        "py_reverse_words": {
+          "pass": 5,
+          "of": 5
+        },
+        "py_fib": {
+          "pass": 5,
+          "of": 5
+        },
+        "py_count_vowels": {
+          "pass": 5,
+          "of": 5
+        },
+        "py_balanced": {
+          "pass": 5,
+          "of": 5
+        },
+        "py_median": {
+          "pass": 5,
+          "of": 5
+        },
+        "js_factorial": {
+          "pass": 5,
+          "of": 5
+        },
+        "js_sum_squares": {
+          "pass": 5,
+          "of": 5
+        },
+        "js_unique_sorted": {
+          "pass": 5,
+          "of": 5
+        },
+        "arith_mul": {
+          "pass": 5,
+          "of": 5
+        },
+        "arith_div_add": {
+          "pass": 5,
+          "of": 5
+        },
+        "arith_percent": {
+          "pass": 5,
+          "of": 5
+        },
+        "arith_pow": {
+          "pass": 5,
+          "of": 5
+        },
+        "arith_expr": {
+          "pass": 5,
+          "of": 5
+        },
+        "reason_avg_speed": {
+          "pass": 0,
+          "of": 5
+        },
+        "reason_discount_tax": {
+          "pass": 5,
+          "of": 5
+        },
+        "reason_workers": {
+          "pass": 5,
+          "of": 5
+        },
+        "reason_sequence": {
+          "pass": 5,
+          "of": 5
+        },
+        "json_person": {
+          "pass": 5,
+          "of": 5
+        },
+        "json_array": {
+          "pass": 5,
+          "of": 5
+        },
+        "json_nested": {
+          "pass": 5,
+          "of": 5
+        },
+        "json_extract": {
+          "pass": 5,
+          "of": 5
+        },
+        "agentic_country_population": {
+          "pass": 5,
+          "of": 5
+        },
+        "agentic_stock_value": {
+          "pass": 5,
+          "of": 5
+        }
+      },
+      "rc": 0,
+      "artifact": "C:\\Strata-Qwen4-Bench\\raw\\phase3\\quality-hyb_q6_1-20261205-054152.json",
+      "totals": {
+        "pass": 115,
+        "of": 120
+      },
+      "summary": {
+        "code_python": {
+          "pass": 30,
+          "n": 30
+        },
+        "code_js": {
+          "pass": 15,
+          "n": 15
+        },
+        "arithmetic": {
+          "pass": 25,
+          "n": 25
+        },
+        "reasoning": {
+          "pass": 15,
+          "n": 20
+        },
+        "json": {
+          "pass": 20,
+          "n": 20
+        },
+        "agentic": {
+          "pass": 10,
+          "n": 10
+        }
+      }
+    }
+  }
+}

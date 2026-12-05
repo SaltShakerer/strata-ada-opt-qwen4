@@ -1,0 +1,56 @@
+{
+ "p2b-agentic": {
+  "mtp_k2": {
+   "delta_pct": -19.0,
+   "overlap": false
+  },
+  "mtp_k3": {
+   "delta_pct": -17.99,
+   "overlap": false
+  },
+  "mtp_k4": {
+   "delta_pct": -16.17,
+   "overlap": false
+  },
+  "mtp_k4_ch": {
+   "delta_pct": -16.38,
+   "overlap": false
+  }
+ },
+ "p2b-code": {
+  "mtp_k2": {
+   "delta_pct": -32.54,
+   "overlap": false
+  },
+  "mtp_k3": {
+   "delta_pct": -34.5,
+   "overlap": false
+  },
+  "mtp_k4": {
+   "delta_pct": -31.92,
+   "overlap": false
+  },
+  "mtp_k4_ch": {
+   "delta_pct": -46.17,
+   "overlap": false
+  }
+ },
+ "p2b-prose": {
+  "mtp_k2": {
+   "delta_pct": -18.75,
+   "overlap": false
+  },
+  "mtp_k3": {
+   "delta_pct": -14.03,
+   "overlap": false
+  },
+  "mtp_k4": {
+   "delta_pct": -10.27,
+   "overlap": false
+  },
+  "mtp_k4_ch": {
+   "delta_pct": -11.68,
+   "overlap": false
+  }
+ }
+}

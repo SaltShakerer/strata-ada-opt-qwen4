@@ -1,0 +1,383 @@
+{
+ "summary": {
+  "samples": 37,
+  "gpu_peak_mib": 14912.0,
+  "gpu_base_mib": 1833.0,
+  "gpu_total_mib": 16376.0,
+  "ram_min_avail_gib": 0.76,
+  "ram_base_avail_gib": 14.39,
+  "duration_s": 11.241
+ },
+ "samples": [
+  {
+   "t": 0.103,
+   "gpu_mib": 1833.0,
+   "gpu_total": 16376.0,
+   "util": 0.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 14.39,
+   "ram_load_pct": 54
+  },
+  {
+   "t": 0.416,
+   "gpu_mib": 1833.0,
+   "gpu_total": 16376.0,
+   "util": 0.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 13.94,
+   "ram_load_pct": 55
+  },
+  {
+   "t": 0.72,
+   "gpu_mib": 2398.0,
+   "gpu_total": 16376.0,
+   "util": 17.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 13.63,
+   "ram_load_pct": 56
+  },
+  {
+   "t": 1.018,
+   "gpu_mib": 2142.0,
+   "gpu_total": 16376.0,
+   "util": 1.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 13.34,
+   "ram_load_pct": 57
+  },
+  {
+   "t": 1.32,
+   "gpu_mib": 2460.0,
+   "gpu_total": 16376.0,
+   "util": 6.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 13.26,
+   "ram_load_pct": 58
+  },
+  {
+   "t": 1.615,
+   "gpu_mib": 2892.0,
+   "gpu_total": 16376.0,
+   "util": 9.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 12.9,
+   "ram_load_pct": 59
+  },
+  {
+   "t": 1.908,
+   "gpu_mib": 3364.0,
+   "gpu_total": 16376.0,
+   "util": 10.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 12.49,
+   "ram_load_pct": 60
+  },
+  {
+   "t": 2.205,
+   "gpu_mib": 3684.0,
+   "gpu_total": 16376.0,
+   "util": 7.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 12.84,
+   "ram_load_pct": 59
+  },
+  {
+   "t": 2.522,
+   "gpu_mib": 3832.0,
+   "gpu_total": 16376.0,
+   "util": 4.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 13.42,
+   "ram_load_pct": 57
+  },
+  {
+   "t": 2.815,
+   "gpu_mib": 4020.0,
+   "gpu_total": 16376.0,
+   "util": 4.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 13.35,
+   "ram_load_pct": 57
+  },
+  {
+   "t": 3.108,
+   "gpu_mib": 4468.0,
+   "gpu_total": 16376.0,
+   "util": 14.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 13.2,
+   "ram_load_pct": 58
+  },
+  {
+   "t": 3.401,
+   "gpu_mib": 4514.0,
+   "gpu_total": 16376.0,
+   "util": 3.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 12.34,
+   "ram_load_pct": 61
+  },
+  {
+   "t": 3.713,
+   "gpu_mib": 4520.0,
+   "gpu_total": 16376.0,
+   "util": 0.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 10.24,
+   "ram_load_pct": 67
+  },
+  {
+   "t": 4.01,
+   "gpu_mib": 4520.0,
+   "gpu_total": 16376.0,
+   "util": 0.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 8.69,
+   "ram_load_pct": 72
+  },
+  {
+   "t": 4.305,
+   "gpu_mib": 4520.0,
+   "gpu_total": 16376.0,
+   "util": 1.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 7.15,
+   "ram_load_pct": 77
+  },
+  {
+   "t": 4.607,
+   "gpu_mib": 4520.0,
+   "gpu_total": 16376.0,
+   "util": 0.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 5.68,
+   "ram_load_pct": 82
+  },
+  {
+   "t": 4.926,
+   "gpu_mib": 4520.0,
+   "gpu_total": 16376.0,
+   "util": 0.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 4.23,
+   "ram_load_pct": 86
+  },
+  {
+   "t": 5.26,
+   "gpu_mib": 4520.0,
+   "gpu_total": 16376.0,
+   "util": 0.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 2.92,
+   "ram_load_pct": 90
+  },
+  {
+   "t": 5.589,
+   "gpu_mib": 4520.0,
+   "gpu_total": 16376.0,
+   "util": 0.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 1.65,
+   "ram_load_pct": 94
+  },
+  {
+   "t": 5.914,
+   "gpu_mib": 4520.0,
+   "gpu_total": 16376.0,
+   "util": 0.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 1.5,
+   "ram_load_pct": 95
+  },
+  {
+   "t": 6.224,
+   "gpu_mib": 4552.0,
+   "gpu_total": 16376.0,
+   "util": 2.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 1.34,
+   "ram_load_pct": 95
+  },
+  {
+   "t": 6.516,
+   "gpu_mib": 4578.0,
+   "gpu_total": 16376.0,
+   "util": 2.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 1.17,
+   "ram_load_pct": 96
+  },
+  {
+   "t": 6.825,
+   "gpu_mib": 4612.0,
+   "gpu_total": 16376.0,
+   "util": 2.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 0.96,
+   "ram_load_pct": 96
+  },
+  {
+   "t": 7.135,
+   "gpu_mib": 4642.0,
+   "gpu_total": 16376.0,
+   "util": 3.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 0.76,
+   "ram_load_pct": 97
+  },
+  {
+   "t": 7.495,
+   "gpu_mib": 4656.0,
+   "gpu_total": 16376.0,
+   "util": 1.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 0.77,
+   "ram_load_pct": 97
+  },
+  {
+   "t": 7.818,
+   "gpu_mib": 4706.0,
+   "gpu_total": 16376.0,
+   "util": 0.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 1.41,
+   "ram_load_pct": 95
+  },
+  {
+   "t": 8.127,
+   "gpu_mib": 12684.0,
+   "gpu_total": 16376.0,
+   "util": 3.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 1.32,
+   "ram_load_pct": 95
+  },
+  {
+   "t": 8.44,
+   "gpu_mib": 10380.0,
+   "gpu_total": 16376.0,
+   "util": 62.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 1.19,
+   "ram_load_pct": 96
+  },
+  {
+   "t": 8.741,
+   "gpu_mib": 14904.0,
+   "gpu_total": 16376.0,
+   "util": 95.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 1.19,
+   "ram_load_pct": 96
+  },
+  {
+   "t": 9.045,
+   "gpu_mib": 14904.0,
+   "gpu_total": 16376.0,
+   "util": 78.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 1.19,
+   "ram_load_pct": 96
+  },
+  {
+   "t": 9.4,
+   "gpu_mib": 14912.0,
+   "gpu_total": 16376.0,
+   "util": 77.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 1.15,
+   "ram_load_pct": 96
+  },
+  {
+   "t": 9.702,
+   "gpu_mib": 14912.0,
+   "gpu_total": 16376.0,
+   "util": 82.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 1.15,
+   "ram_load_pct": 96
+  },
+  {
+   "t": 10.038,
+   "gpu_mib": 4342.0,
+   "gpu_total": 16376.0,
+   "util": 52.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 1.16,
+   "ram_load_pct": 96
+  },
+  {
+   "t": 10.348,
+   "gpu_mib": 4342.0,
+   "gpu_total": 16376.0,
+   "util": 3.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 4.74,
+   "ram_load_pct": 85
+  },
+  {
+   "t": 10.649,
+   "gpu_mib": 4342.0,
+   "gpu_total": 16376.0,
+   "util": 0.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 10.25,
+   "ram_load_pct": 67
+  },
+  {
+   "t": 10.947,
+   "gpu_mib": 2196.0,
+   "gpu_total": 16376.0,
+   "util": 2.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 12.79,
+   "ram_load_pct": 59
+  },
+  {
+   "t": 11.241,
+   "gpu_mib": 1833.0,
+   "gpu_total": 16376.0,
+   "util": 1.0,
+   "engine_mib": 0,
+   "ram_total_gib": 31.65,
+   "ram_avail_gib": 14.0,
+   "ram_load_pct": 55
+  }
+ ]
+}

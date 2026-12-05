@@ -1,0 +1,29 @@
+{
+  "chars_per_token": 5.3475,
+  "rows": [
+    {
+      "target": 512,
+      "chars": 1638,
+      "prompt_n": 326,
+      "chars_per_token": 5.025
+    },
+    {
+      "target": 1024,
+      "chars": 3742,
+      "prompt_n": 710,
+      "chars_per_token": 5.27
+    },
+    {
+      "target": 4096,
+      "chars": 14788,
+      "prompt_n": 2726,
+      "chars_per_token": 5.425
+    },
+    {
+      "target": 8192,
+      "chars": 29516,
+      "prompt_n": 5414,
+      "chars_per_token": 5.452
+    }
+  ]
+}

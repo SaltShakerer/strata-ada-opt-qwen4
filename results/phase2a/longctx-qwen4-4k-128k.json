@@ -1,0 +1,1573 @@
+{
+  "suite": "longctx",
+  "finished": "20261205-022747",
+  "lengths": [
+    4096,
+    16384,
+    32768,
+    65536,
+    131072
+  ],
+  "depths": [
+    0.1,
+    0.3,
+    0.5,
+    0.7,
+    0.9
+  ],
+  "reps": 3,
+  "tables": {
+    "qwen4-ud-iq2_s": [
+      {
+        "length": 4096,
+        "status": "ok",
+        "occupied_tokens": 4302,
+        "warm_ttft_ms": 382,
+        "decode_tok_s": 205.1,
+        "decode_worst": 194.5,
+        "ms_per_round": 4.875,
+        "ms_per_round_worst": 4.408,
+        "tpr": 1.0,
+        "prefill_tok_s": 2319.9,
+        "cache_reused_pct": 3838.4,
+        "accuracy": 1.0,
+        "n_hits": 5,
+        "vram_free_mib": 1857
+      },
+      {
+        "length": 16384,
+        "status": "ok",
+        "occupied_tokens": 16864,
+        "warm_ttft_ms": 416,
+        "decode_tok_s": 201.2,
+        "decode_worst": 193.8,
+        "ms_per_round": 4.97,
+        "ms_per_round_worst": 4.956,
+        "tpr": 1.0,
+        "prefill_tok_s": 2784.7,
+        "cache_reused_pct": 15053.6,
+        "accuracy": 1.0,
+        "n_hits": 5,
+        "vram_free_mib": 1857
+      },
+      {
+        "length": 32768,
+        "status": "ok",
+        "occupied_tokens": 33698,
+        "warm_ttft_ms": 390,
+        "decode_tok_s": 196.6,
+        "decode_worst": 194.7,
+        "ms_per_round": 5.086,
+        "ms_per_round_worst": 4.91,
+        "tpr": 1.0,
+        "prefill_tok_s": 2846.8,
+        "cache_reused_pct": 30083.9,
+        "accuracy": 1.0,
+        "n_hits": 5,
+        "vram_free_mib": 1857
+      },
+      {
+        "length": 65536,
+        "status": "ok",
+        "occupied_tokens": 67045,
+        "warm_ttft_ms": 395,
+        "decode_tok_s": 192.7,
+        "decode_worst": 179.4,
+        "ms_per_round": 5.191,
+        "ms_per_round_worst": 4.674,
+        "tpr": 1.0,
+        "prefill_tok_s": 2895.8,
+        "cache_reused_pct": 59858.0,
+        "accuracy": 1.0,
+        "n_hits": 5,
+        "vram_free_mib": 1857
+      },
+      {
+        "length": 131072,
+        "status": "no clean rep"
+      }
+    ],
+    "qwen4-hybrid": [
+      {
+        "length": 4096,
+        "status": "ok",
+        "occupied_tokens": 4302,
+        "warm_ttft_ms": 348,
+        "decode_tok_s": 211.6,
+        "decode_worst": 209.1,
+        "ms_per_round": 4.725,
+        "ms_per_round_worst": 4.658,
+        "tpr": 1.0,
+        "prefill_tok_s": 2201.9,
+        "cache_reused_pct": 3837.5,
+        "accuracy": 1.0,
+        "n_hits": 5,
+        "vram_free_mib": 1861
+      },
+      {
+        "length": 16384,
+        "status": "ok",
+        "occupied_tokens": 16864,
+        "warm_ttft_ms": 421,
+        "decode_tok_s": 219.4,
+        "decode_worst": 216.2,
+        "ms_per_round": 4.559,
+        "ms_per_round_worst": 4.425,
+        "tpr": 1.0,
+        "prefill_tok_s": 2752.6,
+        "cache_reused_pct": 15053.6,
+        "accuracy": 1.0,
+        "n_hits": 5,
+        "vram_free_mib": 1861
+      },
+      {
+        "length": 32768,
+        "status": "ok",
+        "occupied_tokens": 33698,
+        "warm_ttft_ms": 524,
+        "decode_tok_s": 207.1,
+        "decode_worst": 205.9,
+        "ms_per_round": 4.829,
+        "ms_per_round_worst": 4.766,
+        "tpr": 1.0,
+        "prefill_tok_s": 2715.3,
+        "cache_reused_pct": 30083.9,
+        "accuracy": 1.0,
+        "n_hits": 5,
+        "vram_free_mib": 1861
+      },
+      {
+        "length": 65536,
+        "status": "ok",
+        "occupied_tokens": 67045,
+        "warm_ttft_ms": 491,
+        "decode_tok_s": 204.2,
+        "decode_worst": 185.8,
+        "ms_per_round": 4.897,
+        "ms_per_round_worst": 4.766,
+        "tpr": 1.0,
+        "prefill_tok_s": 2865.9,
+        "cache_reused_pct": 59858.0,
+        "accuracy": 1.0,
+        "n_hits": 5,
+        "vram_free_mib": 1861
+      },
+      {
+        "length": 131072,
+        "status": "no clean rep"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "length": 4096,
+      "rep": 0,
+      "seed": 1048641,
+      "est_tokens": 4097,
+      "chars": 15977,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-4096-r0.txt",
+      "novelty": {
+        "windows": 166,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 4277,
+        "cache_n": 0,
+        "ttft_s": 1.668,
+        "wall_s": 1.73,
+        "prompt_ms": 1640.9,
+        "prefill_tok_s": 2606.5,
+        "decode_tok_s": 111.3,
+        "ms_per_round": 8.988,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 4277,
+      "vram_free_mib": 1857,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 4273,
+        "cache_reused_pct": 3815.2,
+        "ttft_ms": 345,
+        "wall_s": 1.654,
+        "prompt_ms": 333.4,
+        "decode_ms": 1316.0,
+        "decode_tok_s": 194.5,
+        "ms_per_round": 5.141,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 256
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-A2061": true,
+          "TRB-L8590": true,
+          "TRB-Y9599": true,
+          "TRB-W1852": true,
+          "TRB-K3197": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user wants the maintenance codes for the five turbine keys. Let me find them in the log.\n\n- TRB-A2061: 780220\n- TRB-L8590: 498024\n- TRB-Y9599: 418714\n- TRB-W1852: 959008\n- TRB-K3197: 461252\n\nLet me verify each from the text.\n\n\"The maintenance code for turbine TRB-A2061 is 780220.\" ✓\n\"The maintenance code for turbine TRB-L8590 is 498024.\" ✓\n\"The maintenance code for turbine TRB-Y9599 is 418714.\" ✓\n\"The maintenance code for turbine TRB-W1852 is 959008.\" ✓\n\"The maintenance code for turbine TRB-K3197 is 461252.\" ✓\n\nFive lines.TRB-A2061: 780220\nTRB-L859"
+      },
+      "clean": true,
+      "engine": "qwen4-ud-iq2_s"
+    },
+    {
+      "length": 4096,
+      "rep": 1,
+      "seed": 1048649,
+      "est_tokens": 4106,
+      "chars": 16014,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-4096-r1.txt",
+      "novelty": {
+        "windows": 166,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 4302,
+        "cache_n": 0,
+        "ttft_s": 1.866,
+        "wall_s": 1.914,
+        "prompt_ms": 1854.4,
+        "prefill_tok_s": 2319.9,
+        "decode_tok_s": 147.1,
+        "ms_per_round": 6.8,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 4302,
+      "vram_free_mib": 1857,
+      "warm": {
+        "prompt_n": 111,
+        "cache_n": 4298,
+        "cache_reused_pct": 3872.1,
+        "ttft_ms": 384,
+        "wall_s": 1.11,
+        "prompt_ms": 374.0,
+        "decode_ms": 731.7,
+        "decode_tok_s": 226.9,
+        "ms_per_round": 4.408,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 166
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-U8006": true,
+          "TRB-D2127": true,
+          "TRB-A5292": true,
+          "TRB-V4835": true,
+          "TRB-L7910": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "Find the maintenance codes.\n\nTRB-U8006: 330897\nTRB-D2127: 837934\nTRB-A5292: 396079\nTRB-V4835: 404269\nTRB-L7910: 535076TRB-U8006: 330897\nTRB-D2127: 837934\nTRB-A5292: 396079\nTRB-V4835: 404269\nTRB-L7910: 535076"
+      },
+      "clean": true,
+      "engine": "qwen4-ud-iq2_s"
+    },
+    {
+      "length": 4096,
+      "rep": 2,
+      "seed": 1048657,
+      "est_tokens": 4098,
+      "chars": 15984,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-4096-r2.txt",
+      "novelty": {
+        "windows": 166,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 4303,
+        "cache_n": 0,
+        "ttft_s": 1.886,
+        "wall_s": 1.937,
+        "prompt_ms": 1871.0,
+        "prefill_tok_s": 2299.8,
+        "decode_tok_s": 140.1,
+        "ms_per_round": 7.138,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 4303,
+      "vram_free_mib": 1857,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 4299,
+        "cache_reused_pct": 3838.4,
+        "ttft_ms": 382,
+        "wall_s": 1.624,
+        "prompt_ms": 359.8,
+        "decode_ms": 1247.9,
+        "decode_tok_s": 205.1,
+        "ms_per_round": 4.875,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 256
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-M2508": true,
+          "TRB-U5066": true,
+          "TRB-U8937": true,
+          "TRB-R5202": true,
+          "TRB-F5006": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user wants the maintenance codes for the five turbines. Let me find them in the log.\n\n- TRB-M2508: 431407\n- TRB-U5066: 445053\n- TRB-U8937: 402778\n- TRB-R5202: 678600\n- TRB-F5006: 592617\n\nLet me verify each from the text.\n\n\"The maintenance code for turbine TRB-M2508 is 431407.\" ✓\n\"The maintenance code for turbine TRB-U5066 is 445053.\" ✓\n\"The maintenance code for turbine TRB-U8937 is 402778.\" ✓\n\"The maintenance code for turbine TRB-R5202 is 678600.\" ✓\n\"The maintenance code for turbine TRB-F5006 is 592617.\" ✓\n\nFive lines.TRB-M2508: 431407\nTRB-U5066"
+      },
+      "clean": true,
+      "engine": "qwen4-ud-iq2_s"
+    },
+    {
+      "length": 16384,
+      "rep": 0,
+      "seed": 4194369,
+      "est_tokens": 16387,
+      "chars": 63909,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-16384-r0.txt",
+      "novelty": {
+        "windows": 665,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 16919,
+        "cache_n": 0,
+        "ttft_s": 5.988,
+        "wall_s": 6.037,
+        "prompt_ms": 5968.0,
+        "prefill_tok_s": 2835.0,
+        "decode_tok_s": 146.5,
+        "ms_per_round": 6.825,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 16919,
+      "vram_free_mib": 1857,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 16915,
+        "cache_reused_pct": 15102.7,
+        "ttft_ms": 366,
+        "wall_s": 1.547,
+        "prompt_ms": 336.6,
+        "decode_ms": 1186.9,
+        "decode_tok_s": 193.8,
+        "ms_per_round": 5.16,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 230
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-D3195": true,
+          "TRB-H9958": true,
+          "TRB-J9788": true,
+          "TRB-U8838": true,
+          "TRB-I4100": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user asks for maintenance codes for five turbine keys. Let me find them in the log.\n\n1. \"The maintenance code for turbine TRB-D3195 is 570486.\"\n2. \"The maintenance code for turbine TRB-H9958 is 320282.\"\n3. \"The maintenance code for turbine TRB-J9788 is 536213.\"\n4. \"The maintenance code for turbine TRB-U8838 is 487703.\"\n5. \"The maintenance code for turbine TRB-I4100 is 650947.\"\n\nAll five found.TRB-D3195: 570486\nTRB-H9958: 320282\nTRB-J9788: 536213\nTRB-U8838: 487703\nTRB-I4100: 650947"
+      },
+      "clean": true,
+      "engine": "qwen4-ud-iq2_s"
+    },
+    {
+      "length": 16384,
+      "rep": 1,
+      "seed": 4194377,
+      "est_tokens": 16395,
+      "chars": 63939,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-16384-r1.txt",
+      "novelty": {
+        "windows": 666,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 16735,
+        "cache_n": 0,
+        "ttft_s": 6.406,
+        "wall_s": 6.452,
+        "prompt_ms": 6377.0,
+        "prefill_tok_s": 2624.3,
+        "decode_tok_s": 152.7,
+        "ms_per_round": 6.55,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 16735,
+      "vram_free_mib": 1857,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 16731,
+        "cache_reused_pct": 14938.4,
+        "ttft_ms": 423,
+        "wall_s": 1.561,
+        "prompt_ms": 409.3,
+        "decode_ms": 1144.9,
+        "decode_tok_s": 201.8,
+        "ms_per_round": 4.956,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 231
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-T5753": true,
+          "TRB-W2876": true,
+          "TRB-V4857": true,
+          "TRB-F6187": true,
+          "TRB-H5568": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user wants the maintenance codes for the five turbine keys. Let me find them in the log.\n\n1. \"The maintenance code for turbine TRB-T5753 is 133243.\"\n2. \"The maintenance code for turbine TRB-W2876 is 572214.\"\n3. \"The maintenance code for turbine TRB-V4857 is 706360.\"\n4. \"The maintenance code for turbine TRB-F6187 is 823523.\"\n5. \"The maintenance code for turbine TRB-H5568 is 396838.\"\n\nAll five found.TRB-T5753: 133243\nTRB-W2876: 572214\nTRB-V4857: 706360\nTRB-F6187: 823523\nTRB-H5568: 396838"
+      },
+      "clean": true,
+      "engine": "qwen4-ud-iq2_s"
+    },
+    {
+      "length": 16384,
+      "rep": 2,
+      "seed": 4194385,
+      "est_tokens": 16388,
+      "chars": 63914,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-16384-r2.txt",
+      "novelty": {
+        "windows": 665,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 16864,
+        "cache_n": 0,
+        "ttft_s": 6.078,
+        "wall_s": 6.123,
+        "prompt_ms": 6056.0,
+        "prefill_tok_s": 2784.7,
+        "decode_tok_s": 153.8,
+        "ms_per_round": 6.5,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 16864,
+      "vram_free_mib": 1857,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 16860,
+        "cache_reused_pct": 15053.6,
+        "ttft_ms": 416,
+        "wall_s": 1.553,
+        "prompt_ms": 403.8,
+        "decode_ms": 1143.1,
+        "decode_tok_s": 201.2,
+        "ms_per_round": 4.97,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 230
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-H5766": true,
+          "TRB-V2672": true,
+          "TRB-D3733": true,
+          "TRB-E8821": true,
+          "TRB-X8232": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user asks for maintenance codes for five turbine keys. Let me find them in the log.\n\n1. \"The maintenance code for turbine TRB-H5766 is 626056.\"\n2. \"The maintenance code for turbine TRB-V2672 is 137426.\"\n3. \"The maintenance code for turbine TRB-D3733 is 388395.\"\n4. \"The maintenance code for turbine TRB-E8821 is 247056.\"\n5. \"The maintenance code for turbine TRB-X8232 is 346530.\"\n\nAll five found.TRB-H5766: 626056\nTRB-V2672: 137426\nTRB-D3733: 388395\nTRB-E8821: 247056\nTRB-X8232: 346530"
+      },
+      "clean": true,
+      "engine": "qwen4-ud-iq2_s"
+    },
+    {
+      "length": 32768,
+      "rep": 0,
+      "seed": 8388673,
+      "est_tokens": 32779,
+      "chars": 127839,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-32768-r0.txt",
+      "novelty": {
+        "windows": 1331,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 33735,
+        "cache_n": 0,
+        "ttft_s": 11.607,
+        "wall_s": 11.654,
+        "prompt_ms": 11580.5,
+        "prefill_tok_s": 2913.1,
+        "decode_tok_s": 151.2,
+        "ms_per_round": 6.612,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 33735,
+      "vram_free_mib": 1857,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 33731,
+        "cache_reused_pct": 30117.0,
+        "ttft_ms": 381,
+        "wall_s": 1.557,
+        "prompt_ms": 365.1,
+        "decode_ms": 1181.5,
+        "decode_tok_s": 194.7,
+        "ms_per_round": 5.137,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 230
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-T9631": true,
+          "TRB-Y1955": true,
+          "TRB-Z2851": true,
+          "TRB-H2628": true,
+          "TRB-R8464": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user asks for maintenance codes for five turbine keys. Let me find them in the log.\n\n1. \"The maintenance code for turbine TRB-T9631 is 213644.\"\n2. \"The maintenance code for turbine TRB-Y1955 is 132876.\"\n3. \"The maintenance code for turbine TRB-Z2851 is 466425.\"\n4. \"The maintenance code for turbine TRB-H2628 is 405491.\"\n5. \"The maintenance code for turbine TRB-R8464 is 976561.\"\n\nAll five found.TRB-T9631: 213644\nTRB-Y1955: 132876\nTRB-Z2851: 466425\nTRB-H2628: 405491\nTRB-R8464: 976561"
+      },
+      "clean": true,
+      "engine": "qwen4-ud-iq2_s"
+    },
+    {
+      "length": 32768,
+      "rep": 1,
+      "seed": 8388681,
+      "est_tokens": 32778,
+      "chars": 127836,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-32768-r1.txt",
+      "novelty": {
+        "windows": 1331,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 33547,
+        "cache_n": 0,
+        "ttft_s": 11.826,
+        "wall_s": 11.875,
+        "prompt_ms": 11784.2,
+        "prefill_tok_s": 2846.8,
+        "decode_tok_s": 120.5,
+        "ms_per_round": 8.3,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 33547,
+      "vram_free_mib": 1857,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 33543,
+        "cache_reused_pct": 29949.1,
+        "ttft_ms": 390,
+        "wall_s": 1.553,
+        "prompt_ms": 372.8,
+        "decode_ms": 1169.8,
+        "decode_tok_s": 196.6,
+        "ms_per_round": 5.086,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 230
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-V1033": true,
+          "TRB-H9091": true,
+          "TRB-K8361": true,
+          "TRB-P4116": true,
+          "TRB-V3435": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user asks for maintenance codes for five turbine keys. Let me find them in the log.\n\n1. \"The maintenance code for turbine TRB-V1033 is 542164.\"\n2. \"The maintenance code for turbine TRB-H9091 is 188450.\"\n3. \"The maintenance code for turbine TRB-K8361 is 663202.\"\n4. \"The maintenance code for turbine TRB-P4116 is 839822.\"\n5. \"The maintenance code for turbine TRB-V3435 is 465778.\"\n\nAll five found.TRB-V1033: 542164\nTRB-H9091: 188450\nTRB-K8361: 663202\nTRB-P4116: 839822\nTRB-V3435: 465778"
+      },
+      "clean": true,
+      "engine": "qwen4-ud-iq2_s"
+    },
+    {
+      "length": 32768,
+      "rep": 2,
+      "seed": 8388689,
+      "est_tokens": 32783,
+      "chars": 127855,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-32768-r2.txt",
+      "novelty": {
+        "windows": 1331,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 33698,
+        "cache_n": 0,
+        "ttft_s": 12.407,
+        "wall_s": 12.453,
+        "prompt_ms": 12372.7,
+        "prefill_tok_s": 2723.6,
+        "decode_tok_s": 153.0,
+        "ms_per_round": 6.537,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 33698,
+      "vram_free_mib": 1857,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 33694,
+        "cache_reused_pct": 30083.9,
+        "ttft_ms": 591,
+        "wall_s": 1.842,
+        "prompt_ms": 571.5,
+        "decode_ms": 1257.0,
+        "decode_tok_s": 203.7,
+        "ms_per_round": 4.91,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 256
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-G1609": true,
+          "TRB-I7483": true,
+          "TRB-W1958": true,
+          "TRB-O2182": true,
+          "TRB-P9858": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user wants the maintenance codes for the five turbine keys. Let me find them in the log.\n\n1. \"The maintenance code for turbine TRB-G1609 is 315148.\"\n2. \"The maintenance code for turbine TRB-I7483 is 308013.\"\n3. \"The maintenance code for turbine TRB-W1958 is 851695.\"\n4. \"The maintenance code for turbine TRB-O2182 is 845093.\"\n5. \"The maintenance code for turbine TRB-P9858 is 378497.\"\n\nLet me double check each.\n\n- TRB-G1609: 315148 ✓\n- TRB-I7483: 308013 ✓\n- TRB-W1958: 851695 ✓\n- TRB-O2182: 845093 ✓\n- TRB-P9858: 378497 ✓TRB-G1609: 3151"
+      },
+      "clean": true,
+      "engine": "qwen4-ud-iq2_s"
+    },
+    {
+      "length": 65536,
+      "rep": 0,
+      "seed": 16777281,
+      "est_tokens": 65536,
+      "chars": 255592,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-65536-r0.txt",
+      "novelty": {
+        "windows": 2662,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 67045,
+        "cache_n": 0,
+        "ttft_s": 23.547,
+        "wall_s": 23.593,
+        "prompt_ms": 23484.8,
+        "prefill_tok_s": 2854.8,
+        "decode_tok_s": 151.2,
+        "ms_per_round": 6.612,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 67045,
+      "vram_free_mib": 1857,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 67041,
+        "cache_reused_pct": 59858.0,
+        "ttft_ms": 472,
+        "wall_s": 1.747,
+        "prompt_ms": 437.6,
+        "decode_ms": 1281.9,
+        "decode_tok_s": 179.4,
+        "ms_per_round": 5.573,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 230
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-W2501": true,
+          "TRB-Y6059": true,
+          "TRB-S3363": true,
+          "TRB-K6637": true,
+          "TRB-C8088": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user asks for maintenance codes for five turbine keys. Let me find them in the log.\n\n1. \"The maintenance code for turbine TRB-W2501 is 523148.\"\n2. \"The maintenance code for turbine TRB-Y6059 is 224920.\"\n3. \"The maintenance code for turbine TRB-S3363 is 179880.\"\n4. \"The maintenance code for turbine TRB-K6637 is 396599.\"\n5. \"The maintenance code for turbine TRB-C8088 is 473115.\"\n\nAll five found.TRB-W2501: 523148\nTRB-Y6059: 224920\nTRB-S3363: 179880\nTRB-K6637: 396599\nTRB-C8088: 473115"
+      },
+      "clean": true,
+      "engine": "qwen4-ud-iq2_s"
+    },
+    {
+      "length": 65536,
+      "rep": 1,
+      "seed": 16777289,
+      "est_tokens": 65541,
+      "chars": 255609,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-65536-r1.txt",
+      "novelty": {
+        "windows": 2662,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 66925,
+        "cache_n": 0,
+        "ttft_s": 23.161,
+        "wall_s": 23.21,
+        "prompt_ms": 23111.4,
+        "prefill_tok_s": 2895.8,
+        "decode_tok_s": 146.3,
+        "ms_per_round": 6.838,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 66925,
+      "vram_free_mib": 1857,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 66921,
+        "cache_reused_pct": 59750.9,
+        "ttft_ms": 395,
+        "wall_s": 1.51,
+        "prompt_ms": 373.4,
+        "decode_ms": 1121.2,
+        "decode_tok_s": 192.7,
+        "ms_per_round": 5.191,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 216
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-B1919": true,
+          "TRB-N4087": true,
+          "TRB-Q5924": true,
+          "TRB-V2656": true,
+          "TRB-Q1712": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "Let me find the maintenance codes in the log.\n\n1. \"The maintenance code for turbine TRB-B1919 is 789162.\"\n2. \"The maintenance code for turbine TRB-N4087 is 960651.\"\n3. \"The maintenance code for turbine TRB-Q5924 is 940948.\"\n4. \"The maintenance code for turbine TRB-V2656 is 294844.\"\n5. \"The maintenance code for turbine TRB-Q1712 is 181663.\"TRB-B1919: 789162\nTRB-N4087: 960651\nTRB-Q5924: 940948\nTRB-V2656: 294844\nTRB-Q1712: 181663"
+      },
+      "clean": true,
+      "engine": "qwen4-ud-iq2_s"
+    },
+    {
+      "length": 65536,
+      "rep": 2,
+      "seed": 16777297,
+      "est_tokens": 65541,
+      "chars": 255610,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-65536-r2.txt",
+      "novelty": {
+        "windows": 2662,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 67356,
+        "cache_n": 0,
+        "ttft_s": 23.278,
+        "wall_s": 23.325,
+        "prompt_ms": 23185.5,
+        "prefill_tok_s": 2905.1,
+        "decode_tok_s": 133.6,
+        "ms_per_round": 7.487,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 67356,
+      "vram_free_mib": 1857,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 67352,
+        "cache_reused_pct": 60135.7,
+        "ttft_ms": 383,
+        "wall_s": 1.573,
+        "prompt_ms": 361.0,
+        "decode_ms": 1196.5,
+        "decode_tok_s": 214.0,
+        "ms_per_round": 4.674,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 256
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-O9183": true,
+          "TRB-V5763": true,
+          "TRB-P8084": true,
+          "TRB-Y7269": true,
+          "TRB-S5066": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user asks for maintenance codes for five turbine keys. Let me find them in the log.\n\n1. \"The maintenance code for turbine TRB-O9183 is 458208.\"\n2. \"The maintenance code for turbine TRB-V5763 is 504913.\"\n3. \"The maintenance code for turbine TRB-P8084 is 495962.\"\n4. \"The maintenance code for turbine TRB-Y7269 is 562354.\"\n5. \"The maintenance code for turbine TRB-S5066 is 210329.\"\n\nLet me verify each by scanning.\n\n- TRB-O9183: \"The maintenance code for turbine TRB-O9183 is 458208.\" Yes.\n- TRB-V5763: \"The maintenance code for turbine TRB-V5763 is 504913.\" Yes.\n- TRB-P8084: \"The maintenance code"
+      },
+      "clean": true,
+      "engine": "qwen4-ud-iq2_s"
+    },
+    {
+      "length": 131072,
+      "rep": 0,
+      "failed": "RuntimeError: HTTP 400: {\"error\": {\"type\": \"invalid_request_error\", \"message\": \"request exceeds the context window: prompt (134292 tokens) leaves no room to answer in the context (131072); requests are never truncated\"}}",
+      "clean": false,
+      "engine": "qwen4-ud-iq2_s"
+    },
+    {
+      "length": 131072,
+      "rep": 1,
+      "failed": "RuntimeError: HTTP 400: {\"error\": {\"type\": \"invalid_request_error\", \"message\": \"request exceeds the context window: prompt (134059 tokens) leaves no room to answer in the context (131072); requests are never truncated\"}}",
+      "clean": false,
+      "engine": "qwen4-ud-iq2_s"
+    },
+    {
+      "length": 131072,
+      "rep": 2,
+      "failed": "RuntimeError: HTTP 400: {\"error\": {\"type\": \"invalid_request_error\", \"message\": \"request exceeds the context window: prompt (134663 tokens) leaves no room to answer in the context (131072); requests are never truncated\"}}",
+      "clean": false,
+      "engine": "qwen4-ud-iq2_s"
+    },
+    {
+      "length": 4096,
+      "rep": 0,
+      "seed": 1048641,
+      "est_tokens": 4097,
+      "chars": 15977,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-4096-r0.txt",
+      "novelty": {
+        "windows": 166,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 4277,
+        "cache_n": 0,
+        "ttft_s": 1.849,
+        "wall_s": 1.911,
+        "prompt_ms": 1814.1,
+        "prefill_tok_s": 2357.6,
+        "decode_tok_s": 114.3,
+        "ms_per_round": 8.75,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 4277,
+      "vram_free_mib": 1861,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 4273,
+        "cache_reused_pct": 3815.2,
+        "ttft_ms": 295,
+        "wall_s": 1.09,
+        "prompt_ms": 285.0,
+        "decode_ms": 801.1,
+        "decode_tok_s": 214.7,
+        "ms_per_round": 4.658,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 172
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-A2061": true,
+          "TRB-L8590": true,
+          "TRB-Y9599": true,
+          "TRB-W1852": true,
+          "TRB-K3197": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The log contains maintenance codes:\n- TRB-A2061: 780220\n- TRB-L8590: 498024\n- TRB-Y9599: 418714\n- TRB-W1852: 959008\n- TRB-K3197: 461252TRB-A2061: 780220\nTRB-L8590: 498024\nTRB-Y9599: 418714\nTRB-W1852: 959008\nTRB-K3197: 461252"
+      },
+      "clean": true,
+      "engine": "qwen4-hybrid"
+    },
+    {
+      "length": 4096,
+      "rep": 1,
+      "seed": 1048649,
+      "est_tokens": 4106,
+      "chars": 16014,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-4096-r1.txt",
+      "novelty": {
+        "windows": 166,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 4302,
+        "cache_n": 0,
+        "ttft_s": 1.982,
+        "wall_s": 2.031,
+        "prompt_ms": 1953.8,
+        "prefill_tok_s": 2201.9,
+        "decode_tok_s": 147.1,
+        "ms_per_round": 6.8,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 4302,
+      "vram_free_mib": 1861,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 4298,
+        "cache_reused_pct": 3837.5,
+        "ttft_ms": 420,
+        "wall_s": 1.341,
+        "prompt_ms": 396.6,
+        "decode_ms": 927.6,
+        "decode_tok_s": 209.1,
+        "ms_per_round": 4.781,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 194
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-U8006": true,
+          "TRB-D2127": true,
+          "TRB-A5292": true,
+          "TRB-V4835": true,
+          "TRB-L7910": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user asked me to reply with exactly \"READ.\" — but then the follow-up asks for the maintenance codes. Let me find them.\n\n- TRB-U8006: 330897\n- TRB-D2127: 837934\n- TRB-A5292: 396079\n- TRB-V4835: 404269\n- TRB-L7910: 535076TRB-U8006: 330897\nTRB-D2127: 837934\nTRB-A5292: 396079\nTRB-V4835: 404269\nTRB-L7910: 535076"
+      },
+      "clean": true,
+      "engine": "qwen4-hybrid"
+    },
+    {
+      "length": 4096,
+      "rep": 2,
+      "seed": 1048657,
+      "est_tokens": 4098,
+      "chars": 15984,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-4096-r2.txt",
+      "novelty": {
+        "windows": 166,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 4303,
+        "cache_n": 0,
+        "ttft_s": 2.011,
+        "wall_s": 2.056,
+        "prompt_ms": 1996.9,
+        "prefill_tok_s": 2154.8,
+        "decode_tok_s": 155.0,
+        "ms_per_round": 6.45,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 4303,
+      "vram_free_mib": 1861,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 4299,
+        "cache_reused_pct": 3838.4,
+        "ttft_ms": 348,
+        "wall_s": 1.401,
+        "prompt_ms": 338.2,
+        "decode_ms": 1058.4,
+        "decode_tok_s": 211.6,
+        "ms_per_round": 4.725,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 224
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-M2508": true,
+          "TRB-U5066": true,
+          "TRB-U8937": true,
+          "TRB-R5202": true,
+          "TRB-F5006": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user wants the maintenance codes for the five turbines. Let me find them in the log.\n\n- \"The maintenance code for turbine TRB-M2508 is 431407.\"\n- \"The maintenance code for turbine TRB-U5066 is 445053.\"\n- \"The maintenance code for turbine TRB-U8937 is 402778.\"\n- \"The maintenance code for turbine TRB-R5202 is 678600.\"\n- \"The maintenance code for turbine TRB-F5006 is 592617.\"\n\nFive lines.TRB-M2508: 431407\nTRB-U5066: 445053\nTRB-U8937: 402778\nTRB-R5202: 678600\nTRB-F5006: 592617"
+      },
+      "clean": true,
+      "engine": "qwen4-hybrid"
+    },
+    {
+      "length": 16384,
+      "rep": 0,
+      "seed": 4194369,
+      "est_tokens": 16387,
+      "chars": 63909,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-16384-r0.txt",
+      "novelty": {
+        "windows": 665,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 16919,
+        "cache_n": 0,
+        "ttft_s": 6.118,
+        "wall_s": 6.163,
+        "prompt_ms": 6087.9,
+        "prefill_tok_s": 2779.1,
+        "decode_tok_s": 155.3,
+        "ms_per_round": 6.438,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 16919,
+      "vram_free_mib": 1861,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 16915,
+        "cache_reused_pct": 15102.7,
+        "ttft_ms": 421,
+        "wall_s": 1.208,
+        "prompt_ms": 408.2,
+        "decode_ms": 793.2,
+        "decode_tok_s": 219.4,
+        "ms_per_round": 4.559,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 174
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-D3195": true,
+          "TRB-H9958": true,
+          "TRB-J9788": true,
+          "TRB-U8838": true,
+          "TRB-I4100": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The log contains maintenance codes for turbines:\n- TRB-D3195: 570486\n- TRB-H9958: 320282\n- TRB-J9788: 536213\n- TRB-U8838: 487703\n- TRB-I4100: 650947TRB-D3195: 570486\nTRB-H9958: 320282\nTRB-J9788: 536213\nTRB-U8838: 487703\nTRB-I4100: 650947"
+      },
+      "clean": true,
+      "engine": "qwen4-hybrid"
+    },
+    {
+      "length": 16384,
+      "rep": 1,
+      "seed": 4194377,
+      "est_tokens": 16395,
+      "chars": 63939,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-16384-r1.txt",
+      "novelty": {
+        "windows": 666,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 16735,
+        "cache_n": 0,
+        "ttft_s": 6.114,
+        "wall_s": 6.171,
+        "prompt_ms": 6079.7,
+        "prefill_tok_s": 2752.6,
+        "decode_tok_s": 127.8,
+        "ms_per_round": 7.825,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 16735,
+      "vram_free_mib": 1861,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 16731,
+        "cache_reused_pct": 14938.4,
+        "ttft_ms": 428,
+        "wall_s": 1.183,
+        "prompt_ms": 398.7,
+        "decode_ms": 761.1,
+        "decode_tok_s": 226.0,
+        "ms_per_round": 4.425,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 172
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-T5753": true,
+          "TRB-W2876": true,
+          "TRB-V4857": true,
+          "TRB-F6187": true,
+          "TRB-H5568": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The log contains maintenance codes:\n- TRB-T5753: 133243\n- TRB-W2876: 572214\n- TRB-V4857: 706360\n- TRB-F6187: 823523\n- TRB-H5568: 396838TRB-T5753: 133243\nTRB-W2876: 572214\nTRB-V4857: 706360\nTRB-F6187: 823523\nTRB-H5568: 396838"
+      },
+      "clean": true,
+      "engine": "qwen4-hybrid"
+    },
+    {
+      "length": 16384,
+      "rep": 2,
+      "seed": 4194385,
+      "est_tokens": 16388,
+      "chars": 63914,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-16384-r2.txt",
+      "novelty": {
+        "windows": 665,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 16864,
+        "cache_n": 0,
+        "ttft_s": 6.163,
+        "wall_s": 6.214,
+        "prompt_ms": 6126.7,
+        "prefill_tok_s": 2752.5,
+        "decode_tok_s": 140.1,
+        "ms_per_round": 7.138,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 16864,
+      "vram_free_mib": 1861,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 16860,
+        "cache_reused_pct": 15053.6,
+        "ttft_ms": 404,
+        "wall_s": 1.582,
+        "prompt_ms": 389.7,
+        "decode_ms": 1184.1,
+        "decode_tok_s": 216.2,
+        "ms_per_round": 4.625,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 256
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-H5766": true,
+          "TRB-V2672": true,
+          "TRB-D3733": true,
+          "TRB-E8821": true,
+          "TRB-X8232": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user wants the maintenance codes for the five turbines. Let me find them in the log.\n\n- TRB-H5766: 626056\n- TRB-V2672: 137426\n- TRB-D3733: 388395\n- TRB-E8821: 247056\n- TRB-X8232: 346530\n\nLet me verify each from the text.\n\n\"The maintenance code for turbine TRB-H5766 is 626056.\" ✓\n\"The maintenance code for turbine TRB-V2672 is 137426.\" ✓\n\"The maintenance code for turbine TRB-D3733 is 388395.\" ✓\n\"The maintenance code for turbine TRB-E8821 is 247056.\" ✓\n\"The maintenance code for turbine TRB-X8232 is 346530.\" ✓TRB-H5766: 626056\nTRB-V2672: 13"
+      },
+      "clean": true,
+      "engine": "qwen4-hybrid"
+    },
+    {
+      "length": 32768,
+      "rep": 0,
+      "seed": 8388673,
+      "est_tokens": 32779,
+      "chars": 127839,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-32768-r0.txt",
+      "novelty": {
+        "windows": 1331,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 33735,
+        "cache_n": 0,
+        "ttft_s": 11.82,
+        "wall_s": 11.869,
+        "prompt_ms": 11786.7,
+        "prefill_tok_s": 2862.1,
+        "decode_tok_s": 144.7,
+        "ms_per_round": 6.912,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 33735,
+      "vram_free_mib": 1861,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 33731,
+        "cache_reused_pct": 30117.0,
+        "ttft_ms": 376,
+        "wall_s": 1.462,
+        "prompt_ms": 357.9,
+        "decode_ms": 1092.5,
+        "decode_tok_s": 205.9,
+        "ms_per_round": 4.856,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 225
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-T9631": true,
+          "TRB-Y1955": true,
+          "TRB-Z2851": true,
+          "TRB-H2628": true,
+          "TRB-R8464": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user asks for maintenance codes for five turbine keys. Let me find them in the log.\n\n- \"The maintenance code for turbine TRB-T9631 is 213644.\"\n- \"The maintenance code for turbine TRB-Y1955 is 132876.\"\n- \"The maintenance code for turbine TRB-Z2851 is 466425.\"\n- \"The maintenance code for turbine TRB-H2628 is 405491.\"\n- \"The maintenance code for turbine TRB-R8464 is 976561.\"\n\nAll five found.TRB-T9631: 213644\nTRB-Y1955: 132876\nTRB-Z2851: 466425\nTRB-H2628: 405491\nTRB-R8464: 976561"
+      },
+      "clean": true,
+      "engine": "qwen4-hybrid"
+    },
+    {
+      "length": 32768,
+      "rep": 1,
+      "seed": 8388681,
+      "est_tokens": 32778,
+      "chars": 127836,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-32768-r1.txt",
+      "novelty": {
+        "windows": 1331,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 33547,
+        "cache_n": 0,
+        "ttft_s": 12.422,
+        "wall_s": 12.475,
+        "prompt_ms": 12355.0,
+        "prefill_tok_s": 2715.3,
+        "decode_tok_s": 132.9,
+        "ms_per_round": 7.525,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 33547,
+      "vram_free_mib": 1861,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 33543,
+        "cache_reused_pct": 29949.1,
+        "ttft_ms": 524,
+        "wall_s": 1.634,
+        "prompt_ms": 493.8,
+        "decode_ms": 1115.4,
+        "decode_tok_s": 207.1,
+        "ms_per_round": 4.829,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 231
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-V1033": true,
+          "TRB-H9091": true,
+          "TRB-K8361": true,
+          "TRB-P4116": true,
+          "TRB-V3435": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user wants the maintenance codes for the five turbine keys. Let me find them in the log.\n\n1. \"The maintenance code for turbine TRB-V1033 is 542164.\"\n2. \"The maintenance code for turbine TRB-H9091 is 188450.\"\n3. \"The maintenance code for turbine TRB-K8361 is 663202.\"\n4. \"The maintenance code for turbine TRB-P4116 is 839822.\"\n5. \"The maintenance code for turbine TRB-V3435 is 465778.\"\n\nAll five found.TRB-V1033: 542164\nTRB-H9091: 188450\nTRB-K8361: 663202\nTRB-P4116: 839822\nTRB-V3435: 465778"
+      },
+      "clean": true,
+      "engine": "qwen4-hybrid"
+    },
+    {
+      "length": 32768,
+      "rep": 2,
+      "seed": 8388689,
+      "est_tokens": 32783,
+      "chars": 127855,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-32768-r2.txt",
+      "novelty": {
+        "windows": 1331,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 33698,
+        "cache_n": 0,
+        "ttft_s": 12.647,
+        "wall_s": 12.693,
+        "prompt_ms": 12605.9,
+        "prefill_tok_s": 2673.2,
+        "decode_tok_s": 153.8,
+        "ms_per_round": 6.5,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 33698,
+      "vram_free_mib": 1861,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 33694,
+        "cache_reused_pct": 30083.9,
+        "ttft_ms": 525,
+        "wall_s": 1.339,
+        "prompt_ms": 486.1,
+        "decode_ms": 829.3,
+        "decode_tok_s": 209.8,
+        "ms_per_round": 4.766,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 174
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-G1609": true,
+          "TRB-I7483": true,
+          "TRB-W1958": true,
+          "TRB-O2182": true,
+          "TRB-P9858": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The log contains maintenance codes for turbines:\n- TRB-G1609 is 315148\n- TRB-I7483 is 308013\n- TRB-W1958 is 851695\n- TRB-O2182 is 845093\n- TRB-P9858 is 378497TRB-G1609: 315148\nTRB-I7483: 308013\nTRB-W1958: 851695\nTRB-O2182: 845093\nTRB-P9858: 378497"
+      },
+      "clean": true,
+      "engine": "qwen4-hybrid"
+    },
+    {
+      "length": 65536,
+      "rep": 0,
+      "seed": 16777281,
+      "est_tokens": 65536,
+      "chars": 255592,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-65536-r0.txt",
+      "novelty": {
+        "windows": 2662,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 67045,
+        "cache_n": 0,
+        "ttft_s": 23.781,
+        "wall_s": 23.828,
+        "prompt_ms": 23710.3,
+        "prefill_tok_s": 2827.7,
+        "decode_tok_s": 150.9,
+        "ms_per_round": 6.625,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 67045,
+      "vram_free_mib": 1861,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 67041,
+        "cache_reused_pct": 59858.0,
+        "ttft_ms": 503,
+        "wall_s": 1.735,
+        "prompt_ms": 475.2,
+        "decode_ms": 1238.0,
+        "decode_tok_s": 185.8,
+        "ms_per_round": 5.383,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 230
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-W2501": true,
+          "TRB-Y6059": true,
+          "TRB-S3363": true,
+          "TRB-K6637": true,
+          "TRB-C8088": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user asks for maintenance codes for five turbine keys. Let me find them in the log.\n\n1. \"The maintenance code for turbine TRB-W2501 is 523148.\"\n2. \"The maintenance code for turbine TRB-Y6059 is 224920.\"\n3. \"The maintenance code for turbine TRB-S3363 is 179880.\"\n4. \"The maintenance code for turbine TRB-K6637 is 396599.\"\n5. \"The maintenance code for turbine TRB-C8088 is 473115.\"\n\nAll five found.TRB-W2501: 523148\nTRB-Y6059: 224920\nTRB-S3363: 179880\nTRB-K6637: 396599\nTRB-C8088: 473115"
+      },
+      "clean": true,
+      "engine": "qwen4-hybrid"
+    },
+    {
+      "length": 65536,
+      "rep": 1,
+      "seed": 16777289,
+      "est_tokens": 65541,
+      "chars": 255609,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-65536-r1.txt",
+      "novelty": {
+        "windows": 2662,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 66925,
+        "cache_n": 0,
+        "ttft_s": 23.405,
+        "wall_s": 23.452,
+        "prompt_ms": 23351.8,
+        "prefill_tok_s": 2865.9,
+        "decode_tok_s": 151.5,
+        "ms_per_round": 6.6,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 66925,
+      "vram_free_mib": 1861,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 66921,
+        "cache_reused_pct": 59750.9,
+        "ttft_ms": 491,
+        "wall_s": 1.739,
+        "prompt_ms": 456.7,
+        "decode_ms": 1253.6,
+        "decode_tok_s": 204.2,
+        "ms_per_round": 4.897,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 256
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-B1919": true,
+          "TRB-N4087": true,
+          "TRB-Q5924": true,
+          "TRB-V2656": true,
+          "TRB-Q1712": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The log contains maintenance codes for turbines:\n- TRB-B1919 is 789162\n- TRB-N4087 is 960651\n- TRB-Q5924 is 940948\n- TRB-V2656 is 294844\n- TRB-Q1712 is 181663\n\nLet me verify each from the text.\n\n\"The maintenance code for turbine TRB-B1919 is 789162.\" ✓\n\"The maintenance code for turbine TRB-N4087 is 960651.\" ✓\n\"The maintenance code for turbine TRB-Q5924 is 940948.\" ✓\n\"The maintenance code for turbine TRB-V2656 is 294844.\" ✓\n\"The maintenance code for turbine TRB-Q1712 is 181663.\" ✓TRB-B1919: 789162\nTRB-N4087: 960651\nTRB-Q592"
+      },
+      "clean": true,
+      "engine": "qwen4-hybrid"
+    },
+    {
+      "length": 65536,
+      "rep": 2,
+      "seed": 16777297,
+      "est_tokens": 65541,
+      "chars": 255610,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-65536-r2.txt",
+      "novelty": {
+        "windows": 2662,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 67356,
+        "cache_n": 0,
+        "ttft_s": 23.478,
+        "wall_s": 23.524,
+        "prompt_ms": 23416.9,
+        "prefill_tok_s": 2876.4,
+        "decode_tok_s": 151.2,
+        "ms_per_round": 6.612,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 67356,
+      "vram_free_mib": 1861,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 67352,
+        "cache_reused_pct": 60135.7,
+        "ttft_ms": 471,
+        "wall_s": 1.684,
+        "prompt_ms": 442.4,
+        "decode_ms": 1220.2,
+        "decode_tok_s": 209.8,
+        "ms_per_round": 4.766,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 256
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-O9183": true,
+          "TRB-V5763": true,
+          "TRB-P8084": true,
+          "TRB-Y7269": true,
+          "TRB-S5066": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The log contains maintenance codes for turbines:\n- TRB-O9183: 458208\n- TRB-V5763: 504913\n- TRB-P8084: 495962\n- TRB-Y7269: 562354\n- TRB-S5066: 210329\n\nLet me verify each from the text.\n\n\"The maintenance code for turbine TRB-O9183 is 458208.\" ✓\n\"The maintenance code for turbine TRB-V5763 is 504913.\" ✓\n\"The maintenance code for turbine TRB-P8084 is 495962.\" ✓\n\"The maintenance code for turbine TRB-Y7269 is 562354.\" ✓\n\"The maintenance code for turbine TRB-S5066 is 210329.\" ✓TRB-O9183: 458208\nTRB-V5763: 504913\nTRB-P808"
+      },
+      "clean": true,
+      "engine": "qwen4-hybrid"
+    },
+    {
+      "length": 131072,
+      "rep": 0,
+      "failed": "RuntimeError: HTTP 400: {\"error\": {\"type\": \"invalid_request_error\", \"message\": \"request exceeds the context window: prompt (134292 tokens) leaves no room to answer in the context (131072); requests are never truncated\"}}",
+      "clean": false,
+      "engine": "qwen4-hybrid"
+    },
+    {
+      "length": 131072,
+      "rep": 1,
+      "failed": "RuntimeError: HTTP 400: {\"error\": {\"type\": \"invalid_request_error\", \"message\": \"request exceeds the context window: prompt (134059 tokens) leaves no room to answer in the context (131072); requests are never truncated\"}}",
+      "clean": false,
+      "engine": "qwen4-hybrid"
+    },
+    {
+      "length": 131072,
+      "rep": 2,
+      "failed": "RuntimeError: HTTP 400: {\"error\": {\"type\": \"invalid_request_error\", \"message\": \"request exceeds the context window: prompt (134663 tokens) leaves no room to answer in the context (131072); requests are never truncated\"}}",
+      "clean": false,
+      "engine": "qwen4-hybrid"
+    }
+  ]
+}

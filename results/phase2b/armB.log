@@ -1,0 +1,51 @@
+[gpulock] acquired by p2b-armB
+  [armB] r0 base     prose    rc=0 ms/rnd=5.7104 tpr=1.0 acc=None tok/s=175.11 slots=10240 vfree=2006
+  [armB] r0 base     code     rc=0 ms/rnd=5.6104 tpr=1.0 acc=None tok/s=178.26 slots=10240 vfree=2006
+  [armB] r0 base     agentic  rc=0 ms/rnd=5.7042 tpr=1.0 acc=None tok/s=175.3 slots=10240 vfree=2006
+  [armB] r0 mtp_k2   prose    rc=0 ms/rnd=7.1873 tpr=1.52 acc=0.9429 tok/s=212.02 slots=10240 vfree=1095
+  [armB] r0 mtp_k2   code     rc=0 ms/rnd=7.352 tpr=1.92 acc=1.0 tok/s=261.16 slots=10240 vfree=1095
+  [armB] r0 mtp_k2   agentic  rc=0 ms/rnd=6.9984 tpr=1.52 acc=0.9706 tok/s=217.75 slots=10240 vfree=1095
+  [armB] r0 mtp_k3   prose    rc=0 ms/rnd=7.83 tpr=1.6 acc=0.7059 tok/s=204.35 slots=10240 vfree=1081
+  [armB] r0 mtp_k3   code     rc=0 ms/rnd=8.5881 tpr=2.31 acc=0.9649 tok/s=266.15 slots=10240 vfree=1081
+  [armB] r0 mtp_k3   agentic  rc=0 ms/rnd=7.7203 tpr=1.63 acc=0.881 tok/s=210.77 slots=10240 vfree=1081
+  [armB] r0 mtp_k4   prose    rc=0 ms/rnd=8.1467 tpr=1.6 acc=0.6316 tok/s=196.39 slots=10240 vfree=1067
+  [armB] r0 mtp_k4   code     rc=0 ms/rnd=9.4675 tpr=2.45 acc=0.9667 tok/s=253.51 slots=10240 vfree=1067
+  [armB] r0 mtp_k4   agentic  rc=0 ms/rnd=7.8068 tpr=1.63 acc=0.881 tok/s=208.43 slots=10240 vfree=1075
+  [armB] r0 mtp_k4_ch prose    rc=0 ms/rnd=8.4083 tpr=1.6 acc=0.6102 tok/s=190.27 slots=10240 vfree=1055
+  [armB] r0 mtp_k4_ch code     rc=0 ms/rnd=10.5714 tpr=3.46 acc=0.9857 tok/s=324.35 slots=10240 vfree=1047
+  [armB] r0 mtp_k4_ch agentic  rc=0 ms/rnd=7.8373 tpr=1.63 acc=0.8605 tok/s=207.63 slots=10240 vfree=1060
+  [armB] r1 mtp_k4_ch prose    rc=0 ms/rnd=8.1475 tpr=1.64 acc=0.6441 tok/s=199.71 slots=10240 vfree=1055
+  [armB] r1 mtp_k4_ch code     rc=0 ms/rnd=10.5276 tpr=3.41 acc=0.9722 tok/s=314.46 slots=10240 vfree=1055
+  [armB] r1 mtp_k4_ch agentic  rc=0 ms/rnd=7.8593 tpr=1.63 acc=0.8605 tok/s=207.05 slots=10240 vfree=1063
+  [armB] r1 mtp_k4   prose    rc=0 ms/rnd=8.275 tpr=1.6 acc=0.6316 tok/s=193.36 slots=10240 vfree=1067
+  [armB] r1 mtp_k4   code     rc=0 ms/rnd=9.58 tpr=2.45 acc=0.9667 tok/s=250.49 slots=10240 vfree=1067
+  [armB] r1 mtp_k4   agentic  rc=0 ms/rnd=7.8797 tpr=1.63 acc=0.881 tok/s=206.52 slots=10240 vfree=1075
+  [armB] r1 mtp_k3   prose    rc=0 ms/rnd=7.8617 tpr=1.6 acc=0.7059 tok/s=203.5 slots=10240 vfree=1081
+  [armB] r1 mtp_k3   code     rc=0 ms/rnd=8.65 tpr=2.31 acc=0.9649 tok/s=264.22 slots=10240 vfree=1081
+  [armB] r1 mtp_k3   agentic  rc=0 ms/rnd=7.6932 tpr=1.63 acc=0.881 tok/s=211.5 slots=10240 vfree=1081
+  [armB] r1 mtp_k2   prose    rc=0 ms/rnd=7.0429 tpr=1.52 acc=0.9429 tok/s=216.37 slots=10240 vfree=1095
+  [armB] r1 mtp_k2   code     rc=0 ms/rnd=7.31 tpr=1.92 acc=1.0 tok/s=262.66 slots=10240 vfree=1095
+  [armB] r1 mtp_k2   agentic  rc=0 ms/rnd=7.3349 tpr=1.52 acc=0.9706 tok/s=207.73 slots=10240 vfree=1095
+  [armB] r1 base     prose    rc=0 ms/rnd=5.8021 tpr=1.0 acc=None tok/s=172.35 slots=10240 vfree=2009
+  [armB] r1 base     code     rc=0 ms/rnd=5.7448 tpr=1.0 acc=None tok/s=174.08 slots=10240 vfree=2009
+  [armB] r1 base     agentic  rc=0 ms/rnd=5.7771 tpr=1.0 acc=None tok/s=173.11 slots=10240 vfree=2009
+  [armB] r2 base     prose    rc=0 ms/rnd=5.6938 tpr=1.0 acc=None tok/s=175.64 slots=10240 vfree=2009
+  [armB] r2 base     code     rc=0 ms/rnd=5.676 tpr=1.0 acc=None tok/s=176.18 slots=10240 vfree=2009
+  [armB] r2 base     agentic  rc=0 ms/rnd=5.7552 tpr=1.0 acc=None tok/s=173.75 slots=10240 vfree=2009
+  [armB] r2 mtp_k2   prose    rc=0 ms/rnd=7.0524 tpr=1.52 acc=0.9429 tok/s=216.08 slots=10240 vfree=1095
+  [armB] r2 mtp_k2   code     rc=0 ms/rnd=7.356 tpr=1.92 acc=1.0 tok/s=260.99 slots=10240 vfree=1095
+  [armB] r2 mtp_k2   agentic  rc=0 ms/rnd=7.0857 tpr=1.52 acc=0.9706 tok/s=215.05 slots=10240 vfree=1095
+  [armB] r2 mtp_k3   prose    rc=0 ms/rnd=7.855 tpr=1.6 acc=0.7059 tok/s=203.71 slots=10240 vfree=1081
+  [armB] r2 mtp_k3   code     rc=0 ms/rnd=8.581 tpr=2.31 acc=0.9649 tok/s=266.38 slots=10240 vfree=1081
+  [armB] r2 mtp_k3   agentic  rc=0 ms/rnd=7.6932 tpr=1.63 acc=0.881 tok/s=211.51 slots=10240 vfree=1081
+  [armB] r2 mtp_k4   prose    rc=0 ms/rnd=8.1983 tpr=1.6 acc=0.6316 tok/s=195.17 slots=10240 vfree=1067
+  [armB] r2 mtp_k4   code     rc=0 ms/rnd=9.335 tpr=2.45 acc=0.9667 tok/s=257.06 slots=10240 vfree=1067
+  [armB] r2 mtp_k4   agentic  rc=0 ms/rnd=7.8644 tpr=1.63 acc=0.881 tok/s=206.89 slots=10240 vfree=1075
+  [armB] r2 mtp_k4_ch prose    rc=0 ms/rnd=8.2712 tpr=1.64 acc=0.6441 tok/s=196.73 slots=10240 vfree=1055
+  [armB] r2 mtp_k4_ch code     rc=0 ms/rnd=10.5714 tpr=3.46 acc=0.9857 tok/s=324.31 slots=10240 vfree=1047
+  [armB] r2 mtp_k4_ch agentic  rc=0 ms/rnd=7.8441 tpr=1.63 acc=0.8605 tok/s=207.43 slots=10240 vfree=1063
+[gpulock] released by p2b-armB
+
+prompt     arm         ms/rnd    worst   tpr    acc   tok/s  slots  vfree  n
+
+summary: C:\Strata-Qwen4-Bench\raw\phase2b\armB-summary.json

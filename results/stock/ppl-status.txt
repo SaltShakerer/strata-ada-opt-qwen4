@@ -1,0 +1,12 @@
+20:04:33 waiting: RAM 1.6/10.0 GiB, VRAM 461/11000 MiB, lock held
+20:05:34 waiting: RAM 0.6/10.0 GiB, VRAM 382/11000 MiB, lock held
+20:06:34 waiting: RAM 0.3/10.0 GiB, VRAM 188/11000 MiB, lock held
+20:07:34 waiting: RAM 0.3/10.0 GiB, VRAM 193/11000 MiB, lock held
+20:08:34 waiting: RAM 2.4/10.0 GiB, VRAM 239/11000 MiB, lock held
+00:23:59 lock acquired (RAM 17.8 GiB, VRAM 14616 MiB)
+00:23:59 RUN IQ2_S :: C:\Strata-Qwen4-Bench\src\llamacpp\build\bin\llama-perplexity.exe -m C:\Strata-Qwen4-Bench\models\Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf -f C:\Strata-Qwen4-Bench\swarm\zeta\ppl-corpus.txt -c 512 --chunks 8 -ngl 99
+00:24:10   IQ2_S: rc=0 PPL=5.1806 (11s)
+00:24:10 RUN IQ1_M :: C:\Strata-Qwen4-Bench\src\llamacpp\build\bin\llama-perplexity.exe -m C:\Strata-Qwen4-Bench\models\Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf -f C:\Strata-Qwen4-Bench\swarm\zeta\ppl-corpus.txt -c 512 --chunks 8 -ngl 99
+00:24:19   IQ1_M: rc=0 PPL=5.0889 (9s)
+00:24:19 lock released
+00:24:19 PPL 5.1806 -> 5.0889 = -1.77%

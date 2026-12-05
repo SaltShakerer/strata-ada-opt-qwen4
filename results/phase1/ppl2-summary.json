@@ -1,0 +1,62 @@
+[
+  {
+    "tag": "IQ2_S",
+    "rep": 0,
+    "rc": 0,
+    "ppl": 4.2005,
+    "stderr": 0.09713,
+    "sec_per_pass": 0.87,
+    "chunks": 32,
+    "ctx": 512
+  },
+  {
+    "tag": "IQ1_M",
+    "rep": 0,
+    "rc": 0,
+    "ppl": 4.379,
+    "stderr": 0.09931,
+    "sec_per_pass": 1.25,
+    "chunks": 32,
+    "ctx": 512
+  },
+  {
+    "tag": "IQ1_M",
+    "rep": 1,
+    "rc": 0,
+    "ppl": 4.379,
+    "stderr": 0.09931,
+    "sec_per_pass": 1.23,
+    "chunks": 32,
+    "ctx": 512
+  },
+  {
+    "tag": "IQ2_S",
+    "rep": 1,
+    "rc": 0,
+    "ppl": 4.2005,
+    "stderr": 0.09713,
+    "sec_per_pass": 0.95,
+    "chunks": 32,
+    "ctx": 512
+  },
+  {
+    "tag": "IQ2_S",
+    "rep": 2,
+    "rc": 0,
+    "ppl": 4.2005,
+    "stderr": 0.09713,
+    "sec_per_pass": 1.0,
+    "chunks": 32,
+    "ctx": 512
+  },
+  {
+    "tag": "IQ1_M",
+    "rep": 2,
+    "rc": 0,
+    "ppl": 4.379,
+    "stderr": 0.09931,
+    "sec_per_pass": 1.2,
+    "chunks": 32,
+    "ctx": 512
+  }
+]

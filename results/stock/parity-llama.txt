@@ -1,0 +1,37 @@
+
+
+Loading model... 
+
+â–„â–„ â–„â–„
+â–ˆâ–ˆ â–ˆâ–ˆ
+â–ˆâ–ˆ â–ˆâ–ˆ  â–€â–€â–ˆâ–„ â–ˆâ–ˆâ–ˆâ–„â–ˆâ–ˆâ–ˆâ–„  â–€â–€â–ˆâ–„    â–„â–ˆâ–ˆâ–ˆâ–ˆ â–ˆâ–ˆâ–ˆâ–ˆâ–„ â–ˆâ–ˆâ–ˆâ–ˆâ–„
+â–ˆâ–ˆ â–ˆâ–ˆ â–„â–ˆâ–€â–ˆâ–ˆ â–ˆâ–ˆ â–ˆâ–ˆ â–ˆâ–ˆ â–„â–ˆâ–€â–ˆâ–ˆ    â–ˆâ–ˆ    â–ˆâ–ˆ â–ˆâ–ˆ â–ˆâ–ˆ â–ˆâ–ˆ
+â–ˆâ–ˆ â–ˆâ–ˆ â–€â–ˆâ–„â–ˆâ–ˆ â–ˆâ–ˆ â–ˆâ–ˆ â–ˆâ–ˆ â–€â–ˆâ–„â–ˆâ–ˆ â–ˆâ–ˆ â–€â–ˆâ–ˆâ–ˆâ–ˆ â–ˆâ–ˆâ–ˆâ–ˆâ–€ â–ˆâ–ˆâ–ˆâ–ˆâ–€
+                                    â–ˆâ–ˆ    â–ˆâ–ˆ
+                                    â–€â–€    â–€â–€
+
+build      : b1-fb8774a
+model      : C:\Strata-Qwen4-Bench\models\Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf
+ftype      : IQ2_S - 2.5 bpw
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> The capital of France is
+
+[Start thinking]
+
+The user has said "The capital of France is" â€” an incomplete sentence,
+
+[ Prompt: 68.9 t/s | Generation: 78.5 t/s ]
+
+> 
+
+Exiting...

@@ -1,0 +1,36 @@
+diff --git a/engine/src/core/mtp.cpp b/engine/src/core/mtp.cpp
+index 24129bf..9f7e46b 100644
+--- a/engine/src/core/mtp.cpp
++++ b/engine/src/core/mtp.cpp
+@@ -395,6 +395,31 @@ bool MtpDrafter::load(const std::string& rt_dir, const ModelGeometry& g, Session
+         }
+         std::vector<uint8_t> blob;
+         if (!read_file(rt_dir + "/dense.bin", blob)) { err = "mtp: cannot read dense.bin"; return false; }
++        // eta: the runtime never reads the sidecar's token_embd.weight or output.weight.  The embedding comes from the
++        // main weight table / native_embed() (record_front), and the draft head rows come from the main native head
++        // (bind).  They are the two largest tensors - about 1 GiB of a 1.1 GiB blob - so drop them and copy only up to
++        // the last kept tensor.  Offsets of the kept tensors are unchanged (they lie below the dropped ones).
++        {
++            auto is_dropped = [](const std::string& n) {
++                return n == "token_embd.weight" || n == "output.weight";
++            };
++            uint64_t dense_limit = 0;
++            bool dropped_any = false;
++            std::vector<Tensor> kept;
++            kept.reserve(tensors_.size());
++            for (const auto& t : tensors_) {
++                if (is_dropped(t.name)) { dropped_any = true; continue; }
++                kept.push_back(t);
++                dense_limit = std::max<uint64_t>(dense_limit, (uint64_t) t.off + (uint64_t) t.bytes);
++            }
++            if (dropped_any && dense_limit > 0 && dense_limit <= blob.size()) {
++                const uint64_t saved = blob.size() - dense_limit;
++                tensors_.swap(kept);
++                blob.resize((size_t) dense_limit);
++                std::fprintf(stderr, "strata mtp: dropped the unused token_embd/output copy: %.0f MiB less VRAM (dense blob %.0f MiB)\n",
++                             (double) saved / 1048576.0, (double) dense_limit / 1048576.0);
++            }
++        }
+         const cudaError_t alloc = cudaMalloc((void**) &dense_, blob.size());
+         if (alloc != cudaSuccess) {
+             size_t free_bytes = 0, total_bytes = 0;

@@ -1,0 +1,48 @@
+diff --git a/engine/src/kernels/cuda/native_mmvq.cu b/engine/src/kernels/cuda/native_mmvq.cu
+--- a/engine/src/kernels/cuda/native_mmvq.cu
++++ b/engine/src/kernels/cuda/native_mmvq.cu
+@@ -261,12 +261,16 @@ __device__ __forceinline__ float q5_q8_dot(const Q5KBlock* __restrict__ bq5,
+ 
+ // The generic ncols=1 oracle uses 4 warps and 1 row (or 4 rows for small K),
+ // eight weight blocks per K iteration, warp-ascending shared sum, then XOR tree.
+-template<bool SmallK>
++// ROWS_OVERRIDE (sm_89 head, STRATA_HEAD_ROWS2): the large-K launch packs 2 output rows into one block instead of 1.
++// Each row keeps its own accumulator (tmp[i]), its own cross-warp sum (the same l = 0..WARPS-2 order) and its own
++// warp tree, so every output is bitwise the one-row launch's - only the block's row count moves.  At the LM head's
++// 248 320 rows that halves the block count and doubles the bytes a block keeps in flight (2 x 1408 B).
++template<bool SmallK, int ROWS_OVERRIDE = 0>
+ __launch_bounds__(WARPS * WARP, 1)
+ __global__ void native_q5_k_mmvq_kernel(const Q5KBlock* __restrict__ w,
+                                         const Q81Block* __restrict__ x,
+                                         float* __restrict__ y, int n_in, int n_out) {
+-    constexpr int ROWS = SmallK ? WARPS : 1;
++    constexpr int ROWS = SmallK ? WARPS : (ROWS_OVERRIDE > 0 ? ROWS_OVERRIDE : 1);
+     constexpr int BLOCKS_PER_ITER = VDR * WARPS * WARP / QI;
+     const int tid = WARP * int(threadIdx.y) + int(threadIdx.x);
+     const int row0 = ROWS * int(blockIdx.x);
+@@ -3308,6 +3312,14 @@ void native_swiglu_quantize_q8_1(const float* gate, const float* up, void* x_q8_
+     launch_check();
+ }
+ 
++// STRATA_HEAD_ROWS2=1: the Q5_K large-K launch puts 2 output rows in a block instead of 1 (the LM head's shape:
++// 248 320 rows x 2048 inputs, once a token, 333 MiB of the round's 1.517 GB).  Bitwise the one-row launch's output,
++// so the switch is timing only.
++static bool head_rows2_on() {
++    static const bool on = [] { const char* v = std::getenv("STRATA_HEAD_ROWS2"); return v != nullptr && std::atoi(v) != 0; }();
++    return on;
++}
++
+ void native_q5_k_mmvq(const void* weights, const void* x_q8_1, float* y,
+                       int n_in, int n_out, int ncols, void* stream) {
+     validate_shape(n_in, ncols, QK);
+@@ -3330,6 +3342,10 @@ void native_q5_k_mmvq(const void* weights, const void* x_q8_1, float* y,
+     if (n_in / QK < VDR * WARPS * WARP / QI) {
+         const unsigned blocks = unsigned((std::size_t(n_out) + WARPS - 1) / WARPS);
+         native_q5_k_mmvq_kernel<true><<<blocks, threads, 0, s>>>(w, x, y, n_in, n_out);
++    } else if (head_rows2_on()) {
++        // STRATA_HEAD_ROWS2=1: two rows a block on the large-K launch (the LM head's shape); bitwise the one-row launch
++        const unsigned blocks = unsigned((std::size_t(n_out) + 1) / 2);
++        native_q5_k_mmvq_kernel<false, 2><<<blocks, threads, 0, s>>>(w, x, y, n_in, n_out);
+     } else {
+         native_q5_k_mmvq_kernel<false><<<unsigned(n_out), threads, 0, s>>>(w, x, y, n_in, n_out);
+     }

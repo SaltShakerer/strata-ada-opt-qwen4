@@ -1,0 +1,208 @@
+{
+  "suite": "longctx",
+  "finished": "20261205-044358",
+  "lengths": [
+    131072
+  ],
+  "depths": [
+    0.1,
+    0.3,
+    0.5,
+    0.7,
+    0.9
+  ],
+  "reps": 3,
+  "tables": {
+    "qwen4-hybrid": [
+      {
+        "length": 131072,
+        "status": "ok",
+        "occupied_tokens": 122563,
+        "warm_ttft_ms": 383,
+        "decode_tok_s": 181.1,
+        "decode_worst": 180.7,
+        "ms_per_round": 5.523,
+        "ms_per_round_worst": 5.433,
+        "tpr": 1.0,
+        "prefill_tok_s": 2928.3,
+        "cache_reused_pct": 109427.7,
+        "accuracy": 1.0,
+        "n_hits": 5,
+        "vram_free_mib": 2085
+      }
+    ]
+  },
+  "rows": [
+    {
+      "length": 131072,
+      "rep": 0,
+      "seed": 33554497,
+      "est_tokens": 122541,
+      "chars": 466749,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-131072-r0.txt",
+      "novelty": {
+        "windows": 4861,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 122563,
+        "cache_n": 0,
+        "ttft_s": 42.234,
+        "wall_s": 42.294,
+        "prompt_ms": 42141.2,
+        "prefill_tok_s": 2908.4,
+        "decode_tok_s": 115.8,
+        "ms_per_round": 8.637,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 122563,
+      "vram_free_mib": 2085,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 122559,
+        "cache_reused_pct": 109427.7,
+        "ttft_ms": 383,
+        "wall_s": 1.789,
+        "prompt_ms": 333.7,
+        "decode_ms": 1413.9,
+        "decode_tok_s": 181.1,
+        "ms_per_round": 5.523,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 256
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-X3215": true,
+          "TRB-X3432": true,
+          "TRB-I8284": true,
+          "TRB-Q3660": true,
+          "TRB-G4555": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user wants the maintenance codes for five turbines. Let me find them in the log.\n\n1. \"The maintenance code for turbine TRB-X3215 is 948985.\"\n2. \"The maintenance code for turbine TRB-X3432 is 851646.\"\n3. \"The maintenance code for turbine TRB-I8284 is 503678.\"\n4. \"The maintenance code for turbine TRB-Q3660 is 146318.\"\n5. \"The maintenance code for turbine TRB-G4555 is 715298.\"\n\nLet me double-check each by scanning the text.\n\n- \"The maintenance code for turbine TRB-X3215 is 948985.\" — yes, found near \"A hollow fluctuation in the gearbox was traced to coupler C7164\".\n- \"The maintenance code for"
+      },
+      "clean": true,
+      "engine": "qwen4-hybrid"
+    },
+    {
+      "length": 131072,
+      "rep": 1,
+      "seed": 33554505,
+      "est_tokens": 122400,
+      "chars": 466733,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-131072-r1.txt",
+      "novelty": {
+        "windows": 4861,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 122422,
+        "cache_n": 0,
+        "ttft_s": 41.542,
+        "wall_s": 41.592,
+        "prompt_ms": 41459.9,
+        "prefill_tok_s": 2952.8,
+        "decode_tok_s": 140.8,
+        "ms_per_round": 7.1,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 122422,
+      "vram_free_mib": 2085,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 122418,
+        "cache_reused_pct": 109301.8,
+        "ttft_ms": 336,
+        "wall_s": 1.602,
+        "prompt_ms": 292.7,
+        "decode_ms": 1273.0,
+        "decode_tok_s": 180.7,
+        "ms_per_round": 5.535,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 230
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-R4843": true,
+          "TRB-F2740": true,
+          "TRB-N2518": true,
+          "TRB-Y6052": true,
+          "TRB-T5141": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user wants the maintenance codes for five turbine keys. Let me find them in the log.\n\n1. \"The maintenance code for turbine TRB-R4843 is 567513.\"\n2. \"The maintenance code for turbine TRB-F2740 is 759763.\"\n3. \"The maintenance code for turbine TRB-N2518 is 320399.\"\n4. \"The maintenance code for turbine TRB-Y6052 is 633551.\"\n5. \"The maintenance code for turbine TRB-T5141 is 405596.\"\n\nAll five found.TRB-R4843: 567513\nTRB-F2740: 759763\nTRB-N2518: 320399\nTRB-Y6052: 633551\nTRB-T5141: 405596"
+      },
+      "clean": true,
+      "engine": "qwen4-hybrid"
+    },
+    {
+      "length": 131072,
+      "rep": 2,
+      "seed": 33554513,
+      "est_tokens": 122847,
+      "chars": 466784,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-131072-r2.txt",
+      "novelty": {
+        "windows": 4862,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 122869,
+        "cache_n": 0,
+        "ttft_s": 42.03,
+        "wall_s": 42.08,
+        "prompt_ms": 41959.3,
+        "prefill_tok_s": 2928.3,
+        "decode_tok_s": 140.8,
+        "ms_per_round": 7.1,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 122869,
+      "vram_free_mib": 2085,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 122865,
+        "cache_reused_pct": 109700.9,
+        "ttft_ms": 396,
+        "wall_s": 1.335,
+        "prompt_ms": 353.2,
+        "decode_ms": 945.4,
+        "decode_tok_s": 184.0,
+        "ms_per_round": 5.433,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 174
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-G6645": true,
+          "TRB-P6374": true,
+          "TRB-O9391": true,
+          "TRB-N2913": true,
+          "TRB-R4812": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The log contains maintenance codes for turbines:\n- TRB-G6645 is 402156\n- TRB-P6374 is 723080\n- TRB-O9391 is 327178\n- TRB-N2913 is 856836\n- TRB-R4812 is 475169TRB-G6645: 402156\nTRB-P6374: 723080\nTRB-O9391: 327178\nTRB-N2913: 856836\nTRB-R4812: 475169"
+      },
+      "clean": true,
+      "engine": "qwen4-hybrid"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "audit": "phase3-integrity",
+  "ts": 1796472936.9201617,
+  "session_start": 1796467768.0,
+  "manifest_entries": 33,
+  "archives": {
+    "checked": 4,
+    "matched": 3,
+    "rows": [
+      {
+        "file": "C:\\Strata-Qwen4-Bench\\src\\strata\\tools\\packaging\\install.ps1",
+        "name": "install.ps1",
+        "manifest": "231b6323ecd99b42ac645056a9c5d162b2e1610ad6d4a8956b24de996c86dde9",
+        "actual": "dffb5a31d5f0fa089120a87c25e1e6eefc7c37761258c8a7b7ae731075cbe364",
+        "match": false,
+        "release_asset_present": false
+      },
+      {
+        "file": "C:\\Strata-Qwen4-Bench\\src\\strata\\tools\\packaging\\install.sh",
+        "name": "install.sh",
+        "manifest": "d67f9fb21904dad2f19909452e67b79ba7f0fc93454b9447c3a02b91fc0002e4",
+        "actual": "d67f9fb21904dad2f19909452e67b79ba7f0fc93454b9447c3a02b91fc0002e4",
+        "match": true
+      },
+      {
+        "file": "C:\\Strata-Qwen4-Bench\\engine\\strata-control-0.1.74-windows-x86_64.zip",
+        "name": "strata-control-0.1.74-windows-x86_64.zip",
+        "manifest": "969e1813f603c5af725fb8e9ab532e164e5ed1370a9083ddbf106d3083b7ff8f",
+        "actual": "969e1813f603c5af725fb8e9ab532e164e5ed1370a9083ddbf106d3083b7ff8f",
+        "match": true
+      },
+      {
+        "file": "C:\\Strata-Qwen4-Bench\\engine\\strata-q4-lite-0.1.74-windows-x86_64-cuda-cuda13.tar.gz",
+        "name": "strata-q4-lite-0.1.74-windows-x86_64-cuda-cuda13.tar.gz",
+        "manifest": "11ed1b77d2142d684bb708d76c8168f39290473fb99845c8091d799025c708dd",
+        "actual": "11ed1b77d2142d684bb708d76c8168f39290473fb99845c8091d799025c708dd",
+        "match": true
+      }
+    ],
+    "not_downloaded": [
+      "install.ps1"
+    ],
+    "corrupt": [],
+    "collisions": [
+      {
+        "name": "install.sh",
+        "file": "C:\\Strata-Qwen4-Bench\\src\\llamacpp\\ui\\apps\\chat\\scripts\\git-hooks\\install.sh",
+        "manifest": "d67f9fb21904dad2f19909452e67b79ba7f0fc93454b9447c3a02b91fc0002e4",
+        "actual": "56db003e09afc0e63483c6c754bd55e06f888dbb4dcae897616784fa47733432",
+        "note": "source-tree copy, not the release artifact"
+      }
+    ],
+    "missing_on_disk": [
+      "Strata-0.2.26-linux-x86_64.AppImage",
+      "Strata-0.2.26-linux-x86_64.AppImage.sig",
+      "Strata-0.2.26-macos-arm64.dmg",
+      "Strata-0.2.26-windows-x64-setup.exe",
+      "Strata-0.2.26-windows-x64-setup.exe.sig",
+      "Strata.app.tar.gz",
+      "Strata.app.tar.gz.sig",
+      "install-manifest.txt",
+      "latest.json",
+      "strata-control-0.1.74-linux-aarch64.tar.gz",
+      "strata-control-0.1.74-linux-x86_64.tar.gz",
+      "strata-control-0.1.74-macos-arm64.tar.gz",
+      "strata-feed-linux-aarch64.json",
+      "strata-feed-linux-aarch64.json.sig",
+      "strata-feed.json",
+      "strata-feed.json.sig",
+      "strata-q4-lite-0.1.74-linux-aarch64-cuda-cuda13.tar.gz",
+      "strata-q4-lite-0.1.74-linux-x86_64-cuda-cuda12.tar.gz",
+      "strata-q4-lite-0.1.74-linux-x86_64-cuda-cuda13.tar.gz",
+      "strata-q4-lite-0.1.74-linux-x86_64-hip-halo.tar.gz",
+      "strata-q4-lite-0.1.74-linux-x86_64-hip-rx6000.tar.gz",
+      "strata-q4-lite-0.1.74-linux-x86_64-hip-rx7900.tar.gz",
+      "strata-q4-lite-0.1.74-linux-x86_64-hip-rx9070.tar.gz",
+      "strata-q4-lite-0.1.74-linux-x86_64-sycl.tar.gz",
+      "strata-q4-lite-0.1.74-macos-arm64-metal.tar.gz",
+      "strata-q4-lite-0.1.74-windows-x86_64-cuda-cuda12.tar.gz",
+      "strata-q4-lite-0.1.74-windows-x86_64-hip-rdna2.tar.gz",
+      "strata-q4-lite-0.1.74-windows-x86_64-hip-rdna3.tar.gz",
+      "strata-q4-lite-0.1.74-windows-x86_64-hip-rx9070.tar.gz"
+    ]
+  },
+  "shipped_engine": {
+    "archive": "C:\\Strata-Qwen4-Bench\\engine\\strata-q4-lite-0.1.74-windows-x86_64-cuda-cuda13.tar.gz",
+    "archive_ok": true,
+    "shipped": "C:\\Strata-Qwen4-Bench\\engine\\strata.exe",
+    "archive_sha256": "11ed1b77d2142d684bb708d76c8168f39290473fb99845c8091d799025c708dd",
+    "archive_manifest": "11ed1b77d2142d684bb708d76c8168f39290473fb99845c8091d799025c708dd",
+    "shipped_sha256": "87f86389063049b389366ec0d80b038e5c95ce36265fac364828d2cde94eefe7",
+    "shipped_bytes": 236190208,
+    "archive_member_bytes": 236190208,
+    "identical_to_archive_member": true
+  },
+  "protected": {
+    "session_start_epoch": 1796467768.0,
+    "roots": [
+      {
+        "root": "<USER_HOME>\\Documents\\Strata",
+        "exists": true,
+        "files": 33088,
+        "touched_after_session_start": 0,
+        "touched_sample": []
+      },
+      {
+        "root": "C:\\NInfer",
+        "exists": true,
+        "files": 4754,
+        "touched_after_session_start": 0,
+        "touched_sample": []
+      }
+    ],
+    "shipped_engine_mtime_after_start": false,
+    "shipped_engine_mtime": 0.0
+  }
+}

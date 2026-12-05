@@ -1,0 +1,56 @@
+[
+ {
+  "layers": "0-7",
+  "role": "gate",
+  "low_type": "IQ1_M",
+  "base_type": "IQ2_S",
+  "rel_rms": 0.56034,
+  "cosine": 0.849636,
+  "samples": 24
+ },
+ {
+  "layers": "8-31",
+  "role": "gate",
+  "low_type": "IQ2_XXS",
+  "base_type": "IQ2_S",
+  "rel_rms": 0.41674,
+  "cosine": 0.914169,
+  "samples": 24
+ },
+ {
+  "layers": "32-39",
+  "role": "gate",
+  "low_type": "IQ2_XXS",
+  "base_type": "IQ3_XXS",
+  "rel_rms": 0.37863,
+  "cosine": 0.930511,
+  "samples": 24
+ },
+ {
+  "layers": "0-7",
+  "role": "down",
+  "low_type": "IQ2_XXS",
+  "base_type": "IQ3_XXS",
+  "rel_rms": 0.355,
+  "cosine": 0.938295,
+  "samples": 24
+ },
+ {
+  "layers": "8-15",
+  "role": "down",
+  "low_type": "IQ2_S",
+  "base_type": "IQ3_XXS",
+  "rel_rms": 0.31288,
+  "cosine": 0.951891,
+  "samples": 24
+ },
+ {
+  "layers": "16-39",
+  "role": "down",
+  "low_type": "IQ2_XS",
+  "base_type": "IQ3_XXS",
+  "rel_rms": 0.3088,
+  "cosine": 0.953653,
+  "samples": 24
+ }
+]

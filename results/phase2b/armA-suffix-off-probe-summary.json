@@ -1,0 +1,35 @@
+[
+ {
+  "prefill_tokens": 2685,
+  "prefill_ms": 894.1,
+  "ttft_ms": 990.1,
+  "decode_tps": 143.02,
+  "decode_ms": 671.2,
+  "decode_n": 96,
+  "rounds": 96,
+  "tpr": 1.0,
+  "slots": 9616,
+  "cache_gib": 10.02,
+  "vfree_min": 983,
+  "resident": false,
+  "ran": true,
+  "head_rows2": false,
+  "hc_fuse": false,
+  "l2pf": false,
+  "acceptance": null,
+  "drafts_acc": 0,
+  "drafts_off": 0,
+  "ms_per_round": 6.9917,
+  "det_hash": null,
+  "variant": "iq2s",
+  "arm": "nolookup",
+  "prompt": "p2b-code",
+  "rep": 0,
+  "rc": 0,
+  "wall_s": 10.2,
+  "env": {
+   "STRATA_SUFFIX_OFF": "1"
+  },
+  "ram_gib": 18.41
+ }
+]

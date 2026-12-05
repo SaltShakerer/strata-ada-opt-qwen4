@@ -1,0 +1,451 @@
+{
+ "expert_layers": [
+  {
+   "layer": 0,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 1,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 2,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 3,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 4,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 5,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 6,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 7,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 8,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 9,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 10,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 11,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 12,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 13,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 14,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 15,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 16,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 17,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 18,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 19,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 20,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 21,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 22,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 23,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_XXS",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 401408,
+   "blob_bytes": 1073152,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.0625
+  },
+  {
+   "layer": 24,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_S",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 450560,
+   "blob_bytes": 1122304,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.4375
+  },
+  {
+   "layer": 25,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_S",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 450560,
+   "blob_bytes": 1122304,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.4375
+  },
+  {
+   "layer": 26,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_S",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 450560,
+   "blob_bytes": 1122304,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.4375
+  },
+  {
+   "layer": 27,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_S",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 450560,
+   "blob_bytes": 1122304,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.4375
+  },
+  {
+   "layer": 28,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_S",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 450560,
+   "blob_bytes": 1122304,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.4375
+  },
+  {
+   "layer": 29,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_S",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 450560,
+   "blob_bytes": 1122304,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.4375
+  },
+  {
+   "layer": 30,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_S",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 450560,
+   "blob_bytes": 1122304,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.4375
+  },
+  {
+   "layer": 31,
+   "gu_type": "IQ2_S",
+   "down_type": "IQ3_S",
+   "gate_up_bytes_per_expert": 671744,
+   "down_bytes_per_expert": 450560,
+   "blob_bytes": 1122304,
+   "gu_bits_per_weight": 1.2812,
+   "down_bits_per_weight": 3.4375
+  },
+  {
+   "layer": 32,
+   "gu_type": "IQ3_XXS",
+   "down_type": "IQ3_S",
+   "gate_up_bytes_per_expert": 802816,
+   "down_bytes_per_expert": 450560,
+   "blob_bytes": 1253376,
+   "gu_bits_per_weight": 1.5312,
+   "down_bits_per_weight": 3.4375
+  },
+  {
+   "layer": 33,
+   "gu_type": "IQ3_XXS",
+   "down_type": "IQ3_S",
+   "gate_up_bytes_per_expert": 802816,
+   "down_bytes_per_expert": 450560,
+   "blob_bytes": 1253376,
+   "gu_bits_per_weight": 1.5312,
+   "down_bits_per_weight": 3.4375
+  },
+  {
+   "layer": 34,
+   "gu_type": "IQ3_XXS",
+   "down_type": "IQ3_S",
+   "gate_up_bytes_per_expert": 802816,
+   "down_bytes_per_expert": 450560,
+   "blob_bytes": 1253376,
+   "gu_bits_per_weight": 1.5312,
+   "down_bits_per_weight": 3.4375
+  },
+  {
+   "layer": 35,
+   "gu_type": "IQ3_XXS",
+   "down_type": "IQ3_S",
+   "gate_up_bytes_per_expert": 802816,
+   "down_bytes_per_expert": 450560,
+   "blob_bytes": 1253376,
+   "gu_bits_per_weight": 1.5312,
+   "down_bits_per_weight": 3.4375
+  },
+  {
+   "layer": 36,
+   "gu_type": "IQ3_XXS",
+   "down_type": "IQ3_S",
+   "gate_up_bytes_per_expert": 802816,
+   "down_bytes_per_expert": 450560,
+   "blob_bytes": 1253376,
+   "gu_bits_per_weight": 1.5312,
+   "down_bits_per_weight": 3.4375
+  },
+  {
+   "layer": 37,
+   "gu_type": "IQ3_XXS",
+   "down_type": "IQ3_S",
+   "gate_up_bytes_per_expert": 802816,
+   "down_bytes_per_expert": 450560,
+   "blob_bytes": 1253376,
+   "gu_bits_per_weight": 1.5312,
+   "down_bits_per_weight": 3.4375
+  },
+  {
+   "layer": 38,
+   "gu_type": "IQ3_XXS",
+   "down_type": "IQ3_S",
+   "gate_up_bytes_per_expert": 802816,
+   "down_bytes_per_expert": 450560,
+   "blob_bytes": 1253376,
+   "gu_bits_per_weight": 1.5312,
+   "down_bits_per_weight": 3.4375
+  },
+  {
+   "layer": 39,
+   "gu_type": "IQ3_XXS",
+   "down_type": "IQ3_S",
+   "gate_up_bytes_per_expert": 802816,
+   "down_bytes_per_expert": 450560,
+   "blob_bytes": 1253376,
+   "gu_bits_per_weight": 1.5312,
+   "down_bits_per_weight": 3.4375
+  }
+ ],
+ "groups": {
+  "L0-23  IQ2_S / IQ3_XXS": {
+   "layers": 24,
+   "blob_bytes": 1073152,
+   "expert_bytes": 6593445888,
+   "gib": 6.1406
+  },
+  "L24-31 IQ2_S / IQ3_S": {
+   "layers": 8,
+   "blob_bytes": 1122304,
+   "expert_bytes": 2298478592,
+   "gib": 2.1406
+  },
+  "L32-39 IQ3_XXS / IQ3_S": {
+   "layers": 8,
+   "blob_bytes": 1253376,
+   "expert_bytes": 2566914048,
+   "gib": 2.3906
+  }
+ },
+ "ple": {
+  "tensor": "per_layer_token_embd.weight",
+  "type": "IQ4_NL",
+  "dims": [
+   128,
+   160003584
+  ],
+  "bytes": 11520258048,
+  "gib": 10.7291,
+  "bits_per_weight": 4.5,
+  "mix": {
+   "IQ4_NL": 11520258048
+  }
+ },
+ "dense": {
+  "dense trunk": 1423249920,
+  "output/head": 354123776,
+  "blk.40 MTP": 33807360,
+  "token_embd": 286064640
+ },
+ "expert_total_bytes": 11458838528,
+ "expert_total_gib": 10.6719,
+ "gate_up_bytes": 7147094016,
+ "down_bytes": 4311744512,
+ "avg_blob_bytes": 1119027.2,
+ "dense_total_bytes": 2097245696,
+ "dense_total_gib": 1.9532
+}

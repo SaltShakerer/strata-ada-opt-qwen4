@@ -1,0 +1,32 @@
+[
+ {
+  "arm": "w1",
+  "rep": 0,
+  "env": {
+   "STRATA_CICB_WINDOWS": "1"
+  },
+  "ram_gib": 17.18,
+  "startup_s": 9.1,
+  "engine_metrics": {
+   "vram_free_mib": 1461,
+   "expert_slots": 10240,
+   "experts": 10240,
+   "kv": "int8",
+   "spec": 4
+  },
+  "solo_ok": true,
+  "solo_tps": 177.8,
+  "solo_ms": 438.6,
+  "solo_tpr": null,
+  "tax_ok": true,
+  "A_tps": 26.5,
+  "A_ms": 3015.3,
+  "A_tpr": null,
+  "B_prompt_n": 8246,
+  "B_prefill_ms": 2408.4,
+  "B_ttft_ms": null,
+  "B_wall": 3.41,
+  "ratio": 0.149,
+  "B_text_head": "The text is a long, machine-generated word list composed almost entirely of English words beginning with the letters **a** and"
+ }
+]

@@ -1,0 +1,156 @@
+[
+  {
+    "reserve": "0",
+    "rep": 0,
+    "slots": 10240,
+    "cache_gib": 10.67,
+    "ms_per_token": 5.774,
+    "decode": 173.18,
+    "tokens_per_round": 1.13,
+    "vfree_min": 66,
+    "vfree_max": 282
+  },
+  {
+    "reserve": "128",
+    "rep": 0,
+    "slots": 10240,
+    "cache_gib": 10.67,
+    "ms_per_token": 5.778,
+    "decode": 173.08,
+    "tokens_per_round": 1.13,
+    "vfree_min": 214,
+    "vfree_max": 261
+  },
+  {
+    "reserve": "256",
+    "rep": 0,
+    "slots": 9813,
+    "cache_gib": 10.23,
+    "ms_per_token": 6.726,
+    "decode": 148.67,
+    "tokens_per_round": 1.23,
+    "vfree_min": 697,
+    "vfree_max": 721
+  },
+  {
+    "reserve": "384",
+    "rep": 0,
+    "slots": 9832,
+    "cache_gib": 10.25,
+    "ms_per_token": 6.684,
+    "decode": 149.61,
+    "tokens_per_round": 1.28,
+    "vfree_min": 389,
+    "vfree_max": 691
+  },
+  {
+    "reserve": "512",
+    "rep": 0,
+    "slots": 9812,
+    "cache_gib": 10.23,
+    "ms_per_token": 7.32,
+    "decode": 136.61,
+    "tokens_per_round": 1.14,
+    "vfree_min": 680,
+    "vfree_max": 716
+  },
+  {
+    "reserve": "768",
+    "rep": 0,
+    "slots": 9280,
+    "cache_gib": 9.67,
+    "ms_per_token": 7.408,
+    "decode": 134.99,
+    "tokens_per_round": 1.12,
+    "vfree_min": 734,
+    "vfree_max": 770
+  },
+  {
+    "reserve": "1280",
+    "rep": 0,
+    "slots": 8689,
+    "cache_gib": 9.06,
+    "ms_per_token": 6.994,
+    "decode": 142.98,
+    "tokens_per_round": 1.17,
+    "vfree_min": 1321,
+    "vfree_max": 1400
+  },
+  {
+    "reserve": "1280",
+    "rep": 1,
+    "slots": 8755,
+    "cache_gib": 9.12,
+    "ms_per_token": 7.14,
+    "decode": 140.06,
+    "tokens_per_round": 1.13,
+    "vfree_min": 1272,
+    "vfree_max": 1315
+  },
+  {
+    "reserve": "768",
+    "rep": 1,
+    "slots": 9432,
+    "cache_gib": 9.83,
+    "ms_per_token": 3.429,
+    "decode": 291.6,
+    "tokens_per_round": 2.91,
+    "vfree_min": 1014,
+    "vfree_max": 1124
+  },
+  {
+    "reserve": "512",
+    "rep": 1,
+    "slots": 9280,
+    "cache_gib": 9.67,
+    "ms_per_token": 7.103,
+    "decode": 140.78,
+    "tokens_per_round": 1.17,
+    "vfree_min": 741,
+    "vfree_max": 765
+  },
+  {
+    "reserve": "384",
+    "rep": 1,
+    "slots": 9933,
+    "cache_gib": 10.35,
+    "ms_per_token": 6.678,
+    "decode": 149.75,
+    "tokens_per_round": 1.19,
+    "vfree_min": 522,
+    "vfree_max": 570
+  },
+  {
+    "reserve": "256",
+    "rep": 1,
+    "slots": 9972,
+    "cache_gib": 10.39,
+    "ms_per_token": 6.879,
+    "decode": 145.38,
+    "tokens_per_round": 1.13,
+    "vfree_min": 474,
+    "vfree_max": 536
+  },
+  {
+    "reserve": "128",
+    "rep": 1,
+    "slots": 10240,
+    "cache_gib": 10.67,
+    "ms_per_token": 8.063,
+    "decode": 124.02,
+    "tokens_per_round": 1.13,
+    "vfree_min": 0,
+    "vfree_max": 65
+  },
+  {
+    "reserve": "0",
+    "rep": 1,
+    "slots": 10240,
+    "cache_gib": 10.67,
+    "ms_per_token": 5.683,
+    "decode": 175.97,
+    "tokens_per_round": 1.13,
+    "vfree_min": 246,
+    "vfree_max": 262
+  }
+]

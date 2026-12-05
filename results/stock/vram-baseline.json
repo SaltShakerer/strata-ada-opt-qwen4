@@ -1,0 +1,345 @@
+{
+ "summary": {
+  "samples": 37,
+  "gpu_used_min": 1833.0,
+  "gpu_used_peak": 14984.0,
+  "engine_peak": 0,
+  "gpu_total": 16376.0,
+  "duration_s": 11.164
+ },
+ "samples": [
+  {
+   "t": 0.106,
+   "gpu_used_mib": 1833.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 0.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 0.413,
+   "gpu_used_mib": 1833.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 0.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 0.735,
+   "gpu_used_mib": 2142.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 6.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 1.024,
+   "gpu_used_mib": 2142.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 1.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 1.319,
+   "gpu_used_mib": 2470.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 8.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 1.614,
+   "gpu_used_mib": 2956.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 11.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 1.91,
+   "gpu_used_mib": 3376.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 9.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 2.206,
+   "gpu_used_mib": 3684.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 7.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 2.534,
+   "gpu_used_mib": 3884.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 3.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 2.83,
+   "gpu_used_mib": 4468.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 4.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 3.142,
+   "gpu_used_mib": 4470.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 14.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 3.45,
+   "gpu_used_mib": 4520.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 3.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 3.748,
+   "gpu_used_mib": 4520.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 0.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 4.037,
+   "gpu_used_mib": 4520.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 0.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 4.333,
+   "gpu_used_mib": 4520.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 0.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 4.648,
+   "gpu_used_mib": 4520.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 0.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 4.955,
+   "gpu_used_mib": 4520.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 0.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 5.32,
+   "gpu_used_mib": 4520.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 0.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 5.635,
+   "gpu_used_mib": 4520.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 4.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 5.946,
+   "gpu_used_mib": 4550.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 2.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 6.274,
+   "gpu_used_mib": 4560.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 1.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 6.581,
+   "gpu_used_mib": 4564.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 1.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 6.894,
+   "gpu_used_mib": 4566.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 0.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 7.191,
+   "gpu_used_mib": 4574.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 1.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 7.5,
+   "gpu_used_mib": 4622.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 2.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 7.813,
+   "gpu_used_mib": 4708.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 2.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 8.12,
+   "gpu_used_mib": 13324.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 4.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 8.456,
+   "gpu_used_mib": 11916.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 45.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 8.763,
+   "gpu_used_mib": 14904.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 76.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 9.062,
+   "gpu_used_mib": 14904.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 74.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 9.356,
+   "gpu_used_mib": 14912.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 73.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 9.651,
+   "gpu_used_mib": 14912.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 73.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 9.969,
+   "gpu_used_mib": 14984.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 42.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 10.276,
+   "gpu_used_mib": 4342.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 3.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 10.574,
+   "gpu_used_mib": 4342.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 0.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 10.875,
+   "gpu_used_mib": 2270.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 0.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  },
+  {
+   "t": 11.164,
+   "gpu_used_mib": 2038.0,
+   "gpu_total_mib": 16376.0,
+   "gpu_util": 0.0,
+   "gpu_reserved_mib": 328.0,
+   "engine_mib": 0,
+   "procs": {}
+  }
+ ]
+}

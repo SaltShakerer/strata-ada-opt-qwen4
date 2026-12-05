@@ -1,0 +1,17 @@
+{
+ "IQ2_S": {
+  "ppl": 5.1806,
+  "rc": 0,
+  "seconds": 11,
+  "ctx": 512,
+  "chunks": 8
+ },
+ "IQ1_M": {
+  "ppl": 5.0889,
+  "rc": 0,
+  "seconds": 9,
+  "ctx": 512,
+  "chunks": 8
+ },
+ "delta_pct": -1.77
+}

@@ -1,0 +1,84 @@
+﻿Allow the next-layer L2 prefetch in the all-resident (zero-doorbell) graph
+
+WHAT THIS CHANGES
+-----------------
+verify.cpp:1772 builds the BW-5 next-layer prefetch set only when
+
+    if (l2pf_cuda && l2pf_env != 0 && G == 1 && !batch_rec_ && !prof_on_ && !ar_on()) {
+
+and verify.cpp:3304-3312 issues it only from the `else if (dev_hits)` branch of post().  So with
+every expert resident - `all_resident_` true, `ar_on()` true (verify.cpp:1494-1511) - the prefetch
+cannot run at all.  That is backwards:
+
+  * at PARTIAL residency the window is waiting on CPU experts (verify.cpp:3314 `wait_flag_ge`), so
+    the GPU is idle and an L2 hint buys little - yet that is the only path that has it;
+  * at 100% residency the GPU is purely bandwidth-starved and the 40 layers are strictly serial
+    (each layer's expert GEMM waits on its router, which waits on its FFN read), so a hint that
+    starts layer l+1's dense weights during layer l's combine is exactly what is needed.
+
+Measured context: 5.883 ms/round at 169.98 tok/s, 1.517 GB of weights per token = 257.9 GB/s =
+56% of the card's 460 GB/s sequential read (swarm/beta/logs/R-10240-r0-r0.log:1-3;
+swarm/phase2/DECODE-ANATOMY.md sections 0.1-0.2).  The floor at 460 GB/s is 3.30 ms/round.
+
+The prefetch is `l2_prefetch_ranges` (kernels/cuda, L2PrefetchSet): it issues prefetch hints and
+writes nothing, so every computed value is bit-identical with it on or off.  On sm_89 (below sm_90)
+it lowers to `prefetch.global.L2` rather than `cp.async.bulk.prefetch.L2`
+(include/strata/kernels/verify_kernels.hpp:82-84) - both are hints.  Note L2PrefetchSet::kMax is 32
+(verify_kernels.hpp:86), so a layer contributes at most its first 32 ranges in read order
+(verify.cpp:1789-1794 sorts them hc_attn, attn/ssm, hc_ffn, gate_inp); that is deliberate and is
+what makes this a cheap hint rather than a second copy of the layer.
+
+ORDERING CAVEAT, please read.  At partial residency the shared expert forks LATE, so the block below
+mirrors the existing one exactly.  At ar_on() it forks EARLY instead - `sh_fork_late` is
+`sh_fork && sh_fork_late_env && !ar_on()` (verify.cpp:3002) - so by the time this block runs, the
+shared-expert kernels are already queued on sh_cs_.  Re-recording ev_fork_/ev_join_ is still
+correct: cs waits on ev_join_ at verify.cpp:3419-3421, which now transitively covers the prefetch,
+and the prefetch is queued after the shared expert on the same stream, so the ordering is
+shared-expert -> prefetch -> (cs waits) -> combine.  The cost is that the hint starts later than
+ideal.  If the measurement shows the hint arriving too late, the alternative is to issue it on `cs`
+directly (no event pair, it is a hint and orders against nothing) right after `grouped(...)`; that
+is a one-line change and worth trying as a second arm.
+
+Off by default: STRATA_L2_PF must still be set (it is not in the sm_89 default table,
+nv_defaults.cpp:90 - #6431 measured a regression on partial-VRAM cards, which this change does not
+touch because the new path runs only when ar_on()).
+
+Follow-on NOT in this patch: extending the set to the NEXT LAYER'S EXPERT BLOBS, which is where 22%
+of the per-token bytes are.  That needs blob addresses in L2PrefetchSet, which today holds only
+dense weight ranges (verify.cpp:1785-1794).  Do it after this has a measured number.
+
+--- a/engine/src/core/verify.cpp
++++ b/engine/src/core/verify.cpp
+@@ -1769,6 +1769,9 @@ bool Verifier::record_window(int T, cudaStream_t cs, std::string& err) {
+ #else
+     constexpr bool l2pf_cuda = true;
+ #endif
+-    if (l2pf_cuda && l2pf_env != 0 && G == 1 && !batch_rec_ && !prof_on_ && !ar_on()) {
++    // BW-5: also in the all-resident graph.  `!ar_on()` here kept the hint out of the one
++    // configuration that is purely bandwidth-starved (see the patch header); the prefetch writes
++    // nothing, so allowing it there changes no value.  The set is built the same way either way.
++    if (l2pf_cuda && l2pf_env != 0 && G == 1 && !batch_rec_ && !prof_on_) {
+         static const long l2pf_mib = [] { const char* e = std::getenv("STRATA_L2_PF_MIB"); return e != nullptr ? std::atol(e) : 0L; }();
+         l2pf.resize((size_t) g.n_layers);
+@@ -3294,8 +3294,21 @@ bool Verifier::record_window(int T, cudaStream_t cs, std::string& err) {
+         if (ar_on()) {
+             strata::dispatch::note("experts layer: all-resident device plan, grouped experts straight into the parts (no doorbell, no CPU rows)");
+             stamp(l, 19, grp);
+             grouped(p_ptr, p_start, p_counts, 0, parts_out, true);
+             stamp(l, 20, grp);
++            // BW-5 in the zero-doorbell graph: the NEXT layer's dense weights go into L2 on the
++            // shared-expert stream while this layer's combine runs.  Same block as the `dev_hits`
++            // path below, for the same reason: with no doorbell there is nothing else to hide the
++            // next layer's first reads behind.  Hints only - no value changes.
++            if (!l2pf.empty() && l + 1 < le_ && l2pf[(size_t) (l + 1)].n > 0 && sh_stream_on() && sh_cs_ != nullptr &&
++                ev_fork_ != nullptr && ev_join_ != nullptr) {
++                note_prio_fork(cs);
++                cudaEventRecord(ev_fork_, cs);
++                cudaStreamWaitEvent(sh_cs_, ev_fork_, 0);
++                strata::kernels::l2_prefetch_ranges(l2pf[(size_t) (l + 1)], sh_cs_);
++                note_prio_tail(sh_cs_, -1);
++                cudaEventRecord(ev_join_, sh_cs_);
++            }
+         } else if (dev_hits) {
+             strata::dispatch::note("experts layer: partial residency, device_hits_plan (--pcie-frac 0: no flagA/flagB spins, no PCIe staging)");
+             stamp(l, 19, grp);

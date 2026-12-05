@@ -1,0 +1,81 @@
+MIT License
+
+Copyright (c) 2026 Niko1221 and the Strata contributors
+Copyright (c) 2026 Lorenzo Inocencio
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+SCOPE AND DUAL LICENSING NOTICE
+================================================================================
+
+This repository is not a single-licence work. Three scopes apply. Where they
+appear to conflict, the scope-specific terms below govern for that scope.
+
+1. ORIGINAL CODE, PATCHES, PROFILES AND EVALUATION SCRIPTS -- MIT
+   ------------------------------------------------------------------
+   Covered: `patches/`, `profiles/`, `scripts/`, and any other source code,
+   launch profiles, harnesses or configuration written by this campaign and
+   not otherwise marked. Licensed under the MIT terms above.
+
+   The accepted patch `patches/0001-eta-mtp-drop-trunk-copies.patch` is a
+   modification of Strata, which is itself released under the MIT License
+   (Copyright (c) 2026 Niko1221 and the Strata contributors). The MIT licence
+   of this repository is therefore compatible with, and does not add any
+   restriction beyond, the upstream Strata MIT licence. Redistributing this
+   patch together with Strata requires retaining both copyright notices; see
+   `THIRD_PARTY_NOTICES.md`.
+
+2. DOCUMENTATION AND DATASET ARTIFACTS -- CC BY 4.0
+   ------------------------------------------------------------------
+   Covered: prose and documentation in this repository (`*.md`), and the
+   benchmark result artifacts under `results/` including the machine-readable
+   measurement records, manifests and checksums.
+
+   Licensed under the Creative Commons Attribution 4.0 International License
+   (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+   You may share and adapt this material for any purpose, including
+   commercially, provided you (a) give appropriate credit to
+   "Lorenzo Inocencio (SaltShakerer)", (b) link to the licence, and
+   (c) indicate whether changes were made. No additional restrictions may be
+   applied.
+
+   CC BY 4.0 is used here because these artifacts are the research output of
+   the record -- the numbers, tables and negative results other people are
+   meant to reuse, quote and re-analyse -- and because it matches common
+   research-artifact archival practice for Zenodo deposits. A permissive
+   software licence such as MIT is a poor fit for prose, and CC BY 4.0 keeps
+   attribution attached to the measurements without blocking reuse.
+
+3. THIRD-PARTY MATERIAL -- NOT LICENSED BY THIS FILE
+   ------------------------------------------------------------------
+   This repository contains no model weights, no engine binaries and no
+   third-party corpora. Attribution, provenance and the licence terms of every
+   upstream component this record *describes* or *patches* are in
+   `THIRD_PARTY_NOTICES.md`. Nothing in this LICENSE grants rights to
+   third-party works, and nothing here relicences them.
+
+   Specifically: patches here target Strata (MIT). The models this record
+   benchmarks (Qwen4-35B-A3B and its Unsloth GGUF quantizations) declare
+   Apache-2.0 in their GGUF metadata and remain under their own terms. The
+   external baseline engines and models compared against (NInfer, Inkling-2-
+   Mini, Ternary Bonsai 2.5) are not redistributed in any form.
+
+================================================================================

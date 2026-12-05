@@ -1,0 +1,28 @@
+{
+ "inkling-sq10": {
+  "strict": 11,
+  "fair": 11,
+  "n": 16,
+  "truncated_or_unknown": 1,
+  "notes": [
+   "long_edit_rename: reply 3661 chars > 1200 stored (cannot regrade)"
+  ]
+ },
+ "bonsai-2.5-27b": {
+  "strict": 3,
+  "fair": 3,
+  "n": 16,
+  "truncated_or_unknown": 9,
+  "notes": [
+   "py_debug_offbyone: no code block in reply (gen_n=112)",
+   "py_debug_mutable_default: reply 3231 chars > 1200 stored (cannot regrade)",
+   "py_parse_duration: reply 2380 chars > 1200 stored (cannot regrade)",
+   "py_merge_intervals: reply 2652 chars > 1200 stored (cannot regrade)",
+   "py_top_k_freq: reply 2809 chars > 1200 stored (cannot regrade)",
+   "cpp_debug_overflow: reply 2376 chars > 1200 stored (cannot regrade)",
+   "cpp_reverse_words: reply 3428 chars > 1200 stored (cannot regrade)",
+   "cpp_count_bits: reply 2810 chars > 1200 stored (cannot regrade)",
+   "long_edit_debug: reply 6098 chars > 1200 stored (cannot regrade)"
+  ]
+ }
+}

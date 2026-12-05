@@ -1,0 +1,115 @@
+diff --git a/engine/src/kernels/cuda/iq_kernels.cu b/engine/src/kernels/cuda/iq_kernels.cu
+--- a/engine/src/kernels/cuda/iq_kernels.cu
++++ b/engine/src/kernels/cuda/iq_kernels.cu
+@@ -1879,6 +1879,34 @@ __device__ __forceinline__ void row_dot_80_sub16(const uint8_t* row, const block
+     }
+ }
+ 
++// 16-lane sub-warp row dot for K = nb * ipb == 16 (the down projection at n_ff 512: 2 x 256-value blocks, 8 calls each):
++// 2 rows per warp (16 rows per 256-thread block), every lane a call, bitwise identical addition tree to row_dot_multi.
++// row_dot_multi with nb * ipb == 16 gives lanes 0..15 exactly one call each (k = lane) and lanes 16..31 none, then
++// warp_sum, whose first step adds lane i to lane i + 16: lane i gets s[i] + 0 and the remaining steps (8, 4, 2, 1) are
++// the 16-lane butterfly.  So lane t of a 16-lane group taking k = t and reducing over 8, 4, 2, 1 is the same sum with
++// the same addends in the same order, for both n_ff 512 down types (IQ3_XXS 18 and IQ3_S 21).
++template<int TY, int NC, bool EXACT_N = false, bool STAGE_GRID = false>
++__device__ __forceinline__ void row_dot_16_sub16(const uint8_t* row, const block_q8_1* x, const int (&off)[NC], int n,
++                                                 int t, float (&s)[NC], const uint32_t* __restrict__ s_grid = nullptr) {
++    using F = Fmt<TY>;
++    using S = Split<TY>;
++    static_assert(F::ipb == 8, "a 256-value block is 8 calls");   // 2 blocks x 8 = the 16 calls of an n_ff 512 row
++    const int k = t, kbx = k / F::ipb, iqs = F::step * (k % F::ipb);
++    const typename S::W w = S::template load<STAGE_GRID>(row, kbx, iqs, s_grid);
++#pragma unroll
++    for (int c = 0; c < NC; ++c) {
++        if (EXACT_N || c < n) s[c] = S::apply(w, x + off[c] + kbx * (F::qk / 32), iqs);
++        else s[c] = 0.0f;
++    }
++#pragma unroll
++    for (int c = 0; c < NC; ++c) {
++        if (EXACT_N || c < n) {
++#pragma unroll
++            for (int o = 8; o > 0; o >>= 1) s[c] += __shfl_xor_sync(0xffffffffu, s[c], o);
++        }
++    }
++}
++
+ // 8-lane sub-warp row dot for K = nb * ipb == 160 (the APR trellis gate/up types at n_embd 2560): 4 rows per warp (32 per
+ // 256-thread block).  Bitwise row_dot_multi's tree: its lane L sums the calls k = L, L + 32, ... L + 128 in that order, then
+ // warp_sum adds lane + 16, then + 8, then 4, 2, 1.  Here lane t of 8 keeps the four sums of the lanes t, t + 8, t + 16 and
+@@ -2422,6 +2450,47 @@ __device__ __forceinline__ void row_dot_sub8(const uint8_t* row, const block_q8_
+     else row_dot_40_sub8<TD, NC, EXACT_N, STAGE_GRID>(row, x, off, n, t, s, s_grid);
+ }
+ 
++// ---------------------------------------------------------------- STRATA_DOWN_512: the n_ff 512 down projection
++// The down row is n_ff 512 -> 2 x 256-value blocks: nb * ipb == 16 calls.  native_down_kernel's row_dot gives lanes
++// 0..15 one call each and lanes 16..31 none, so half of every warp is idle and the 512-byte row is read by half a
++// warp.  Here a block is 256 threads = 16 groups of 16 lanes, one group a row: every lane takes one call, two rows
++// share a warp, and the block covers 16 rows (native_down_kernel's is 8).  Each (row, entry) sum is row_dot's: one
++// F::dot per lane, then the 8, 4, 2, 1 butterfly - the same addends in the same order as row_dot_multi's warp_sum
++// with the +0 partners folded - so every output is bitwise native_down_kernel's.
++template<int TD>
++__global__ void __launch_bounds__(256) native_down_512_kernel(const unsigned long long* __restrict__ grp_ptr,
++                                                              const int32_t* __restrict__ grp_start,
++                                                              const int32_t* __restrict__ n_groups,
++                                                              const int32_t* __restrict__ ent_dst,
++                                                              const block_q8_1* __restrict__ hq, NativeExpertLayout L,
++                                                              float* __restrict__ out) {
++    // kSplit<TD> only: the launcher's runtime test already restricts this to the formats whose row is 16 calls, and
++    // the guard keeps the kernel compiling for every other format in STRATA_D_FMTS (Split<TD> is undefined there).
++    if constexpr (kSplit<TD>) {
++    const int t = threadIdx.x & 15;                  // the call this lane takes (0..15)
++    const int sub = threadIdx.x >> 4;                // the row this group computes (0..15)
++    const int r = blockIdx.x * 16 + sub;
++    // n_embd is a multiple of 16 in every launch that selects this kernel (launch_down checks it), so no group exits
++    // on its own: the 0xffffffff butterfly below needs all 32 lanes converged.
++    const size_t off = L.down_off + (size_t) r * L.d_row;
++    const int hb = (int) (L.n_ff / 32);
++    const int ng = *n_groups;
++    for (int g = blockIdx.y; g < ng; g += gridDim.y) {
++        const int e0 = grp_start[g], e1 = grp_start[g + 1];
++        if (e0 >= e1) continue;
++        const uint8_t* blob = (const uint8_t*) grp_ptr[g];
++        const uint8_t* wr = blob + off;
++        const float sd = (TD == 40 && L.tail_off) ? ld_tail_f32(blob, L.tail_off, 2) : 1.0f;
++        const int off1[1] = { 0 };
++        for (int e = e0; e < e1; ++e) {
++            float s[1];
++            row_dot_16_sub16<TD, 1, true>(wr, hq + (size_t) e * hb, off1, 1, t, s);
++            if (t == 0) out[(size_t) ent_dst[e] * L.n_embd + r] = s[0] * sd;
++        }
++    }
++    }
++}
++
+ // native_down_kernel with the entries taken GRP_NC at a time
+ template<int TD, bool SUB_DOWN = true, bool STAGE_TQ = false>
+ __global__ void __launch_bounds__(256) native_down_multi_kernel(const unsigned long long* __restrict__ grp_ptr,
+@@ -3694,6 +3763,16 @@ bool env_on(const char* name) {
+ // STRATA_OLD_IQ_MMVQ=1 keeps the per-column kernels (bitwise equal to the new ones; kept for A/B timing)
+ bool g_old_kernels = env_on("STRATA_OLD_IQ_MMVQ");
+ bool g_no_sub16_gu = env_on("STRATA_NO_SUB16_GU");
++// STRATA_DOWN_512=1: the n_ff 512 down projection's 16-lane rows (row_dot_16_sub16).  Off by default: the K = 16
++// full-warp row gives lanes 0..15 one call each and leaves 16..31 idle, and this packs 2 rows into a warp instead.
++// Bitwise identical (the 16-lane butterfly is warp_sum's first step plus the 8..1 steps with the +0 partner folded),
++// so the switch is timing only.  Types: the kSplit downs whose row is 16 calls - IQ3_XXS (18) / IQ3_S (21) at
++// n_ff 512, and IQ2_XXS (16) / IQ2_XS (17) / IQ2_S (22) once STRATA_D_FMTS carries them (the UD-IQ1_M pack).
++bool g_down_512 = env_on("STRATA_DOWN_512");
++// the kSplit down types whose n_ff 512 row is exactly 16 calls (2 x 256-value blocks of 8)
++inline bool down_512_type(int d_type, int64_t n_ff) {
++    return n_ff == 512 && (d_type == 16 || d_type == 17 || d_type == 18 || d_type == 21 || d_type == 22);
++}
+ // STRATA_IQ_STAGE_GRID=0 disables staging 64-bit i-quant codebook tables into shared memory
+ bool g_stage_grid = [] {
+     const char* v = std::getenv("STRATA_IQ_STAGE_GRID");
+@@ -4626,6 +4705,11 @@ void launch_down(dim3 grid, cudaStream_t s, const unsigned long long* grp_ptr, c
+                  float* out) {
+     if constexpr (!kSplit<TD>) native_down_kernel<TD><<<grid, 256, 0, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out);
+     else if (g_old_kernels || split_off<TD>()) native_down_kernel<TD><<<grid, 256, 0, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out);
++    else if (g_down_512 && !g_no_sub16_gu && down_512_type(TD, (int64_t) L.n_ff) && L.n_embd % 16 == 0) {
++        // STRATA_DOWN_512: 16 rows a block (one 16-lane group a row), the launch grid that 16-row shape needs
++        const dim3 g16((unsigned) ((L.n_embd + 15) / 16), (unsigned) grid.y);
++        native_down_512_kernel<TD><<<g16, 256, 0, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out);
++    }
+     else if constexpr (kTqType<TD>) {   // the trellis down types: the codebook staged where tq_stage_on() or tq_sub8_on()
+         if (tq_stage_on() || tq_sub8_on()) {
+             if (g_no_sub16_gu) native_down_multi_kernel<TD, false, true><<<grid, 256, 0, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out);

@@ -1,0 +1,654 @@
+﻿diff --git a/engine/include/strata/core/weights.hpp b/engine/include/strata/core/weights.hpp
+index 4ee1991..50ee7f7 100644
+--- a/engine/include/strata/core/weights.hpp
++++ b/engine/include/strata/core/weights.hpp
+@@ -100,6 +100,10 @@ struct WeightRef {
+     /// S23 experiment (STRATA_HC_Q8=1): a hyper-connection projection's Q8_0 bytes as the GGUF stores them, owned by
+     /// NativeDense, for the verify window's read (every other path keeps the pack's BF16 `data`)
+     const void* hc_q8 = nullptr;
++    /// STRATA_HC_Q6 (experiment, default off): a hyper-connection projection's Q6_0 bytes (26 B a block of 32: fp16 d,
++    /// 32 six-bit codes), owned by NativeDense.  Non-null only for `_down` / `_up`; the inject rows keep `hc_q8` /
++    /// `data`, and every path that cannot read the packed codes goes through NativeDense::hc_bf16_view.
++    const void* hc_q6 = nullptr;
+     /// Plan v0.3 P1: false when the loader SKIPPED this tensor's canonical bytes because another form serves it
+     /// (native GGUF projections, the native head).  The metadata above stays valid; `data` is null.
+     bool resident = true;
+diff --git a/engine/include/strata/kernels/fused_gr.hpp b/engine/include/strata/kernels/fused_gr.hpp
+index fb32021..ac88faf 100644
+--- a/engine/include/strata/kernels/fused_gr.hpp
++++ b/engine/include/strata/kernels/fused_gr.hpp
+@@ -51,6 +51,11 @@ struct FusedGrArgs {
+     /// 32 contiguous values here ([row][col / 32]).  w_inject stays bf16.
+     const float* s_down = nullptr;
+     const float* s_up = nullptr;
++    /// STRATA_HC_Q6 (experiment, default off): the same two projections as Q6_0 blocks - fp16 d, 32 six-bit codes -
++    /// when non-null.  Takes precedence over q8_down / q8_up (which stay null in that mode), and the inject rows keep
++    /// their BF16 / Q8_0 form.  See fused_gr.cu's STRATA_HC_Q6 block for the measured accuracy and byte ledger.
++    const uint8_t* q6_down = nullptr;  ///< Q6_0 [hc_lr][hc*n_embd], 26 B a block of 32
++    const uint8_t* q6_up = nullptr;    ///< Q6_0 [hc*n_embd][hc_lr]
+ };
+ 
+ bool fused_gr_supported(int64_t n_embd, int64_t hc, int64_t hc_lr);
+@@ -62,6 +67,11 @@ void fused_gr_read(const FusedGrArgs& a, void* stream);
+ /// The inverse for a path with no Q8 kernel: bf16 (round to nearest even) of d * q for `n_blocks` Q8_0 blocks.
+ void fused_gr_dequant_q8_0(const uint8_t* q8, uint16_t* bf16, int64_t n_blocks, void* stream);
+ void fused_gr_quantize_q8_0(const uint16_t* bf16, uint8_t* out, int64_t n_blocks, void* stream);
++/// STRATA_HC_Q6: the same on-device quantizer, emitting Q6_0 blocks (26 B: fp16 d = amax / 32, 32 six-bit codes) for
++/// `n_blocks * 32` bf16 values.  The inverse, for a path with no Q6 read (the prompt path's GEMMs take bf16), and the
++/// two conversions the loader needs.
++void fused_gr_quantize_q6_0(const uint16_t* bf16, uint8_t* out, int64_t n_blocks, void* stream);
++void hc_q6_to_bf16(const void* blocks, uint16_t* out, long long n, void* stream);
+ 
+ /// Plan v0.3 P6: the same read for up to 8 tokens that share the weights (a verify window): the weights are read
+ /// once for all of them.  `a[t]` is token t's arguments (its own R, pending write, lo, rs, inject, mixed; the four
+diff --git a/engine/src/core/native_dense.cpp b/engine/src/core/native_dense.cpp
+index 2479c21..c951fe4 100644
+--- a/engine/src/core/native_dense.cpp
++++ b/engine/src/core/native_dense.cpp
+@@ -44,8 +44,22 @@ bool in_range(const std::string& name) {
+     const int l = std::atoi(name.c_str() + 4);
+     return l >= g_layer_lb && l < g_layer_le;
+ }
++// STRATA_HC_Q6=1 (experiment, DEFAULT OFF): the hyper-connection `down` / `up` projections are quantized to Q6_0 at load
++// (26 B a block of 32 against Q8_0's 34) and the verify read uses the 6-bit kernels.  340 MiB -> 260 MiB of the round's
++// bytes, ~0.18 ms at this card's measured 460 GB/s.  It deliberately implies STRATA_HC_Q8 (the rest of the machinery -
++// the pack's skipped bf16 rows, the scratch for the prompt path, the loader's skip list - is the Q8 one), and it costs
++// accuracy: 6 bits on these matrices is 4.0x Q8_0's end-to-end `mixed` error (6.3x weight-level).  It is the measured
++// Pareto knee: no scheme between 26 and 34 B/32 has a better error at its byte count.  See
++// swarm/phase2/HC-PRECISION-BLUEPRINT.md.
++bool hc_q6_env() {
++    static const bool on = [] { const char* v = std::getenv("STRATA_HC_Q6"); return v && v[0] == '1'; }();
++    return on;
++}
+ // S23 experiment (STRATA_HC_Q8=1): the hyper-connection projections' Q8_0 bytes for the verify read
+ bool hc_q8_env() {
++    // STRATA_HC_Q6 implies it: the 6-bit read reuses every piece of the Q8_0 machinery (the pack's skipped bf16 rows, the
++    // hc_bf16_view scratch the prompt path dequantizes into, and add_hc_skip's name list).
++    if (hc_q6_env()) return true;
+     // STRATA_HC_Q8: 1 = on (the GGUF's own Q8_0 projections, or - a bf16 pack - a Q8_0 copy quantized at load); 0 = off;
+     // unset / auto = on for gfx12 (RDNA4: the R9700 decode +2.5 to +4%, KL 0.0003-0.0010 over its noise floor) unless
+     // STRATA_GFX12_DEFAULTS=0; also on for gfx1151 (Strix Halo, STRATA_HC_Q8=0 turns it off), off elsewhere
+@@ -294,12 +308,16 @@ bool NativeDense::weight_bytes_for(const std::vector<std::string>& shards, Weigh
+                 total += alloc_bytes(strata::kernels::native_mmvq_weight_bytes(tensor.type, (int) ref.ne0, (int) ref.ne1));
+             }
+         }
++        // STRATA_HC_Q6 / STRATA_HC_Q8: `load` quantizes the layers' down / up projections.  Q6_0 is 26 B a block against
++        // Q8_0's 34, so the arena a stage plans for is smaller in that mode - the two walks have to agree.
++        const uint64_t hc_du_bpb = hc_q6_env() ? 26 : 34;
+         if (hc_q8_env())   // a bf16 pack: `load` quantizes the layers' down / up projections that the GGUF does not carry as Q8_0
+             for (const auto& [name, ref] : table.table_) {
+                 if (name.rfind("blk.", 0) != 0 || !in_stage(name) || !hc_q8_name(name) || hc_seen.count(name) ||
+                     !(name.ends_with("_down.weight") || name.ends_with("_up.weight")))
+                     continue;
+-                if (ref.ne0 % 32 == 0 && ref.elements == ref.ne0 * ref.ne1) total += alloc_bytes((uint64_t) ref.elements / 32 * 34);
++                if (ref.ne0 % 32 == 0 && ref.elements == ref.ne0 * ref.ne1)
++                    total += alloc_bytes((uint64_t) ref.elements / 32 * hc_du_bpb);
+             }
+         out = total;
+         return true;
+@@ -609,10 +627,68 @@ bool NativeDense::load(const std::vector<std::string>& shards, WeightTable& tabl
+                 err = "native dense (STRATA_HC_Q8): quantizing the projections failed"; return false;
+             }
+         }
++        if (hc_q6_env()) {
++            // STRATA_HC_Q6: re-encode the `down` / `up` projections as Q6_0 blocks and release the Q8_0 copies.  26 B a
++            // block against 34 is 23.5 % off the round's largest resident set, and the 6-bit read is the only consumer;
++            // every path that cannot read the packed codes (the prompt path's GEMMs) goes through hc_bf16_view, which
++            // expands Q6_0 too.  Two sources: a row the arena kept (--keep-canonical) is quantized from its bf16 bytes,
++            // else from the Q8_0 copy expanded (exact: those values are n * d with d fp16 and |n| <= 127).  Either way the
++            // Q8_0 copy is released, which is where the VRAM half of the win comes from.
++            uint64_t q6_bytes = 0, q8_freed = 0, made6 = 0;
++            const auto is_hc_du = [](const std::string& n) {
++                return n.find(".hc_") != std::string::npos && (n.ends_with("_down.weight") || n.ends_with("_up.weight"));
++            };
++            uint64_t scratch_elems = 0;
++            for (const auto& [name, ref] : table.table_)
++                if (is_hc_du(name) && ref.elements > 0) scratch_elems = (std::max)(scratch_elems, (uint64_t) ref.elements);
++            void* bf = nullptr;
++            if (scratch_elems != 0 && cudaMalloc(&bf, (size_t) scratch_elems * 2) != cudaSuccess) {
++                err = "native dense (STRATA_HC_Q6): scratch alloc"; return false;
++            }
++            for (auto& [name, ref] : table.table_) {
++                if (!is_hc_du(name) || ref.ne0 % 32 != 0 || ref.elements != (uint64_t) ref.ne0 * ref.ne1) continue;
++                // a bf16 source for the quantizer: the arena's bytes, or the Q8_0 copy expanded (exact: these values are
++                // n * d with d fp16 and |n| <= 127, so the expansion is the GGUF's own numbers, not a rounding of them)
++                const bool from_arena = ref.data != nullptr && ref.bytes == (uint64_t) ref.elements * 2;
++                if (!from_arena && ref.hc_q8 == nullptr) continue;
++                const uint64_t nb = (uint64_t) ref.elements / 32, bytes = nb * 26;
++                void* p = nullptr;
++                if (cudaMalloc(&p, bytes) != cudaSuccess) { err = "native dense (STRATA_HC_Q6) alloc " + name; return false; }
++                weights_.push_back(p);
++                if (from_arena) {
++                    strata::kernels::fused_gr_quantize_q6_0((const uint16_t*) ref.data, (uint8_t*) p, (int64_t) nb, nullptr);
++                } else {
++                    strata::kernels::fused_gr_dequant_q8_0((const uint8_t*) ref.hc_q8, (uint16_t*) bf, (int64_t) nb, nullptr);
++                    strata::kernels::fused_gr_quantize_q6_0((const uint16_t*) bf, (uint8_t*) p, (int64_t) nb, nullptr);
++                }
++                if (cudaDeviceSynchronize() != cudaSuccess) { err = "native dense (STRATA_HC_Q6): quantizing " + name; return false; }
++                // release the Q8_0 copy: nothing reads it any more (the read takes q6_*, every GEMM takes hc_bf16_view)
++                if (ref.hc_q8 != nullptr) {
++                    for (auto it = weights_.begin(); it != weights_.end(); ++it)
++                        if (*it == ref.hc_q8) { weights_.erase(it); break; }
++                    cudaFree(const_cast<void*>(ref.hc_q8));
++                    q8_freed += nb * 34;
++                    allocated -= alloc_bytes(nb * 34);
++                    ref.hc_q8 = nullptr;
++                }
++                allocated += alloc_bytes(bytes);
++                ref.hc_q6 = p;
++                q6_bytes += bytes;
++                ++made6;
++            }
++            if (bf != nullptr) cudaFree(bf);
++            if (made6 != 0) {
++                hc_q8_bytes -= q8_freed;
++                hc_q8_bytes += q6_bytes;
++                std::fprintf(stderr, "strata: STRATA_HC_Q6=1: %.2f GiB of Q6_0 hyper-connection projections "
++                                     "(released %.2f GiB of Q8_0; %llu matrices)\n",
++                             (double) q6_bytes / 1073741824.0, (double) q8_freed / 1073741824.0, (unsigned long long) made6);
++            }
++        }
+         if (hc_q8_env()) {   // the scratches of hc_bf16_view (rows without a bf16 copy), here and not on first use
+             uint64_t elems = 0;
+             for (const auto& [name, ref] : table.table_)
+-                if (ref.hc_q8 != nullptr && ref.data == nullptr) elems = (std::max)(elems, (uint64_t) ref.elements);
++                if ((ref.hc_q8 != nullptr || ref.hc_q6 != nullptr) && ref.data == nullptr) elems = (std::max)(elems, (uint64_t) ref.elements);
+             int dev = 0;
+             if (elems != 0 && cudaGetDevice(&dev) == cudaSuccess && dev >= 0 && dev < 64 && g_hc_scratch[dev][0][0] == nullptr) {
+                 for (int c = 0; c < 2; ++c)
+@@ -716,7 +792,7 @@ bool NativeDense::add_hc_skip(const std::string& pack_dir, std::set<std::string>
+ 
+ const uint16_t* NativeDense::hc_bf16_view(const WeightRef& w, void* stream, int slot, int cls) {
+     if (w.data != nullptr) return (const uint16_t*) w.data;
+-    if (w.hc_q8 == nullptr) return nullptr;
++    if (w.hc_q8 == nullptr && w.hc_q6 == nullptr) return nullptr;
+     // the device's scratch (allocated at load, one pair per device): the prompt path and the single-token read run one
+     // after the other on a device, and each use is stream-ordered after the previous GEMM that read the slot
+     int dev = 0;
+@@ -725,7 +801,8 @@ const uint16_t* NativeDense::hc_bf16_view(const WeightRef& w, void* stream, int
+     if (buf == nullptr) return nullptr;
+     // the prompt path: the scratch may still be read by a GEMM another stream enqueued (batch serving: several slots' prompts)
+     if (cls == 0 && g_hc_ev_set[dev][slot]) cudaStreamWaitEvent((cudaStream_t) stream, g_hc_ev[dev][slot], 0);
+-    strata::kernels::fused_gr_dequant_q8_0((const uint8_t*) w.hc_q8, (uint16_t*) buf, w.elements / 32, stream);
++    if (w.hc_q6 != nullptr) strata::kernels::hc_q6_to_bf16(w.hc_q6, (uint16_t*) buf, (long long) w.elements, stream);
++    else strata::kernels::fused_gr_dequant_q8_0((const uint8_t*) w.hc_q8, (uint16_t*) buf, w.elements / 32, stream);
+     return (const uint16_t*) buf;
+ }
+ 
+diff --git a/engine/src/core/verify.cpp b/engine/src/core/verify.cpp
+index 309004e..bd14d4a 100644
+--- a/engine/src/core/verify.cpp
++++ b/engine/src/core/verify.cpp
+@@ -1782,7 +1782,8 @@ bool Verifier::record_window(int T, cudaStream_t cs, std::string& err) {
+             const WeightRef& w = kv.second;
+             const void* p = nullptr;
+             uint64_t b = 0;
+-            if (w.hc_q8 != nullptr) { p = w.hc_q8; b = (uint64_t) w.elements / 32 * 34; }
++            if (w.hc_q6 != nullptr) { p = w.hc_q6; b = (uint64_t) w.elements / 32 * 26; }   // STRATA_HC_Q6: 26 B the block
++            else if (w.hc_q8 != nullptr) { p = w.hc_q8; b = (uint64_t) w.elements / 32 * 34; }
+             else if (w.native_data != nullptr) { p = w.native_data; b = w.native_bytes; }
+             else if (w.data != nullptr && w.resident) { p = w.data; b = w.bytes; }
+             if (p == nullptr || b == 0) continue;
+@@ -2068,6 +2069,8 @@ bool Verifier::record_window(int T, cudaStream_t cs, std::string& err) {
+                 a.w_up = (const uint16_t*) wu[half]->data; a.w_inject = (const uint16_t*) wi[half]->data;
+                 a.q8_down = (const uint8_t*) wd[half]->hc_q8; a.q8_up = (const uint8_t*) wu[half]->hc_q8;
+                 a.q8_inject = (const uint8_t*) wi[half]->hc_q8;
++                // STRATA_HC_Q6: the 6-bit read; q8_down / q8_up are null in that mode (the loader released them)
++                a.q6_down = (const uint8_t*) wd[half]->hc_q6; a.q6_up = (const uint8_t*) wu[half]->hc_q6;
+                 a.s_down = wd[half]->q8_scale; a.s_up = wu[half]->q8_scale;
+                 a.eps = EPS; a.lo = lo_ + t * g.hc_lr; a.rs = rs_ + t * HC;
+                 a.inject_out = inj_out + t * HC; a.mixed = mixed_ + t * N;
+diff --git a/engine/src/kernels/cuda/fused_gr.cu b/engine/src/kernels/cuda/fused_gr.cu
+index ad1cc47..38c7007 100644
+--- a/engine/src/kernels/cuda/fused_gr.cu
++++ b/engine/src/kernels/cuda/fused_gr.cu
+@@ -2205,6 +2205,43 @@ __device__ __forceinline__ float4 q8_four(uint32_t q, float d) {
+                        d * (float) (int8_t) ((q >> 16) & 255u), d * (float) (int8_t) (q >> 24));
+ }
+ 
++// ======================= STRATA_HC_Q6 (experiment, default OFF): 6-bit hyper-connection projections ==================
++// HC's down/up projections are 340 MiB of the round's 1.52 GB and stream at 94.6 % of this card's measured bandwidth, so
++// the only way to make them cheaper is FEWER BYTES.  Q6_0 is 26 B / 32 weights against Q8_0's 34 B: 23.5 % off, 80 MiB
++// a round, ~0.18 ms at 460 GB/s.  The layout below is the Q8_0 read's block for block with a narrower payload, so the
++// kernel bodies are the Q8 ones with one load and one dot replaced.
++//
++// MEASURED ACCURACY (real tensors from pack-IQ2_S/dense.bin, 162 matrices, see swarm/phase2/HC-PRECISION-BLUEPRINT.md):
++// the HC matrices are NOT heavy-tailed - the brief's "per-32 kurtosis 9-177" is the UNCORRECTED fourth-moment SUM, and
++// the unbiased kurtosis is 3.7 (near-Gaussian).  Because Q4_1's per-block error is therefore uniform (p50 8.4e-2, p99
++// 1.2e-1) rather than concentrated in rows or blocks, there is no outlier split or row gate that rescues 4 bits, and
++// Q6_0 is the measured Pareto knee:
++//
++//   scheme          B/32   % saved   down relRMS   end-to-end `mixed` relRMS   x Q8_0
++//   Q8_0 (live)     34.0    0.0 %    1.93e-3       4.86e-3                     1.0x
++//   Q7_0            30.0   11.8 %    6.4e-3        1.2e-2                      1.9x
++//   Q6_0 (this)     26.0   23.5 %    1.29e-2       2.88e-2                     4.0x  <- 6.3x weight-level
++//   Q5_1            24.0   29.4 %    2.12e-2       4.81e-2                     7.0x
++//   Q4_1            20.0   41.2 %    4.38e-2       1.01e-1                    14.1x
++//
++// `mixed` is what every downstream layer consumes, and HC is 83.9 % of the dense trunk: the error goes into the residual
++// stream of all 40 layers, every round.  The `delta` gate must decide that, not this comment.
++// STRATA_HC_Q6=1 turns it on; unset (the default) leaves the Q8_0 read exactly as it is.
++constexpr int Q6B = 26;                            // Q6_0 block: fp16 d, 32 six-bit codes (24 B)
++// 32 codes * 6 bits = 192 bits = 24 B: code j in bits [6j, 6j + 6), so a lane taking values 4 * sub .. 4 * sub + 3 reads
++// the 24 bits at byte 3 * sub.  Three byte loads, never a 32-bit one: a block is 26 B and not 4 B aligned, so a 32-bit
++// load at 3 * sub would overread a byte into the next block (and past the allocation on the last block).
++__device__ __forceinline__ uint32_t q6_load4(const uint8_t* p) {
++    return (uint32_t) p[0] | ((uint32_t) p[1] << 8) | ((uint32_t) p[2] << 16);
++}
++// the block's four codes for a lane, back to signed: the stored code is q + 32, so the value is d * (q - 32)
++__device__ __forceinline__ float4 q6_four(uint32_t packed, float d) {
++    return make_float4(d * (float) (int) (packed & 63u) - 32.0f * d,
++                       d * (float) (int) ((packed >> 6) & 63u) - 32.0f * d,
++                       d * (float) (int) ((packed >> 12) & 63u) - 32.0f * d,
++                       d * (float) (int) ((packed >> 18) & 63u) - 32.0f * d);
++}
++
+ template <int T>
+ __global__ void __launch_bounds__(THREADS) gr_down_q8_kernel(GrMulti m, float* __restrict__ part, float* __restrict__ ssg) {
+     __shared__ __align__(16) float xs[T][Q8_KC];
+@@ -2902,6 +2939,245 @@ __global__ void __launch_bounds__(THREADS) gr_up_q8_fast_kernel(GrMulti m, const
+     if (m.a[0].q8_mixed != nullptr) gr_q8_tail(m, d0);   // S26 STRATA_QFUSE
+ }
+ 
++// --------------------------- STRATA_HC_Q6: the same two kernels over Q6_0 blocks -------------------------------
++// Byte-for-byte the geometry of gr_down_q8_fast_kernel / gr_up_q8_fast_kernel (same grid, same shared staging, same
++// reduction order, same epilogue), because a Q6_0 block also spans 32 weights and a lane still takes 4 of them.  The only
++// differences are the block's size (26 B, not 34) and the dot's dequantization (four 6-bit fields at byte 3 * sub of a
++// 24 B payload, one multiply-add per value).  Everything downstream of `lo` is the Q8 code path unchanged, so
++// STRATA_HC_Q6 changes the weights' precision and nothing else.
++template <int T, int RPW = Q8_RPW, bool PFS = false>
++__global__ void __launch_bounds__(THREADS) gr_down_q6_fast_kernel(GrMulti m, float* __restrict__ part, float* __restrict__ ssg) {
++    constexpr int P = pow2_ceil(T);
++    constexpr int RG_ = LR / (WARPS * RPW);
++    __shared__ __align__(16) float xs[T][Q8_KC];
++    __shared__ float red[WARPS][T];
++    const int t = threadIdx.x, lane = t & 31, warp = t >> 5;
++    const int rg = blockIdx.x, kc = blockIdx.y, c = kc / Q8_CPS;
++    const bool inj = rg == RG_;
++    // The inject rows are NOT Q6 (the loader quantizes only `_down` / `_up`): they keep the Q8_0 read's exact treatment -
++    // a Q8_0 copy when STRATA_HC_Q8_INJECT=1, else the pack's BF16 rows.  The final mixer (output_hc_*) has no
++    // w_inject and so no inject rows at all, exactly as in the Q8 read.
++    const bool inj_bf16 = inj && m.a[0].q8_inject == nullptr;
++    const int nrows = inj ? (((m.a[0].q8_inject != nullptr || m.a[0].w_inject != nullptr) && warp < HC) ? 1 : 0) : RPW;
++    const int row0 = inj ? warp : (rg * WARPS + warp) * RPW;
++    const int blk_bytes = inj ? Q8B : Q6B;   // the inject block's stride is Q8_0's even in Q6 mode
++    const uint8_t* wb = inj ? m.a[0].q8_inject : m.a[0].q6_down;
++    const int sub = lane & 7, bl = lane >> 3;
++    const int tk = tsum_token<P>(lane);
++    const bool owner = lane == tsum_lane<P>(tk) && tk < T;
++    // a lane holds 4 of a block's 32 values: 4 int8 (Q8) or 24 of the 192 payload bits (Q6)
++    uint32_t q[RPW][Q8_SPB];
++    float dq[RPW][Q8_SPB];
++#pragma unroll
++    for (int r = 0; r < RPW; ++r) {
++        if (r >= nrows || inj_bf16) break;
++        const uint8_t* row = wb + (size_t) (row0 + r) * (D / 32) * blk_bytes + (size_t) kc * (Q8_KC / 32) * blk_bytes;
++#pragma unroll
++        for (int s = 0; s < Q8_SPB; ++s) {
++            const uint8_t* blk = row + (4 * s + bl) * blk_bytes;
++            dq[r][s] = q8_half(q8_ld16(blk));            // fp16 d (Q8_0 and Q6_0 share this header field)
++            q[r][s] = inj ? (q8_ld16(blk + 2 + 4 * sub) | q8_ld16(blk + 4 + 4 * sub) << 16)
++                          : q6_load4(blk + 2 + 3 * sub); // 4 six-bit codes
++        }
++    }
++    float ssp[P];
++#pragma unroll
++    for (int k = 0; k < P; ++k) ssp[k] = 0.0f;
++    if constexpr (PFS) {
++        static_assert(Q8_KC / 4 <= THREADS, "one staging chunk a thread");
++        if (t < Q8_KC / 4) {
++            const int col = kc * Q8_KC + 4 * t;
++            float4 rr[T], bb[T], gn[T];
++            float gwk[T];
++#pragma unroll
++            for (int k = 0; k < T; ++k) {
++                const FusedGrArgs& a = m.a[k];
++                rr[k] = *reinterpret_cast<const float4*>(a.R + col);
++                gn[k] = *reinterpret_cast<const float4*>(a.w_norm + col);
++                gwk[k] = 0.0f;
++                if (a.apply) {
++                    bb[k] = *reinterpret_cast<const float4*>(a.bo_prev + (col - c * N));
++                    gwk[k] = 2.0f * sigmoidf_(a.inj_prev[c] / (float) HC);
++                }
++            }
++#pragma unroll
++            for (int k = 0; k < T; ++k) {
++                float4 r = rr[k];
++                if (m.a[k].apply) {
++                    const float4 b = bb[k];
++                    r.x = fmaf(b.x, gwk[k], r.x); r.y = fmaf(b.y, gwk[k], r.y);
++                    r.z = fmaf(b.z, gwk[k], r.z); r.w = fmaf(b.w, gwk[k], r.w);
++                }
++                const float4 g = gn[k];
++                ssp[k] += r.x * r.x + r.y * r.y + r.z * r.z + r.w * r.w;
++                *reinterpret_cast<float4*>(&xs[k][4 * t]) = make_float4(r.x * g.x, r.y * g.y, r.z * g.z, r.w * g.w);
++            }
++        }
++    } else {
++#pragma unroll
++        for (int k = 0; k < T; ++k) {
++            const FusedGrArgs& a = m.a[k];
++            const float gw = a.apply ? 2.0f * sigmoidf_(a.inj_prev[c] / (float) HC) : 0.0f;
++            for (int i = t; i < Q8_KC / 4; i += THREADS) {
++                const int col = kc * Q8_KC + 4 * i;
++                float4 r = *reinterpret_cast<const float4*>(a.R + col);
++                if (a.apply) {
++                    const float4 b = *reinterpret_cast<const float4*>(a.bo_prev + (col - c * N));
++                    r.x = fmaf(b.x, gw, r.x); r.y = fmaf(b.y, gw, r.y);
++                    r.z = fmaf(b.z, gw, r.z); r.w = fmaf(b.w, gw, r.w);
++                }
++                const float4 g = *reinterpret_cast<const float4*>(a.w_norm + col);
++                ssp[k] += r.x * r.x + r.y * r.y + r.z * r.z + r.w * r.w;
++                *reinterpret_cast<float4*>(&xs[k][4 * i]) = make_float4(r.x * g.x, r.y * g.y, r.z * g.z, r.w * g.w);
++            }
++        }
++    }
++    {
++        const float v = tsum<P>(ssp, lane);
++        if (owner) red[warp][tk] = v;
++    }
++    __syncthreads();
++    if (rg == 0 && t < T) {
++        float s = 0.0f;
++        for (int w = 0; w < WARPS; ++w) s += red[w][t];
++        ssg[t * Q8_NKC + kc] = s;
++    }
++    if (nrows == 0) return;
++#pragma unroll
++    for (int r = 0; r < RPW; ++r) {
++        if (r >= nrows) break;
++        float acc[P];
++#pragma unroll
++        for (int k = 0; k < P; ++k) acc[k] = 0.0f;
++#pragma unroll
++        for (int s = 0; s < Q8_SPB; ++s) {
++            const int v = 32 * (4 * s + bl) + 4 * sub;
++            float4 w;
++            if (inj_bf16) {
++                const uint2 b = *reinterpret_cast<const uint2*>(m.a[0].w_inject + (size_t) row0 * D + (size_t) kc * Q8_KC + v);
++                w = make_float4(__uint_as_float(b.x << 16), __uint_as_float(b.x & 0xffff0000u),
++                                __uint_as_float(b.y << 16), __uint_as_float(b.y & 0xffff0000u));
++            } else if (inj) {
++                w = q8_four(q[r][s], dq[r][s]);          // STRATA_HC_Q8_INJECT's Q8_0 inject copy
++            } else {
++                w = q6_four(q[r][s], dq[r][s]);          // the Q6_0 projections
++            }
++#pragma unroll
++            for (int k = 0; k < T; ++k) {
++                const float4 x = *reinterpret_cast<const float4*>(&xs[k][v]);
++                acc[k] = fmaf(w.x, x.x, acc[k]); acc[k] = fmaf(w.y, x.y, acc[k]);
++                acc[k] = fmaf(w.z, x.z, acc[k]); acc[k] = fmaf(w.w, x.w, acc[k]);
++            }
++        }
++        const int prow = inj ? LR + warp : row0 + r;
++        const float v = tsum<P>(acc, lane);
++        if (owner) part[((size_t) tk * Q8_NKC + kc) * PR + prow] = v;
++    }
++}
++
++template <int T>
++__global__ void __launch_bounds__(THREADS) gr_up_q6_fast_kernel(GrMulti m, const float* __restrict__ part,
++                                                                const float* __restrict__ ssg) {
++    constexpr int P = pow2_ceil(T);
++    constexpr int RPW8 = HC * UPM_COLS / WARPS;
++    __shared__ __align__(16) float lo[T][LR];
++    __shared__ float rsS[T][HC];
++    __shared__ float g[T][HC][UPM_COLS];
++    const int t = threadIdx.x, lane = t & 31, warp = t >> 5;
++    const int d0 = blockIdx.x * UPM_COLS;
++    const int tk = tsum_token<P>(lane);
++    const bool owner = lane == tsum_lane<P>(tk) && tk < T;
++    if (t < T * HC) {
++        const int k = t / HC, c = t - k * HC;
++        float ss = 0.0f;
++#pragma unroll
++        for (int j = 0; j < Q8_CPS; ++j) ss += ssg[k * Q8_NKC + c * Q8_CPS + j];
++        const float r = rsqrtf(ss / (float) N + m.a[k].eps);
++        rsS[k][c] = r;
++        if (blockIdx.x == 0) m.a[k].rs[c] = r;
++    }
++    __syncthreads();
++    for (int i = t; i < T * PR; i += THREADS) {
++        const int k = i / PR, r = i - k * PR;
++        if (r >= LR && (blockIdx.x != 0 || m.a[k].w_inject == nullptr)) continue;
++        float sum = 0.0f;
++#pragma unroll
++        for (int c = 0; c < HC; ++c) {
++            float p = 0.0f;
++#pragma unroll
++            for (int j = 0; j < Q8_CPS; ++j) p += part[((size_t) k * Q8_NKC + c * Q8_CPS + j) * PR + r];
++            sum = fmaf(rsS[k][c], p, sum);
++        }
++        if (r < LR) {
++            const float x = sum / (float) HC;
++            lo[k][r] = x / (1.0f + __expf(-x));
++        } else {
++            m.a[k].inject_out[r - LR] = sum;
++        }
++    }
++    __syncthreads();
++#pragma unroll(2)
++    for (int qq = 0; qq < RPW8; ++qq) {
++        const int r = warp + qq * WARPS;
++        const int c = r / UPM_COLS, dd = r - c * UPM_COLS, i = c * N + d0 + dd;
++        const uint8_t* row = m.a[0].q6_up + (size_t) i * (LR / 32) * Q6B;
++        float4 w[Q8_UPS];
++#pragma unroll
++        for (int s = 0; s < Q8_UPS; ++s) {
++            const int v = 4 * lane + 128 * s;
++            if (v < LR) {
++                const uint8_t* blk = row + (v >> 5) * Q6B;
++                // the 4 codes starting at v are the 24 bits at payload byte 3 * ((v & 31) / 4), i.e. bytes 2..25
++                w[s] = q6_four(q6_load4(blk + 2 + 3 * ((v & 31) >> 2)), q8_half(q8_ld16(blk)));
++            } else {
++                w[s] = make_float4(0.0f, 0.0f, 0.0f, 0.0f);
++            }
++        }
++        float rv = 0.0f, wn = 0.0f, bo = 0.0f, ip = 0.0f;
++        bool apply = false;
++        if (owner) {
++            const FusedGrArgs& a = m.a[tk];
++            rv = a.R[i];
++            wn = a.w_norm[i];
++            apply = a.apply;
++            if (apply) { bo = a.bo_prev[d0 + dd]; ip = a.inj_prev[c]; }
++        }
++        float acc[P];
++#pragma unroll
++        for (int k = 0; k < P; ++k) acc[k] = 0.0f;
++#pragma unroll
++        for (int k = 0; k < T; ++k) {
++#pragma unroll
++            for (int s = 0; s < Q8_UPS; ++s) {
++                const int v = 4 * lane + 128 * s;
++                if (v < LR) {
++                    const float4 x = *reinterpret_cast<const float4*>(&lo[k][v]);
++                    acc[k] = fmaf(w[s].x, x.x, acc[k]); acc[k] = fmaf(w[s].y, x.y, acc[k]);
++                    acc[k] = fmaf(w[s].z, x.z, acc[k]); acc[k] = fmaf(w[s].w, x.w, acc[k]);
++                }
++            }
++        }
++        const float mine = tsum<P>(acc, lane);
++        if (owner) {
++            if (apply) {
++                rv = fmaf(bo, 2.0f * sigmoidf_(ip / (float) HC), rv);
++                m.a[tk].R_out[i] = rv;
++            }
++            const float x = rv * wn * rsS[tk][c];
++            g[tk][c][dd] = x * sigmoidf_(mine);
++        }
++    }
++    __syncthreads();
++    for (int i = t; i < T * UPM_COLS; i += THREADS) {
++        const int k = i / UPM_COLS, col = i - k * UPM_COLS;
++        float sum = 0.0f;
++#pragma unroll
++        for (int c = 0; c < HC; ++c) sum += g[k][c][col];
++        m.a[k].mixed[d0 + col] = sum / (float) HC;
++    }
++    if (m.a[0].q8_mixed != nullptr) gr_q8_tail(m, d0);   // S26 STRATA_QFUSE
++}
++
+ template <int T>
+ __global__ void __launch_bounds__(THREADS) gr_mid_q8_kernel(GrMulti m, const float* __restrict__ part,
+                                                             const float* __restrict__ ssg) {
+@@ -4069,6 +4345,34 @@ void launch_q8(const GrMulti& m, float* scratch, cudaStream_t st, unsigned long
+     }
+ }
+ 
++// STRATA_HC_Q6: the Q8_0 read's default shape - gr_down_q6_fast<T,4,true> + gr_up_q6_fast<T,false> - over the Q6_0
++// blocks.  Deliberately does NOT go through the INT8 tensor-core paths that launch_q8_t prefers on sm_80+: those consume
++// int8 codes and a single fp32 scale, and a Q6_0 block is 6-bit fields, so they would need a different dequantization,
++// not a different pointer.  The measured ceiling of this experiment is a byte win, and the scalar kernels already stream
++// at 94.6 % of the card's bandwidth on Q8_0 (HC-FUSION-BLUEPRINT 0.2), so a tensor-core variant buys no bytes and only
++// adds a summation order.  Same stamp sites as launch_q8_t, so STRATA_VERIFY_PROFILE sees the same stage split.
++template <int T> void launch_q6_t(const GrMulti& m, float* part, float* ssg, cudaStream_t st, unsigned long long* stamp_buf,
++                                  int stamp_i0) {
++    if (stamp_buf) gpu_stamp(stamp_buf, stamp_i0, (void*) st);
++    gr_down_q6_fast_kernel<T, 4, true><<<dim3(LR / (WARPS * 4) + 1, Q8_NKC), THREADS, 0, st>>>(m, part, ssg);
++    if (stamp_buf) gpu_stamp(stamp_buf, stamp_i0 + 1, (void*) st);
++    gr_up_q6_fast_kernel<T><<<UPM_BLOCKS, THREADS, 0, st>>>(m, part, ssg);
++}
++void launch_q6(const GrMulti& m, float* scratch, cudaStream_t st, unsigned long long* stamp_buf, int stamp_i0) {
++    float* part = scratch;
++    float* ssg = scratch + (size_t) m.T * Q8_NKC * PR;
++    switch (m.T) {
++        case 1: launch_q6_t<1>(m, part, ssg, st, stamp_buf, stamp_i0); break;
++        case 2: launch_q6_t<2>(m, part, ssg, st, stamp_buf, stamp_i0); break;
++        case 3: launch_q6_t<3>(m, part, ssg, st, stamp_buf, stamp_i0); break;
++        case 4: launch_q6_t<4>(m, part, ssg, st, stamp_buf, stamp_i0); break;
++        case 5: launch_q6_t<5>(m, part, ssg, st, stamp_buf, stamp_i0); break;
++        case 6: launch_q6_t<6>(m, part, ssg, st, stamp_buf, stamp_i0); break;
++        case 7: launch_q6_t<7>(m, part, ssg, st, stamp_buf, stamp_i0); break;
++        default: launch_q6_t<8>(m, part, ssg, st, stamp_buf, stamp_i0); break;
++    }
++}
++
+ }  // namespace
+ 
+ #if STRATA_GR_FAST_BUILD
+@@ -4262,10 +4566,12 @@ static bool fused_gr_read_multi_slice(const FusedGrArgs* a, int n_tok, float* xn
+     for (int t = 0; t < n_tok; ++t) {
+         m.a[t] = a[t];
+         const FusedGrArgs& x = a[t];
+-        if (!x.R || !x.w_norm || !((x.w_down && x.w_up) || (x.q8_down && x.q8_up)) || !x.lo || !x.rs || !x.mixed || (x.w_inject && !x.inject_out) ||
++        if (!x.R || !x.w_norm || !((x.w_down && x.w_up) || (x.q8_down && x.q8_up) || (x.q6_down && x.q6_up)) || !x.lo || !x.rs || !x.mixed ||
++            (x.w_inject && !x.inject_out) ||
+             (x.apply && (!x.bo_prev || !x.inj_prev || !x.R_out)) || x.w_down != a[0].w_down || x.w_up != a[0].w_up ||
+             x.w_inject != a[0].w_inject || x.w_norm != a[0].w_norm || x.q8_down != a[0].q8_down ||
+-            x.q8_up != a[0].q8_up || x.q8_inject != a[0].q8_inject) {
++            x.q8_up != a[0].q8_up || x.q8_inject != a[0].q8_inject ||
++            x.q6_down != a[0].q6_down || x.q6_up != a[0].q6_up) {
+             std::fprintf(stderr, "fused_gr_read_multi: invalid arguments for token %d\n", t);
+             std::exit(1);
+         }
+@@ -4284,6 +4590,15 @@ static bool fused_gr_read_multi_slice(const FusedGrArgs* a, int n_tok, float* xn
+     m.xn = xn_scratch;
+     m.T = n_tok;
+     cudaStream_t st = (cudaStream_t) stream;
++    if (a[0].q6_down != nullptr && a[0].q6_up != nullptr) {   // STRATA_HC_Q6: the 6-bit read (see the Q6_0 kernels)
++        launch_q6(m, xn_scratch, st, stamp_buf, stamp_i0);
++        const cudaError_t e6 = cudaGetLastError();
++        if (e6 != cudaSuccess) {
++            std::fprintf(stderr, "fused_gr_read_multi q6: %s\n", cudaGetErrorString(e6));
++            std::exit(1);
++        }
++        return q8;
++    }
+     if (a[0].q8_down != nullptr && a[0].q8_up != nullptr) {   // inject: Q8_0 copy, or the BF16 rows
+         launch_q8(m, xn_scratch, st, stamp_buf, stamp_i0);   // S23 experiment: STRATA_HC_Q8=1
+         const cudaError_t eq = cudaGetLastError();
+@@ -4522,6 +4837,62 @@ void fused_gr_quantize_q8_0(const uint16_t* bf16, uint8_t* out, int64_t n_blocks
+     gr_quantize_q8_0_kernel<<<(unsigned) ((n_blocks + 7) / 8), 256, 0, (cudaStream_t) stream>>>(bf16, out, n_blocks);
+ }
+ 
++// STRATA_HC_Q6: the same one-warp-a-block shape, emitting Q6_0 (fp16 d, 32 six-bit codes) instead of Q8_0.  The
++// quantizer is the symmetric one the probe in HC-PRECISION-BLUEPRINT 1 measured: d = amax / 32 as fp16, and the stored
++// code is q + 32 with q = round(x / d) clamped to [-32, 31], so the reader's d * (code - 32) is exact for every code.
++__global__ void __launch_bounds__(256) gr_quantize_q6_0_kernel(const uint16_t* __restrict__ w, uint8_t* __restrict__ out, int64_t nb) {
++    const int64_t b = (int64_t) blockIdx.x * 8 + (threadIdx.x >> 5);
++    const int lane = threadIdx.x & 31;
++    if (b >= nb) return;
++    const float v = __uint_as_float((uint32_t) w[b * 32 + lane] << 16);
++    float amax = fabsf(v);
++#pragma unroll
++    for (int o = 16; o > 0; o >>= 1) amax = fmaxf(amax, __shfl_xor_sync(0xffffffffu, amax, o));
++    const float d = amax / 32.0f, id = d != 0.0f ? 1.0f / d : 0.0f;
++    uint8_t* o = out + b * 26;
++    if (lane == 0) {
++        const unsigned short h = __half_as_ushort(__float2half_rn(d));
++        o[0] = (uint8_t) (h & 255u);
++        o[1] = (uint8_t) (h >> 8);
++    }
++    // 32 six-bit codes = 192 bits = 24 B, four codes a 3-byte group.  Lane g < 8 owns group g and needs the codes of
++    // values 4g..4g+3.  The shuffles are issued by ALL 32 lanes (a __shfl_sync under a `lane < 8` branch would be a
++    // divergent warp shuffle, which is undefined); lanes 8-31 read a wrapped source and simply do not store.
++    uint32_t packed = 0u;
++#pragma unroll
++    for (int k = 0; k < 4; ++k) {
++        const float vk = __shfl_sync(0xffffffffu, v, (4 * lane + k) & 31);
++        const uint32_t c = (uint32_t) ((int) fminf(31.0f, fmaxf(-32.0f, rintf(vk * id))) + 32);
++        packed |= (c & 63u) << (6 * k);
++    }
++    if (lane < 8) {          // three whole bytes a lane: disjoint stores, no read-modify-write and no race
++        o[2 + 3 * lane + 0] = (uint8_t) (packed & 255u);
++        o[2 + 3 * lane + 1] = (uint8_t) ((packed >> 8) & 255u);
++        o[2 + 3 * lane + 2] = (uint8_t) ((packed >> 16) & 255u);
++    }
++}
++
++__global__ void hc_q6_to_bf16_kernel(const uint8_t* __restrict__ q6, uint16_t* __restrict__ out, long long n) {
++    const long long i = (long long) blockIdx.x * blockDim.x + threadIdx.x;
++    if (i >= n) return;
++    const long long b = i / 32;
++    const int j = (int) (i - b * 32);
++    const uint8_t* p = q6 + b * 26;
++    const float d = __half2float(__ushort_as_half((unsigned short) (p[0] | (p[1] << 8))));
++    const uint8_t* f = p + 2 + 3 * (j >> 2);            // value j's 6 bits start in this 24-bit group
++    const uint32_t bits = ((uint32_t) f[0] | ((uint32_t) f[1] << 8) | ((uint32_t) f[2] << 16)) >> (6 * (j & 3));
++    const float v = d * (float) ((int) (bits & 63u) - 32);
++    uint32_t u = __float_as_uint(v);
++    u += 0x7fffu + ((u >> 16) & 1u);                  // round to nearest even (the values are finite)
++    out[i] = (uint16_t) (u >> 16);
++}
++void fused_gr_quantize_q6_0(const uint16_t* bf16, uint8_t* out, int64_t n_blocks, void* stream) {
++    gr_quantize_q6_0_kernel<<<(unsigned) ((n_blocks + 7) / 8), 256, 0, (cudaStream_t) stream>>>(bf16, out, n_blocks);
++}
++void hc_q6_to_bf16(const void* blocks, uint16_t* out, long long n, void* stream) {
++    hc_q6_to_bf16_kernel<<<(unsigned) ((n + 255) / 256), 256, 0, (cudaStream_t) stream>>>((const uint8_t*) blocks, out, n);
++}
++
+ bool fused_gr_supported(int64_t n_embd, int64_t hc, int64_t hc_lr) {
+     return n_embd == N && hc == HC && hc_lr == LR;
+ }
+diff --git a/engine/src/prefill/prefill.cpp b/engine/src/prefill/prefill.cpp
+index 1dc4cd4..011d9d0 100644
+--- a/engine/src/prefill/prefill.cpp
++++ b/engine/src/prefill/prefill.cpp
+@@ -5297,9 +5297,10 @@ bool Prefill::run_impl(const int64_t* tokens, int64_t n, int64_t pos0, std::stri
+                 const core::WeightRef *wn = need(v, sn.c_str(), err), *wd = need(v, sd.c_str(), err),
+                                       *wu = need(v, su.c_str(), err), *wi = need(v, si.c_str(), err);
+                 if (!wn || !wd || !wu || !wi) return false;
+-                // STRATA_HC_Q8 without a bf16 copy: this path's GEMMs read bf16, so the matrices are dequantized per half
++                // STRATA_HC_Q8 / STRATA_HC_Q6 without a bf16 copy: this path's GEMMs read bf16, so the matrices are
++                // dequantized per half (hc_bf16_view expands whichever form the loader kept)
+                 core::WeightRef wd_q8, wu_q8;
+-                if (!wd->data && wd->hc_q8 && !wu->data && wu->hc_q8) {
++                if (!wd->data && (wd->hc_q8 || wd->hc_q6) && !wu->data && (wu->hc_q8 || wu->hc_q6)) {
+                     wd_q8 = *wd; wu_q8 = *wu;
+                     wd_q8.data = core::NativeDense::hc_bf16_view(*wd, m.cs, 0, 0);
+                     wu_q8.data = core::NativeDense::hc_bf16_view(*wu, m.cs, 1, 0);
+@@ -9678,10 +9679,10 @@ bool Prefill::lm_run(const std::vector<Seg>& segs, int depth, const std::vector<
+                     const core::WeightRef *wn = need(v, sn.c_str(), err), *wd = need(v, sd.c_str(), err),
+                                           *wu = need(v, su.c_str(), err), *wi = need(v, si.c_str(), err);
+                     if (!wn || !wd || !wu || !wi) return false;
+-                    // STRATA_HC_Q8 without a bf16 copy (0.2.2's run_impl): this path's GEMMs read bf16, so the matrices
+-                    // are dequantized per half
++                    // STRATA_HC_Q8 / STRATA_HC_Q6 without a bf16 copy (0.2.2's run_impl): this path's GEMMs read bf16, so
++                    // the matrices are dequantized per half
+                     core::WeightRef wd_q8, wu_q8;
+-                    if (!wd->data && wd->hc_q8 && !wu->data && wu->hc_q8) {
++                    if (!wd->data && (wd->hc_q8 || wd->hc_q6) && !wu->data && (wu->hc_q8 || wu->hc_q6)) {
+                         wd_q8 = *wd; wu_q8 = *wu;
+                         wd_q8.data = core::NativeDense::hc_bf16_view(*wd, cs, 0, 0);
+                         wu_q8.data = core::NativeDense::hc_bf16_view(*wu, cs, 1, 0);

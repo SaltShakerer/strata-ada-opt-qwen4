@@ -1,0 +1,760 @@
+{
+  "model": "mock",
+  "base_url": "http://127.0.0.1:63180/v1",
+  "started": 1796438894,
+  "elapsed_s": 0.8,
+  "summary": {
+    "code_python": {
+      "pass": 6,
+      "n": 6
+    },
+    "code_js": {
+      "pass": 3,
+      "n": 3
+    },
+    "arithmetic": {
+      "pass": 5,
+      "n": 5
+    },
+    "reasoning": {
+      "pass": 4,
+      "n": 4
+    },
+    "json": {
+      "pass": 4,
+      "n": 4
+    },
+    "agentic": {
+      "pass": 2,
+      "n": 2
+    }
+  },
+  "total": {
+    "pass": 24,
+    "n": 24
+  },
+  "results": [
+    {
+      "pass": true,
+      "detail": "4/4 cases",
+      "reply": "```python\ndef sum_even(nums):\n    return sum(x for x in nums if x % 2 == 0)\n```",
+      "reasoning": "",
+      "timing": {
+        "text": "```python\ndef sum_even(nums):\n    return sum(x for x in nums if x % 2 == 0)\n```",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.02
+      },
+      "id": "py_sum_even",
+      "category": "code_python",
+      "rep": 0,
+      "prompt": "Write a Python function `sum_even(nums)` that returns the sum of the even integers in a list. Return only the function inside one ```python block."
+    },
+    {
+      "pass": true,
+      "detail": "3/3 cases",
+      "reply": "```python\ndef reverse_words(s):\n    return ' '.join(reversed(s.split()))\n```",
+      "reasoning": "",
+      "timing": {
+        "text": "```python\ndef reverse_words(s):\n    return ' '.join(reversed(s.split()))\n```",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.02
+      },
+      "id": "py_reverse_words",
+      "category": "code_python",
+      "rep": 0,
+      "prompt": "Write a Python function `reverse_words(s)` that returns the words of the string in reverse order, separated by single spaces, with extra whitespace removed. Return only the function inside one ```python block."
+    },
+    {
+      "pass": true,
+      "detail": "4/4 cases",
+      "reply": "```python\ndef fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```",
+      "reasoning": "",
+      "timing": {
+        "text": "```python\ndef fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.0
+      },
+      "id": "py_fib",
+      "category": "code_python",
+      "rep": 0,
+      "prompt": "Write a Python function `fib(n)` returning the n-th Fibonacci number with fib(0)=0 and fib(1)=1. Return only the function inside one ```python block."
+    },
+    {
+      "pass": true,
+      "detail": "3/3 cases",
+      "reply": "```python\ndef count_vowels(s):\n    return sum(1 for c in s.lower() if c in 'aeiou')\n```",
+      "reasoning": "",
+      "timing": {
+        "text": "```python\ndef count_vowels(s):\n    return sum(1 for c in s.lower() if c in 'aeiou')\n```",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.02
+      },
+      "id": "py_count_vowels",
+      "category": "code_python",
+      "rep": 0,
+      "prompt": "Write a Python function `count_vowels(s)` that counts lowercase and uppercase vowels (a e i o u). Return only the function inside one ```python block."
+    },
+    {
+      "pass": true,
+      "detail": "5/5 cases",
+      "reply": "```python\ndef is_balanced(s):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    st = []\n    for c in s:\n        if c in '([{':\n            st.append(c)\n        elif c in pairs:\n            if not st or st.pop() != pairs[c]:\n                return False\n    return not st\n```",
+      "reasoning": "",
+      "timing": {
+        "text": "```python\ndef is_balanced(s):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    st = []\n    for c in s:\n        if c in '([{':\n            st.append(c)\n        elif c in pairs:\n            if not st or st.pop() != pairs[c]:\n                return False\n    return not st\n```",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.02
+      },
+      "id": "py_balanced",
+      "category": "code_python",
+      "rep": 0,
+      "prompt": "Write a Python function `is_balanced(s)` that returns True when every bracket in the string is properly matched and nested, for () [] and {}. Return only the function inside one ```python block."
+    },
+    {
+      "pass": true,
+      "detail": "3/3 cases",
+      "reply": "```python\ndef median(xs):\n    xs = sorted(xs)\n    n = len(xs)\n    return float(xs[n // 2]) if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2.0\n```",
+      "reasoning": "",
+      "timing": {
+        "text": "```python\ndef median(xs):\n    xs = sorted(xs)\n    n = len(xs)\n    return float(xs[n // 2]) if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2.0\n```",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.0
+      },
+      "id": "py_median",
+      "category": "code_python",
+      "rep": 0,
+      "prompt": "Write a Python function `median(xs)` that returns the median of a non-empty list of numbers as a float. Return only the function inside one ```python block."
+    },
+    {
+      "pass": true,
+      "detail": "3/3 cases",
+      "reply": "```javascript\nfunction solve(n) { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; }\n```",
+      "reasoning": "",
+      "timing": {
+        "text": "```javascript\nfunction solve(n) { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; }\n```",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.0
+      },
+      "id": "js_factorial",
+      "category": "code_js",
+      "rep": 0,
+      "prompt": "Write a JavaScript function `solve(n)` that returns n factorial for 0 <= n <= 12. Return only the function inside one ```javascript block."
+    },
+    {
+      "pass": true,
+      "detail": "3/3 cases",
+      "reply": "```javascript\nfunction solve(n) { let r = 0; for (let i = 1; i <= n; i++) r += i * i; return r; }\n```",
+      "reasoning": "",
+      "timing": {
+        "text": "```javascript\nfunction solve(n) { let r = 0; for (let i = 1; i <= n; i++) r += i * i; return r; }\n```",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.01
+      },
+      "id": "js_sum_squares",
+      "category": "code_js",
+      "rep": 0,
+      "prompt": "Write a JavaScript function `solve(n)` returning 1^2 + 2^2 + ... + n^2. Return only the function inside one ```javascript block."
+    },
+    {
+      "pass": true,
+      "detail": "3/3 cases",
+      "reply": "```javascript\nfunction solve(arr) { return [...new Set(arr)].sort((a, b) => a - b); }\n```",
+      "reasoning": "",
+      "timing": {
+        "text": "```javascript\nfunction solve(arr) { return [...new Set(arr)].sort((a, b) => a - b); }\n```",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.0
+      },
+      "id": "js_unique_sorted",
+      "category": "code_js",
+      "rep": 0,
+      "prompt": "Write a JavaScript function `solve(arr)` returning a new array with duplicates removed and the values sorted ascending. Return only the function inside one ```javascript block."
+    },
+    {
+      "pass": true,
+      "detail": "888",
+      "reply": "888",
+      "reasoning": "",
+      "timing": {
+        "text": "888",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.0
+      },
+      "id": "arith_mul",
+      "category": "arithmetic",
+      "rep": 0,
+      "prompt": "Compute 37 * 24. Reply with the number only."
+    },
+    {
+      "pass": true,
+      "detail": "101",
+      "reply": "101",
+      "reasoning": "",
+      "timing": {
+        "text": "101",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.0
+      },
+      "id": "arith_div_add",
+      "category": "arithmetic",
+      "rep": 0,
+      "prompt": "Compute 1024 / 16 + 37. Reply with the number only."
+    },
+    {
+      "pass": true,
+      "detail": "36",
+      "reply": "36",
+      "reasoning": "",
+      "timing": {
+        "text": "36",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.0
+      },
+      "id": "arith_percent",
+      "category": "arithmetic",
+      "rep": 0,
+      "prompt": "What is 15% of 240? Reply with the number only."
+    },
+    {
+      "pass": true,
+      "detail": "329",
+      "reply": "329",
+      "reasoning": "",
+      "timing": {
+        "text": "329",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.0
+      },
+      "id": "arith_pow",
+      "category": "arithmetic",
+      "rep": 0,
+      "prompt": "Compute 7^3 - 14. Reply with the number only."
+    },
+    {
+      "pass": true,
+      "detail": "275",
+      "reply": "275",
+      "reasoning": "",
+      "timing": {
+        "text": "275",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.02
+      },
+      "id": "arith_expr",
+      "category": "arithmetic",
+      "rep": 0,
+      "prompt": "Compute (48 + 52) * 3 - 25. Reply with the number only."
+    },
+    {
+      "pass": true,
+      "detail": "84 km/h",
+      "reply": "84 km/h",
+      "reasoning": "",
+      "timing": {
+        "text": "84 km/h",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.01
+      },
+      "id": "reason_avg_speed",
+      "category": "reasoning",
+      "rep": 0,
+      "prompt": "A train travels 240 km in 3 hours, then 180 km in 2 hours. What is its average speed for the whole journey in km/h? Reply with the number only."
+    },
+    {
+      "pass": true,
+      "detail": "39.6 dollars",
+      "reply": "39.6 dollars",
+      "reasoning": "",
+      "timing": {
+        "text": "39.6 dollars",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.0
+      },
+      "id": "reason_discount_tax",
+      "category": "reasoning",
+      "rep": 0,
+      "prompt": "A shirt costs 45 dollars. It is discounted by 20%, then 10% tax is added to the discounted price. What is the final price in dollars? Reply with the number only."
+    },
+    {
+      "pass": true,
+      "detail": "7.5 days",
+      "reply": "7.5 days",
+      "reasoning": "",
+      "timing": {
+        "text": "7.5 days",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.01
+      },
+      "id": "reason_workers",
+      "category": "reasoning",
+      "rep": 0,
+      "prompt": "Five workers can finish a job in 12 days. At the same rate, how many days do eight workers need? Reply with the number only."
+    },
+    {
+      "pass": true,
+      "detail": "42",
+      "reply": "42",
+      "reasoning": "",
+      "timing": {
+        "text": "42",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.0
+      },
+      "id": "reason_sequence",
+      "category": "reasoning",
+      "rep": 0,
+      "prompt": "The sequence is 2, 6, 12, 20, 30, ... What is the next term? Reply with the number only."
+    },
+    {
+      "pass": true,
+      "detail": "valid",
+      "reply": "{\"name\": \"Ada\", \"age\": 36, \"languages\": [\"Python\", \"Rust\"]}",
+      "reasoning": "",
+      "timing": {
+        "text": "{\"name\": \"Ada\", \"age\": 36, \"languages\": [\"Python\", \"Rust\"]}",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.0
+      },
+      "id": "json_person",
+      "category": "json",
+      "rep": 0,
+      "prompt": "Return ONLY a JSON object with exactly these keys: \"name\" (string), \"age\" (integer), \"languages\" (array of two strings). The person is Ada, aged 36, who uses Python and Rust. No prose, no code fence."
+    },
+    {
+      "pass": true,
+      "detail": "valid",
+      "reply": "[{\"id\": 0, \"ok\": true}, {\"id\": 1, \"ok\": false}, {\"id\": 2, \"ok\": true}]",
+      "reasoning": "",
+      "timing": {
+        "text": "[{\"id\": 0, \"ok\": true}, {\"id\": 1, \"ok\": false}, {\"id\": 2, \"ok\": true}]",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.0
+      },
+      "id": "json_array",
+      "category": "json",
+      "rep": 0,
+      "prompt": "Return ONLY a JSON array of exactly 3 objects. Each object has \"id\" (integer 0, 1, 2), \"ok\" (boolean, true for id 0 and 2, false for id 1). No prose."
+    },
+    {
+      "pass": true,
+      "detail": "valid",
+      "reply": "{\"model\": {\"name\": \"qwen4\", \"layers\": 40}, \"quant\": \"IQ2_S\"}",
+      "reasoning": "",
+      "timing": {
+        "text": "{\"model\": {\"name\": \"qwen4\", \"layers\": 40}, \"quant\": \"IQ2_S\"}",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.0
+      },
+      "id": "json_nested",
+      "category": "json",
+      "rep": 0,
+      "prompt": "Return ONLY a JSON object: {\"model\": {\"name\": \"qwen4\", \"layers\": 40}, \"quant\": \"IQ2_S\"}. No prose."
+    },
+    {
+      "pass": true,
+      "detail": "valid",
+      "reply": "{\"invoice_id\": \"INV-2291\", \"date\": \"2026-03-14\", \"total\": 1287}",
+      "reasoning": "",
+      "timing": {
+        "text": "{\"invoice_id\": \"INV-2291\", \"date\": \"2026-03-14\", \"total\": 1287}",
+        "reasoning": "",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1
+        },
+        "timings": {
+          "prompt_n": 1,
+          "predicted_n": 1,
+          "predicted_per_second": null
+        },
+        "wall_s": 0.0
+      },
+      "id": "json_extract",
+      "category": "json",
+      "rep": 0,
+      "prompt": "Extract the fields into JSON. Text: \"Invoice INV-2291 was issued on 2026-03-14 for a total of 1287 dollars.\" Return ONLY {\"invoice_id\": string, \"date\": string, \"total\": integer}."
+    },
+    {
+      "pass": true,
+      "detail": "318442",
+      "trace": [
+        {
+          "turn": 1,
+          "reply": "CALL lookup_country {\"code\": \"QX\"}",
+          "timing": {
+            "text": "CALL lookup_country {\"code\": \"QX\"}",
+            "reasoning": "",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 1,
+              "completion_tokens": 1
+            },
+            "timings": {
+              "prompt_n": 1,
+              "predicted_n": 1,
+              "predicted_per_second": null
+            },
+            "wall_s": 0.0
+          },
+          "tool": "lookup_country",
+          "arg": {
+            "code": "QX"
+          },
+          "result": {
+            "capital": "Velmora"
+          }
+        },
+        {
+          "turn": 2,
+          "reply": "CALL lookup_population {\"capital\": \"Velmora\"}",
+          "timing": {
+            "text": "CALL lookup_population {\"capital\": \"Velmora\"}",
+            "reasoning": "",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 1,
+              "completion_tokens": 1
+            },
+            "timings": {
+              "prompt_n": 1,
+              "predicted_n": 1,
+              "predicted_per_second": null
+            },
+            "wall_s": 0.0
+          },
+          "tool": "lookup_population",
+          "arg": {
+            "capital": "Velmora"
+          },
+          "result": {
+            "population": 318442
+          }
+        },
+        {
+          "turn": 3,
+          "reply": "318442",
+          "timing": {
+            "text": "318442",
+            "reasoning": "",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 1,
+              "completion_tokens": 1
+            },
+            "timings": {
+              "prompt_n": 1,
+              "predicted_n": 1,
+              "predicted_per_second": null
+            },
+            "wall_s": 0.01
+          }
+        }
+      ],
+      "turns": 3,
+      "expect": "318442",
+      "timing": {
+        "wall_s": 0.01
+      },
+      "id": "agentic_country_population",
+      "category": "agentic",
+      "rep": 0,
+      "prompt": "What is the population of the capital of the country whose code is QX? Use lookup_country first, then lookup_population with the capital it returns."
+    },
+    {
+      "pass": true,
+      "detail": "9180",
+      "trace": [
+        {
+          "turn": 1,
+          "reply": "CALL lookup_price {\"sku\": \"ZX-14\"}",
+          "timing": {
+            "text": "CALL lookup_price {\"sku\": \"ZX-14\"}",
+            "reasoning": "",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 1,
+              "completion_tokens": 1
+            },
+            "timings": {
+              "prompt_n": 1,
+              "predicted_n": 1,
+              "predicted_per_second": null
+            },
+            "wall_s": 0.02
+          },
+          "tool": "lookup_price",
+          "arg": {
+            "sku": "ZX-14"
+          },
+          "result": {
+            "unit_price": 27
+          }
+        },
+        {
+          "turn": 2,
+          "reply": "CALL lookup_stock {\"sku\": \"ZX-14\"}",
+          "timing": {
+            "text": "CALL lookup_stock {\"sku\": \"ZX-14\"}",
+            "reasoning": "",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 1,
+              "completion_tokens": 1
+            },
+            "timings": {
+              "prompt_n": 1,
+              "predicted_n": 1,
+              "predicted_per_second": null
+            },
+            "wall_s": 0.01
+          },
+          "tool": "lookup_stock",
+          "arg": {
+            "sku": "ZX-14"
+          },
+          "result": {
+            "quantity": 340
+          }
+        },
+        {
+          "turn": 3,
+          "reply": "9180",
+          "timing": {
+            "text": "9180",
+            "reasoning": "",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 1,
+              "completion_tokens": 1
+            },
+            "timings": {
+              "prompt_n": 1,
+              "predicted_n": 1,
+              "predicted_per_second": null
+            },
+            "wall_s": 0.0
+          }
+        }
+      ],
+      "turns": 3,
+      "expect": "9180",
+      "timing": {
+        "wall_s": 0.03
+      },
+      "id": "agentic_stock_value",
+      "category": "agentic",
+      "rep": 0,
+      "prompt": "What is the total value of all units of SKU ZX-14 currently in stock (unit price times quantity)? Use lookup_price and lookup_stock."
+    }
+  ]
+}

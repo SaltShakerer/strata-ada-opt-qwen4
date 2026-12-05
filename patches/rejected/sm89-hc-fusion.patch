@@ -1,0 +1,95 @@
+diff --git a/engine/src/core/verify.cpp b/engine/src/core/verify.cpp
+index 309004e..0eb318a 100644
+--- a/engine/src/core/verify.cpp
++++ b/engine/src/core/verify.cpp
+@@ -198,6 +198,17 @@ RouteResidentCfg& route_resident_cfg() {
+ }
+ inline bool g_lfuse_gate() { static const bool on = [] { const char* v = std::getenv("STRATA_LFUSE_GATE"); return v == nullptr || v[0] != '0'; }(); return on; }
+ inline bool g_lfuse_pair() { static const bool on = [] { const char* v = std::getenv("STRATA_LFUSE_PAIR"); return v == nullptr || v[0] != '0'; }(); return on; }
++// STRATA_HC_FUSE_ADA=1 (opt-in; CUDA only): the next layer's hyper-connection rows are pulled into L2 while this
++// layer's expert GEMMs hold the card, on the window's existing side stream.  Measured, not assumed: the two Q8_0
++// projection pairs are 340 MiB of a T=1 round and the read already runs at ~435 GB/s of this card's 460 GB/s measured
++// streaming rate, so fusing their arithmetic buys nothing.  What is left is the stall between a layer's entry stamp and
++// the read's first kernel (0.28 ms/window in STRATA_VERIFY_PROFILE's "hc0 norm" slot, which holds no kernel at all on
++// the STRATA_HC_Q8 path).  A prefetch hint reads and writes nothing, so every value the window computes is unchanged,
++// and it is issued inside the captured graph with the fork/join the shared expert and BW-5 already use.
++inline bool g_hc_fuse_ada() {
++    static const bool on = [] { const char* v = std::getenv("STRATA_HC_FUSE_ADA"); return v != nullptr && std::atoi(v) != 0; }();
++    return on;
++}
+ inline bool g_qdedup() { static const bool on = [] { const char* v = std::getenv("STRATA_VERIFY_QDEDUP"); return v != nullptr && std::atoi(v) != 0; }(); return on; }
+ // S26 STRATA_QFUSE=1: activation q8_1 images written by their producers (the GDN output norm) - the same bytes
+ // fork F4 (Eddoursul): 2-4 token dense projections read an interleaved copy of the q8_1 activations (bitwise the same
+@@ -1764,6 +1775,7 @@ bool Verifier::record_window(int T, cudaStream_t cs, std::string& err) {
+     // reads them), STRATA_L2_PF_BLOCKS the grid size.  One-token and all-resident windows are left alone.
+     static const int l2pf_env = [] { const char* e = std::getenv("STRATA_L2_PF"); return e != nullptr ? std::atoi(e) : 0; }();
+     std::vector<strata::kernels::L2PrefetchSet> l2pf;
++    std::vector<strata::kernels::L2PrefetchSet> hcpf;   // STRATA_HC_FUSE_ADA: the next layer's hyper-connection rows
+ #if defined(STRATA_USE_HIP)
+     constexpr bool l2pf_cuda = false;   // the prefetch hint kernel is CUDA only
+ #else
+@@ -1814,6 +1826,45 @@ bool Verifier::record_window(int T, cudaStream_t cs, std::string& err) {
+                          l2pf_env, (double) max_layer / 1048576.0, l2pf_mib > 0 ? ", capped" : "");
+         }
+     }
++    // STRATA_HC_FUSE_ADA: the hyper-connection read's weight ranges per layer, in the order the read touches them - each
++    // half's down, up, inject and norm rows - so the prefetch that ends this layer's expert work has the next layer's
++    // ~8.7 MiB resident by the time its first projection asks for it.  Only the hc_attn_ / hc_ffn_ names are collected:
++    // nothing else in the layer is read by this path.
++    if (g_hc_fuse_ada() && l2pf_cuda && G == 1 && !batch_rec_ && !prof_on_ && ar_on()) {
++        hcpf.resize((size_t) g.n_layers);
++        std::vector<std::vector<std::pair<int, std::pair<const void*, uint64_t>>>> per((size_t) g.n_layers);
++        for (const auto& kv : wt.all()) {
++            const std::string& nm = kv.first;
++            if (nm.compare(0, 4, "blk.") != 0) continue;
++            char* endp = nullptr;
++            const long li = std::strtol(nm.c_str() + 4, &endp, 10);
++            if (endp == nm.c_str() + 4 || li < 0 || li >= (long) g.n_layers) continue;
++            const WeightRef& w = kv.second;
++            const void* p = nullptr;
++            uint64_t b = 0;
++            if (w.hc_q8 != nullptr) { p = w.hc_q8; b = (uint64_t) w.elements / 32 * 34; }   // STRATA_HC_Q8: the Q8_0 rows
++            else if (w.data != nullptr && w.resident) { p = w.data; b = w.bytes; }          // a bf16 pack's own rows
++            if (p == nullptr || b == 0) continue;
++            const int half = nm.find("hc_attn_") != std::string::npos ? 0 : nm.find("hc_ffn_") != std::string::npos ? 1 : -1;
++            if (half < 0) continue;
++            const int part = nm.find("_down.") != std::string::npos ? 0
++                             : nm.find("_up.") != std::string::npos ? 1
++                             : nm.find("_inject.") != std::string::npos ? 2 : 3;   // norm
++            per[(size_t) li].push_back({half * 4 + part, {p, b}});
++        }
++        for (int64_t li = 0; li < g.n_layers; ++li) {
++            auto& v = per[(size_t) li];
++            std::stable_sort(v.begin(), v.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
++            for (const auto& e : v) hcpf[(size_t) li].add(e.second.first, e.second.second);
++        }
++        static bool hc_said = false;
++        if (!hc_said) {
++            hc_said = true;
++            const uint64_t one = hcpf.empty() ? 0 : hcpf[0].total_bytes;
++            std::fprintf(stderr, "strata: STRATA_HC_FUSE_ADA=1: next-layer hyper-connection rows warmed into L2 during the "
++                                 "experts (%.1f MiB a layer, a hint only: every value is unchanged)\n", (double) one / 1048576.0);
++        }
++    }
+     const bool br = df_branch_ && G == 1 && !batch_rec_ && !prof_on_ && !side_mixer;   // STRATA_SIDE_MIXER wins
+     auto fork = [&](int i) {
+         cudaEventRecord(df_fork_, cs);
+@@ -3296,6 +3347,18 @@ bool Verifier::record_window(int T, cudaStream_t cs, std::string& err) {
+             stamp(l, 19, grp);
+             grouped(p_ptr, p_start, p_counts, 0, parts_out, true);
+             stamp(l, 20, grp);
++            // STRATA_HC_FUSE_ADA: the expert GEMMs above hold the card while the NEXT layer's hyper-connection rows are
++            // pulled into L2 (the shared expert's fork/join, as BW-5 uses it; sh_cs_ is free here, its fork has joined).
++            // The read is a hint: it touches no value, so --deterministic parity is exact by construction.
++            if (!hcpf.empty() && l + 1 < le_ && hcpf[(size_t) (l + 1)].n > 0 && sh_stream_on() && sh_cs_ != nullptr &&
++                ev_fork_ != nullptr && ev_join_ != nullptr) {
++                note_prio_fork(cs);
++                cudaEventRecord(ev_fork_, cs);
++                cudaStreamWaitEvent(sh_cs_, ev_fork_, 0);
++                strata::kernels::l2_prefetch_ranges(hcpf[(size_t) (l + 1)], sh_cs_);
++                note_prio_tail(sh_cs_, -1);
++                cudaEventRecord(ev_join_, sh_cs_);
++            }
+         } else if (dev_hits) {
+             strata::dispatch::note("experts layer: partial residency, device_hits_plan (--pcie-frac 0: no flagA/flagB spins, no PCIe staging)");
+             stamp(l, 19, grp);

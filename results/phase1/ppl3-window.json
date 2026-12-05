@@ -1,0 +1,86 @@
+[
+  {
+    "ctx": 512,
+    "chunks": 8,
+    "tag": "IQ2_S",
+    "ppl": 5.1806,
+    "stderr": 0.26435
+  },
+  {
+    "ctx": 512,
+    "chunks": 8,
+    "tag": "IQ1_M",
+    "ppl": 5.0889,
+    "stderr": 0.25036
+  },
+  {
+    "ctx": 512,
+    "chunks": 16,
+    "tag": "IQ2_S",
+    "ppl": 5.0541,
+    "stderr": 0.18388
+  },
+  {
+    "ctx": 512,
+    "chunks": 16,
+    "tag": "IQ1_M",
+    "ppl": 5.1042,
+    "stderr": 0.17957
+  },
+  {
+    "ctx": 512,
+    "chunks": 32,
+    "tag": "IQ2_S",
+    "ppl": 4.2005,
+    "stderr": 0.09713
+  },
+  {
+    "ctx": 512,
+    "chunks": 32,
+    "tag": "IQ1_M",
+    "ppl": 4.379,
+    "stderr": 0.09931
+  },
+  {
+    "ctx": 1024,
+    "chunks": 8,
+    "tag": "IQ2_S",
+    "ppl": 1.0123,
+    "stderr": 0.00376
+  },
+  {
+    "ctx": 1024,
+    "chunks": 8,
+    "tag": "IQ1_M",
+    "ppl": 1.0125,
+    "stderr": 0.00365
+  },
+  {
+    "ctx": 1024,
+    "chunks": 16,
+    "tag": "IQ2_S",
+    "ppl": 1.0125,
+    "stderr": 0.0027
+  },
+  {
+    "ctx": 1024,
+    "chunks": 16,
+    "tag": "IQ1_M",
+    "ppl": 1.0134,
+    "stderr": 0.00263
+  },
+  {
+    "ctx": 2048,
+    "chunks": 8,
+    "tag": "IQ2_S",
+    "ppl": 1.0124,
+    "stderr": 0.00329
+  },
+  {
+    "ctx": 2048,
+    "chunks": 8,
+    "tag": "IQ1_M",
+    "ppl": 1.0115,
+    "stderr": 0.00315
+  }
+]

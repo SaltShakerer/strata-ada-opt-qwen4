@@ -1,0 +1,58 @@
+[
+  {
+    "tag": "direct_default",
+    "decode": 144.805,
+    "per_token_ms": 21.323,
+    "tokens_per_round": 2.505,
+    "ple_rows": 261408.0,
+    "ple_hit_pct": 73.55,
+    "ple_reads": 6107.0,
+    "ple_mb": 25.45,
+    "ple_blocked_ms": 53.96,
+    "ple_submit_ms": 3.055,
+    "pool_ms": 45.02,
+    "slots": 5412.0
+  },
+  {
+    "tag": "direct_bigcache",
+    "decode": 274.84,
+    "per_token_ms": 3.753,
+    "tokens_per_round": 2.74,
+    "ple_rows": 261392.0,
+    "ple_hit_pct": 73.9,
+    "ple_reads": 6103.0,
+    "ple_mb": 25.4,
+    "ple_blocked_ms": 33.963,
+    "ple_submit_ms": 2.297,
+    "pool_ms": 0.0,
+    "slots": 10240.0
+  },
+  {
+    "tag": "mmap",
+    "decode": 323.06,
+    "per_token_ms": 3.096,
+    "tokens_per_round": 2.74,
+    "ple_rows": null,
+    "ple_hit_pct": null,
+    "ple_reads": null,
+    "ple_mb": null,
+    "ple_blocked_ms": null,
+    "ple_submit_ms": null,
+    "pool_ms": 0.0,
+    "slots": 10240.0
+  },
+  {
+    "tag": "direct_default2",
+    "decode": 322.17,
+    "per_token_ms": 3.104,
+    "tokens_per_round": 2.74,
+    "ple_rows": 261392.0,
+    "ple_hit_pct": 73.9,
+    "ple_reads": 6103.0,
+    "ple_mb": 25.4,
+    "ple_blocked_ms": 33.627,
+    "ple_submit_ms": 2.176,
+    "pool_ms": 0.0,
+    "slots": 10240.0
+  }
+]

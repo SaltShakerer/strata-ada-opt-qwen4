@@ -1,0 +1,58 @@
+[
+  {
+    "asked": 1,
+    "requests_seen": 1,
+    "hit_rate_median": null,
+    "pcie_share_median": null,
+    "file_mb_median": 0,
+    "file_mb_total": 0,
+    "ram_blobs_median": 0,
+    "decode_tok_s_median": 179.3,
+    "aggregate_tok_s": 153.1,
+    "wall_s": 0.63,
+    "batch_slots": null,
+    "expert_slots": 10240
+  },
+  {
+    "asked": 2,
+    "requests_seen": 2,
+    "hit_rate_median": 0.9235,
+    "pcie_share_median": 0.0,
+    "file_mb_median": 0.0,
+    "file_mb_total": 0,
+    "ram_blobs_median": 0.0,
+    "decode_tok_s_median": 102.2,
+    "aggregate_tok_s": 165.0,
+    "wall_s": 1.16,
+    "batch_slots": 2,
+    "expert_slots": 9280
+  },
+  {
+    "asked": 4,
+    "requests_seen": 4,
+    "hit_rate_median": 0.9235,
+    "pcie_share_median": 0.0,
+    "file_mb_median": 0.0,
+    "file_mb_total": 0,
+    "ram_blobs_median": 0.0,
+    "decode_tok_s_median": 77.1,
+    "aggregate_tok_s": 242.6,
+    "wall_s": 1.58,
+    "batch_slots": 4,
+    "expert_slots": 9280
+  },
+  {
+    "asked": 8,
+    "requests_seen": 8,
+    "hit_rate_median": 0.9515,
+    "pcie_share_median": 0.0,
+    "file_mb_median": 0.0,
+    "file_mb_total": 0,
+    "ram_blobs_median": 0.0,
+    "decode_tok_s_median": 45.8,
+    "aggregate_tok_s": 290.9,
+    "wall_s": 2.64,
+    "batch_slots": 8,
+    "expert_slots": 8320
+  }
+]

@@ -1,0 +1,45 @@
+[
+  {
+    "arm": "direct-engine",
+    "rep": 0,
+    "prompt_n": 7983,
+    "prompt_ms": 3932.5,
+    "prefill_tok_s": 2030.02,
+    "ttft_ms": 3932.5
+  },
+  {
+    "arm": "http-cache",
+    "rep": 0,
+    "prompt_n": 8007,
+    "prompt_ms": 3281.6,
+    "prefill_tok_s": 2440.0,
+    "ttft_ms": 3307.0,
+    "cache_n": 0
+  },
+  {
+    "arm": "direct-engine",
+    "rep": 1,
+    "prompt_n": 7983,
+    "prompt_ms": 3432.1,
+    "prefill_tok_s": 2325.99,
+    "ttft_ms": 3432.1
+  },
+  {
+    "arm": "http-cache",
+    "rep": 1,
+    "prompt_n": 8007,
+    "prompt_ms": 3721.8,
+    "prefill_tok_s": 2151.4,
+    "ttft_ms": 3738.0,
+    "cache_n": 0
+  },
+  {
+    "arm": "http-nocache",
+    "rep": 9,
+    "prompt_n": 8007,
+    "prompt_ms": 2967.8,
+    "prefill_tok_s": 2698.0,
+    "ttft_ms": 2987.0,
+    "cache_n": 0
+  }
+]

@@ -1,0 +1,110 @@
+{
+ "on": {
+  "quality": {
+   "rc": 0,
+   "out": "C:\\Strata-Qwen4-Bench\\raw\\phase2b\\hcq4-on-quality.json",
+   "code_python": {
+    "pass": 18,
+    "n": 18
+   },
+   "code_js": {
+    "pass": 9,
+    "n": 9
+   },
+   "arithmetic": {
+    "pass": 12,
+    "n": 15
+   },
+   "reasoning": {
+    "pass": 6,
+    "n": 12
+   },
+   "json": {
+    "pass": 12,
+    "n": 12
+   },
+   "agentic": {
+    "pass": 3,
+    "n": 6
+   },
+   "total": {
+    "pass": 60,
+    "n": 72
+   },
+   "tasks": {
+    "py_sum_even#0": true,
+    "py_reverse_words#0": true,
+    "py_fib#0": true,
+    "py_count_vowels#0": true,
+    "py_balanced#0": true,
+    "py_median#0": true,
+    "js_factorial#0": true,
+    "js_sum_squares#0": true,
+    "js_unique_sorted#0": true,
+    "arith_mul#0": true,
+    "arith_div_add#0": true,
+    "arith_percent#0": true,
+    "arith_pow#0": true,
+    "arith_expr#0": false,
+    "reason_avg_speed#0": false,
+    "reason_discount_tax#0": false,
+    "reason_workers#0": true,
+    "reason_sequence#0": true,
+    "json_person#0": true,
+    "json_array#0": true,
+    "json_nested#0": true,
+    "json_extract#0": true,
+    "agentic_country_population#0": true,
+    "agentic_stock_value#0": false,
+    "py_sum_even#1": true,
+    "py_reverse_words#1": true,
+    "py_fib#1": true,
+    "py_count_vowels#1": true,
+    "py_balanced#1": true,
+    "py_median#1": true,
+    "js_factorial#1": true,
+    "js_sum_squares#1": true,
+    "js_unique_sorted#1": true,
+    "arith_mul#1": true,
+    "arith_div_add#1": true,
+    "arith_percent#1": true,
+    "arith_pow#1": true,
+    "arith_expr#1": false,
+    "reason_avg_speed#1": false,
+    "reason_discount_tax#1": false,
+    "reason_workers#1": true,
+    "reason_sequence#1": true,
+    "json_person#1": true,
+    "json_array#1": true,
+    "json_nested#1": true,
+    "json_extract#1": true,
+    "agentic_country_population#1": true,
+    "agentic_stock_value#1": false,
+    "py_sum_even#2": true,
+    "py_reverse_words#2": true,
+    "py_fib#2": true,
+    "py_count_vowels#2": true,
+    "py_balanced#2": true,
+    "py_median#2": true,
+    "js_factorial#2": true,
+    "js_sum_squares#2": true,
+    "js_unique_sorted#2": true,
+    "arith_mul#2": true,
+    "arith_div_add#2": true,
+    "arith_percent#2": true,
+    "arith_pow#2": true,
+    "arith_expr#2": false,
+    "reason_avg_speed#2": false,
+    "reason_discount_tax#2": false,
+    "reason_workers#2": true,
+    "reason_sequence#2": true,
+    "json_person#2": true,
+    "json_array#2": true,
+    "json_nested#2": true,
+    "json_extract#2": true,
+    "agentic_country_population#2": true,
+    "agentic_stock_value#2": false
+   }
+  }
+ }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "tag": "res-512",
+    "reserve_mib": 512,
+    "slots": 9696,
+    "slots_pct": 94.69,
+    "cache_gib": 10.1,
+    "arena_granted": true,
+    "arena_refused": false,
+    "mmap_fallback": false,
+    "decode": 108.66,
+    "prefill": 160.74,
+    "vram_peak_mib": 15024.0,
+    "vram_base_mib": 1833.0,
+    "ram_min_gib": 1.0
+  },
+  {
+    "tag": "res-256",
+    "reserve_mib": 256,
+    "slots": 9936,
+    "slots_pct": 97.03,
+    "cache_gib": 10.35,
+    "arena_granted": true,
+    "arena_refused": false,
+    "mmap_fallback": false,
+    "decode": 118.46,
+    "prefill": 146.8,
+    "vram_peak_mib": 15168.0,
+    "vram_base_mib": 1833.0,
+    "ram_min_gib": 0.69
+  },
+  {
+    "tag": "res-128",
+    "reserve_mib": 128,
+    "slots": 10056,
+    "slots_pct": 98.2,
+    "cache_gib": 10.48,
+    "arena_granted": true,
+    "arena_refused": false,
+    "mmap_fallback": false,
+    "decode": 121.79,
+    "prefill": 145.66,
+    "vram_peak_mib": 15296.0,
+    "vram_base_mib": 1833.0,
+    "ram_min_gib": 1.05
+  },
+  {
+    "tag": "res-0",
+    "reserve_mib": 0,
+    "slots": 10240,
+    "slots_pct": 100.0,
+    "cache_gib": 10.67,
+    "arena_granted": true,
+    "arena_refused": false,
+    "mmap_fallback": false,
+    "decode": 158.94,
+    "prefill": 147.24,
+    "vram_peak_mib": 15492.0,
+    "vram_base_mib": 1833.0,
+    "ram_min_gib": 0.73
+  }
+]

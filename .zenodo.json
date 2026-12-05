@@ -1,0 +1,63 @@
+{
+  "title": "Qwen4-35B-A3B Ada Optimization Campaign Record",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-05",
+  "description": "<p>A reproducible optimization and measurement record for serving <strong>Qwen4-35B-A3B</strong> (Unsloth Dynamic 2.0 GGUF quantizations <code>UD-IQ2_S</code> and <code>UD-IQ1_M</code>) with the <strong>Strata</strong> inference engine (v0.2.26, engine 0.1.74) on a single <strong>NVIDIA GeForce RTX 4090 Laptop GPU</strong> (16&nbsp;GiB VRAM, sm_89, 76 SMs, measured 460&nbsp;GB/s sequential read) under Windows 11 WDDM.</p><p><strong>Contents.</strong> One accepted upstream patch that removes two tensor copies the MTP drafter never reads (&minus;1,031&nbsp;MiB resident, +966 expert-cache slots, token-identical parity); the launch profiles that follow from it; the evaluation harnesses; and the complete body of positive and negative results &mdash; including falsified hypotheses and corrections to the campaign's own earlier conclusions.</p><p><strong>Headline verified results.</strong> Direct single-stream decode of 215.1&ndash;261.0&nbsp;tok/s (4.66&ndash;3.83&nbsp;ms/token) with 10,240/10,240 experts resident; 6-turn interactive decode of 213.7&nbsp;tok/s (4.68&nbsp;ms/token, 9,731/10,240 experts); 128K context with INT8 KV at 214.3&nbsp;tok/s (4.67&nbsp;ms/token, 8,755/10,240 experts, 5/5 needle retrieval); a zero-duplicate 46,620-token perplexity gate separating <code>UD-IQ2_S</code> from a full <code>UD-IQ1_M</code> swap (+4.00% PPL, z&nbsp;=&nbsp;+6.118); and 16-slot wide-window fleet scaling at 4K only.</p><p><strong>What is not included.</strong> No model weights, no engine binaries, and no third-party text corpora are redistributed. This deposit is documentation, machine-readable result artifacts, one source patch, and scripts. Upstream components remain under their own licenses; see <code>THIRD_PARTY_NOTICES.md</code>.</p><p><strong>Licensing.</strong> Code, patches, profiles and scripts are MIT. Documentation and result artifacts are CC&nbsp;BY&nbsp;4.0.</p>",
+  "creators": [
+    {
+      "name": "Inocencio, Lorenzo",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Niko1221 and the Strata contributors",
+      "type": "Other",
+      "affiliation": "Strata (upstream engine)"
+    }
+  ],
+  "keywords": [
+    "local LLM inference",
+    "Qwen4",
+    "mixture of experts",
+    "speculative decoding",
+    "multi-token prediction",
+    "GGUF",
+    "quantization",
+    "perplexity",
+    "RTX 4090",
+    "sm_89",
+    "CUDA",
+    "llama.cpp",
+    "inference optimization",
+    "reproducibility",
+    "negative results"
+  ],
+  "license": {
+    "id": "MIT"
+  },
+  "access_right": "open",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "relation": "isDerivedFrom",
+      "identifier": "https://github.com/Niko1221/Strata/commit/119f81f",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://github.com/SaltShakerer/strata-ada-opt-qwen4",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "relation": "references",
+      "identifier": "https://github.com/SaltShakerer/strata-ada-opt",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Research artifact provided as-is for reproducibility and citation. Companion study to SaltShakerer/strata-ada-opt (Inkling-2-Mini sm_89 optimization campaign) in the broader Strata Ada optimization research program. Built with documented multi-agent AI engineering and independent adversarial review assistance under author architectural and experimental direction. Zenodo archival and DOI registration are intentionally deferred at GitHub v1.0.0 release time. Zenodo's .zenodo.json schema takes a single license object for upload_type \"software\", so only the MIT licence is recorded in the license field here; this is a deposit-metadata constraint, not a change of terms. Prose documentation (*.md) and the results/ artifacts are licensed under CC BY 4.0 per LICENSE, while code, patches, profiles and scripts are MIT. The GGUF metadata for the evaluated models declares general.license = apache-2.0; no weights are deposited here."
+}

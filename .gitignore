@@ -1,0 +1,158 @@
+# =============================================================================
+# Qwen4-35B-A3B Ada Optimization Record -- .gitignore
+#
+# This repository publishes documentation, result artifacts, one source patch,
+# launch profiles and scripts. It must never carry model weights, engine
+# binaries, third-party corpora, credentials or machine-specific state.
+# See THIRD_PARTY_NOTICES.md section 7 for the boundary this file enforces.
+# =============================================================================
+
+# --- Model weights and model artifacts (never committed) --------------------
+*.gguf
+*.GGUF
+*.gguf.part
+*.safetensors
+*.sft
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.ninfer
+*.strata
+*.imatrix
+*.imatrix.gguf
+*.gguf.json
+expert-profile-*.bin
+pack-*/
+packs/
+
+# --- Engine and tool binaries ----------------------------------------------
+*.exe
+*.dll
+*.pdb
+*.lib
+*.so
+*.so.*
+*.dylib
+*.o
+*.obj
+*.a
+*.exp
+*.ilk
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.AppImage
+*.dmg
+*.msi
+
+# --- Build output ----------------------------------------------------------
+build/
+out/
+dist/
+bin/
+obj/
+CMakeFiles/
+CMakeCache.txt
+*.ninja
+compile_commands.json
+.cache/
+.cmake/
+
+# --- Python caches and bytecode --------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+
+# --- Logs, traces and profiling captures -----------------------------------
+*.log
+*.LOG
+# Keep curated, sanitized evidence logs archived under results/
+!results/**/*.log
+!results/**/*.out
+logs/
+*.etl
+*.ncu-rep
+*.nsys-rep
+*.sqlite
+*.db
+nsys*.json
+
+# --- Secrets and credentials -----------------------------------------------
+.env
+.env.*
+*.env
+!.env.example
+*secret*
+*Secret*
+*SECRET*
+*token*
+*Token*
+*TOKEN*
+!*.py
+!results/**/*token*
+!.gitignore
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials*
+credentials.json
+auth.json
+!.github/workflows
+
+# --- Machine-specific state and local session data -------------------------
+*.pid
+*.lock
+gpulock.json
+gpulock.lock
+!scripts/gpulock.py
+*.sock
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# --- Editor and IDE --------------------------------------------------------
+.vscode/
+.idea/
+*.code-workspace
+*.suo
+*.user
+
+# --- OS junk ---------------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+$RECYCLE.BIN/
+.Spotlight-V100
+.Trashes
+.DS_Store?
+
+# --- Local absolute-path leakage guards ------------------------------------
+# Files that capture raw machine state; publish curated copies instead.
+raw/
+work/
+runs/
+scratch/
+scratchpad/
+.conversation-spill/
+conversation-spill/

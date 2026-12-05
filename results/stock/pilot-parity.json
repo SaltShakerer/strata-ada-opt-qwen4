@@ -1,0 +1,213 @@
+{
+  "started": 1796437579,
+  "elapsed_s": 186.8,
+  "n_new": 8,
+  "stride": 1,
+  "ctx": 2048,
+  "mode": "normal",
+  "profiles": [
+    "fp16_auto"
+  ],
+  "summary": {
+    "fp16_auto": {
+      "compared": 0
+    }
+  },
+  "results": [
+    {
+      "prompt_index": 0,
+      "tag": "a197151f8a",
+      "text": "The quick brown fox jumps over the lazy dog. A well-designed storage engine",
+      "n_prompt": 15,
+      "profiles": {
+        "fp16_auto": {
+          "runs": [
+            {
+              "rc": 0,
+              "ids": [
+                1220,
+                381,
+                2858,
+                310,
+                3579,
+                411,
+                51797,
+                28750
+              ],
+              "stats": {
+                "prompt_n": 14,
+                "prefill_ms": 148.4,
+                "decode_ms": 54.3,
+                "decode_tok_s": 147.2,
+                "prefill_tok_s": 94.34,
+                "expert_slots": 10240,
+                "vram_free_mib": 529,
+                "drafts_accepted": 0,
+                "drafts_offered": 0,
+                "acceptance": 0.0,
+                "tokens_per_round": 1.0,
+                "session_up": true,
+                "output_ids": [
+                  1220,
+                  381,
+                  2858,
+                  310,
+                  3579,
+                  411,
+                  51797,
+                  28750
+                ],
+                "prompt_ids": [
+                  760,
+                  3841,
+                  13477,
+                  37550,
+                  33075,
+                  888,
+                  279,
+                  15217,
+                  5388,
+                  13,
+                  357,
+                  1575,
+                  66526,
+                  5638,
+                  4560
+                ]
+              },
+              "wall_s": 10.051308393478394,
+              "log": "C:\\Strata-Qwen4-Bench\\swarm\\delta\\raw\\parity-a197151f8a-fp16_auto-r0.log",
+              "elapsed_s": 10.1
+            },
+            {
+              "rc": 0,
+              "ids": [
+                1220,
+                381,
+                2858,
+                310,
+                3579,
+                411,
+                51797,
+                28750
+              ],
+              "stats": {
+                "prompt_n": 14,
+                "prefill_ms": 151.9,
+                "decode_ms": 49.9,
+                "decode_tok_s": 160.25,
+                "prefill_tok_s": 92.15,
+                "expert_slots": 10240,
+                "vram_free_mib": 570,
+                "drafts_accepted": 0,
+                "drafts_offered": 0,
+                "acceptance": 0.0,
+                "tokens_per_round": 1.0,
+                "session_up": true,
+                "output_ids": [
+                  1220,
+                  381,
+                  2858,
+                  310,
+                  3579,
+                  411,
+                  51797,
+                  28750
+                ],
+                "prompt_ids": [
+                  760,
+                  3841,
+                  13477,
+                  37550,
+                  33075,
+                  888,
+                  279,
+                  15217,
+                  5388,
+                  13,
+                  357,
+                  1575,
+                  66526,
+                  5638,
+                  4560
+                ]
+              },
+              "wall_s": 8.59888744354248,
+              "log": "C:\\Strata-Qwen4-Bench\\swarm\\delta\\raw\\parity-a197151f8a-fp16_auto-r1.log",
+              "elapsed_s": 8.6
+            }
+          ],
+          "continuation": {
+            "n_a": 8,
+            "n_b": 8,
+            "first_common": 8,
+            "identical_prefix": true,
+            "exact": true
+          },
+          "run_to_run_identical": true,
+          "self_compare_error": "C:\\Strata-Qwen4-Bench\\swarm\\delta\\work\\parity-a197151f8a-fp16_auto-r0.bin: short header",
+          "compare_error": "ValueError: C:\\Strata-Qwen4-Bench\\swarm\\delta\\work\\parity-a197151f8a-fp16_auto-r0.bin: short header"
+        }
+      },
+      "llama": {
+        "rc": 0,
+        "ids": [
+          1220,
+          381,
+          2858,
+          310,
+          3579,
+          411,
+          51797,
+          28750
+        ],
+        "wall_s": 7.746626853942871,
+        "log": "C:\\Strata-Qwen4-Bench\\swarm\\delta\\raw\\parity-a197151f8a-llama.log",
+        "cmd": [
+          "C:\\Strata-Qwen4-Bench\\swarm\\delta\\bin\\parity_dump.exe",
+          "-m",
+          "C:\\Strata-Qwen4-Bench\\models\\Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf",
+          "--tokens-file",
+          "C:\\Strata-Qwen4-Bench\\swarm\\delta\\work\\parity-a197151f8a-llama.llama.tokens.txt",
+          "--out",
+          "C:\\Strata-Qwen4-Bench\\swarm\\delta\\work\\parity-a197151f8a-llama-n8-s1.bin",
+          "-n",
+          "8",
+          "--stride",
+          "1",
+          "-ngl",
+          "99",
+          "--fa",
+          "auto",
+          "-ctk",
+          "f16",
+          "-ctv",
+          "f16",
+          "-c",
+          "2048"
+        ]
+      },
+      "tokenizer_check": {
+        "llama_ids": [
+          760,
+          3841,
+          13477,
+          37550,
+          33075,
+          888,
+          279,
+          15217,
+          5388,
+          13,
+          357,
+          1575,
+          66526,
+          5638,
+          4560
+        ],
+        "match": true,
+        "first_diff": null
+      }
+    }
+  ]
+}

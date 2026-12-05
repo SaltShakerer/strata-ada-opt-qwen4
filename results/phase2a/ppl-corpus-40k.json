@@ -1,0 +1,198 @@
+{
+ "files_scanned": 79,
+ "paras_considered": 924,
+ "fragments_kept": 423,
+ "paras_dup": 764,
+ "sources": [
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\alpha\\REPORT.md",
+   "fragments": 2
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\README.md",
+   "fragments": 5
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\beta\\REPORT.md",
+   "fragments": 6
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\BRIEF.md",
+   "fragments": 5
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\CORRECTION-WDDM.md",
+   "fragments": 3
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\delta\\REPORT.md",
+   "fragments": 3
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\epsilon\\REPORT.md",
+   "fragments": 9
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\escalations\\ESC-001-phase1.md",
+   "fragments": 2
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\eta\\REPORT.md",
+   "fragments": 20
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\FINDINGS.md",
+   "fragments": 2
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\gamma\\DESIGN-continuous-batching.md",
+   "fragments": 2
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\gamma\\REPORT.md",
+   "fragments": 14
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\REPORT.md",
+   "fragments": 21
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\AGENTS.md",
+   "fragments": 11
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\CHANGELOG.md",
+   "fragments": 153
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\CONTRIBUTING.md",
+   "fragments": 6
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\docs\\ARCHITECTURE.md",
+   "fragments": 2
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\docs\\CREDITS.md",
+   "fragments": 7
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\docs\\guides\\coding-agents.md",
+   "fragments": 3
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\docs\\guides\\fnt.md",
+   "fragments": 2
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\docs\\guides\\mac.md",
+   "fragments": 2
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\docs\\guides\\multi-gpu.md",
+   "fragments": 2
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\docs\\guides\\rtx-5090.md",
+   "fragments": 2
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\docs\\guides\\tqt.md",
+   "fragments": 2
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\docs\\guides\\tqv12.md",
+   "fragments": 3
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\docs\\MLX_BACKEND.md",
+   "fragments": 2
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\docs\\models\\dspine.md",
+   "fragments": 4
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\docs\\models\\inkling2.md",
+   "fragments": 7
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\docs\\MONITOR.md",
+   "fragments": 1
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\docs\\MONITOR_CONTRIBUTING.md",
+   "fragments": 4
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\docs\\reference\\formats.md",
+   "fragments": 7
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\docs\\reference\\options.md",
+   "fragments": 13
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\iota\\tqllm\\README.md",
+   "fragments": 5
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\phase1\\NOTES-phase1.md",
+   "fragments": 2
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\phase2\\CICB-BLUEPRINT.md",
+   "fragments": 11
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\phase2\\DECODE-ANATOMY.md",
+   "fragments": 7
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\phase2\\QUANT-AND-PLE.md",
+   "fragments": 4
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\RESERVE-SWEEP.md",
+   "fragments": 2
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\REVIEW-PROTOCOL.md",
+   "fragments": 2
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\reviews\\ADJUDICATION.md",
+   "fragments": 2
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\reviews\\done\\r-001-verdict.md",
+   "fragments": 19
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\reviews\\done\\r-002-verdict.md",
+   "fragments": 18
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\reviews\\done\\r-003-patches-review.md",
+   "fragments": 16
+  },
+  {
+   "path": "C:\\Strata-Qwen4-Bench\\swarm\\reviews\\done\\r-003-phase1-review.md",
+   "fragments": 8
+  }
+ ],
+ "out": "C:\\Strata-Qwen4-Bench\\swarm\\phase2a\\ppl-corpus-40k.txt",
+ "bytes": 148247,
+ "chars": 146125,
+ "tokens": 46620,
+ "target_tokens": 44000,
+ "paragraphs_used": 235,
+ "paragraphs_available": 423,
+ "paragraphs_rejected_overlap": 50,
+ "window_tokens": 13,
+ "windows_total": 46608,
+ "windows_duplicated": 0,
+ "novel": true,
+ "scored_by_c512_chunks64": 32768,
+ "margin_vs_scored": 13852
+}

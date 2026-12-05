@@ -1,0 +1,11 @@
+[
+ {
+  "arm": "w1",
+  "rep": 0,
+  "env": {
+   "STRATA_CICB_WINDOWS": "1"
+  },
+  "ram_gib": 17.18,
+  "failed": "server exited rc=1"
+ }
+]

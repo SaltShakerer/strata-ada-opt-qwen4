@@ -1,0 +1,18 @@
+[
+  {
+    "tag": "arena",
+    "ram_before": 14.68,
+    "peak_ws": 13.54,
+    "peak_private": 27.12,
+    "ram_min": 1.27,
+    "arena": true
+  },
+  {
+    "tag": "mmap",
+    "ram_before": 14.76,
+    "peak_ws": 13.57,
+    "peak_private": 16.87,
+    "ram_min": 1.17,
+    "arena": true
+  }
+]

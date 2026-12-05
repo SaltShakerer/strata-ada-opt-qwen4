@@ -1,0 +1,31 @@
+[
+ {
+  "prompt_target": 4200,
+  "ok": true,
+  "err": null,
+  "server_alive_after": true,
+  "cuda_coop_too_large": false,
+  "wall_s": 2.0,
+  "prompt_n": 4396,
+  "decode_tok_s": 158.59382158748892,
+  "verdict": "ok"
+ },
+ {
+  "prompt_target": 4800,
+  "ok": false,
+  "err": "[WinError 10054] An existing connection was forcibly closed by the remote host",
+  "server_alive_after": true,
+  "cuda_coop_too_large": true,
+  "wall_s": 8.3,
+  "verdict": "CRASH (cooperative launch)"
+ },
+ {
+  "prompt_target": 5300,
+  "ok": false,
+  "err": "[WinError 10054] An existing connection was forcibly closed by the remote host",
+  "server_alive_after": true,
+  "cuda_coop_too_large": true,
+  "wall_s": 8.1,
+  "verdict": "CRASH (cooperative launch)"
+ }
+]

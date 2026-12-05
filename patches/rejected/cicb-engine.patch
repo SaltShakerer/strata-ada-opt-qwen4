@@ -1,0 +1,105 @@
+cicb-engine.patch
+=================
+Worker 3 (Qwen4-35B-A3B Ada campaign, swarm/phase2). Read swarm/phase2/CICB-BLUEPRINT.md sections 1 and 2.2.
+
+Target : src/strata/engine/src/program/generate.cpp   (engine 0.1.74, upstream 119f81f)
+Apply  : cd C:\Strata-Qwen4-Bench ; git apply -p1 swarm/patches/cicb-engine.patch
+Status : verified with `git apply --check` and `git apply` against a pristine copy of the file.
+         NOT compiled and NOT run (Worker 1 owns the GPU and the build tree).
+
+WHY
+---
+read_part (generate.cpp:21447) already reads a prompt one chunk at a time and already runs
+batch_step() at every chunk boundary (generate.cpp:22092-22099). What it charges is
+STRATA_BATCH_DECODE_SHARE (default 0.5): HALF THE CHUNK'S WALL TIME, given to the decode. That is
+gamma's measured 38 % decode tax (144.9 -> 89.0 tok/s, raw/overlap.json), and the arithmetic
+closes on both sides:
+
+  decode duty cycle  = 1 / (1 + 0.5) = 0.67x   ; measured 0.62x
+  reader stretch     = 1 + 0.5 per boundary    ; measured 2857 -> 3584 ms for one boundary
+
+So the tax is this share, not GPU contention. A window at ctx 16K costs 19.73 ms at 8 slots and
+33.79 ms at 16 (raw/wide-decode.json): one window per boundary is ~1.3 % of a 2.6 s chunk instead
+of 50 %. A bounded window COUNT is the dimension that does not grow with the chunk; a share is a
+duration, so it scales with it - which is why this is not just "set DECODE_SHARE small".
+
+PARITY
+------
+batch_step builds its window from the ACTIVE slots only (generate.cpp:17724-17747), and a row's
+verdict depends on (token, position, that slot's K/V) - nothing on what the GPU ran before the
+window. Changing WHEN windows run therefore changes no slot's tokens. The prompt side is not
+touched: this patch edits only the batch_step branch of the boundary loop, never run()/read_part's
+read, so the GDN/QSA/PLE state proof in CICB-BLUEPRINT.md section 1 (invariants I0-I7) holds
+unchanged.
+
+The patch is INERT: with STRATA_CICB_WINDOWS unset the new branch is not taken and the old block
+runs byte for byte.
+
+SETTINGS
+--------
+  STRATA_CICB_WINDOWS unset / < 0   STRATA_BATCH_DECODE_SHARE x piece time   (today, unchanged)
+  STRATA_CICB_WINDOWS=1            one window per boundary: the target policy
+  STRATA_CICB_WINDOWS=4            a sweep point; pick the smallest N that holds >= 0.95x decode
+  STRATA_CICB_WINDOWS=0            no decode between chunks (same as STRATA_BATCH_DECODE_SHARE=0)
+
+ACCEPT (CICB-BLUEPRINT.md section 5.3)
+--------------------------------------
+  C1 reproduce 0.62x / 1.25x at defaults; C2 STRATA_CICB_WINDOWS=1 must give decoder >= 0.95x solo
+  and reader <= 1.05x solo; C5 expert hit rate must stay 100 % and pcie_share ~0.0.
+
+NOT INCLUDED, ON PURPOSE
+------------------------
+The threaded read (STRATA_BATCH_CONCURRENT_READ, :21595) needs --no-prefill-borrow (:21600) and
+measured flat (gamma section 4: 2454 tok/s). A BOPEN/BREAD resumable read needs the whole request
+handler's locals promoted out of one stack frame (CICB-BLUEPRINT.md 2.3) - not a minimal patch.
+This is the part that is provably safe.
+
+diff --git a/src/strata/engine/src/program/generate.cpp b/src/strata/engine/src/program/generate.cpp
+index d8fcd1e..778331a 100644
+--- a/src/strata/engine/src/program/generate.cpp
++++ b/src/strata/engine/src/program/generate.cpp
+@@ -21421,6 +21421,17 @@ int main(int argc, char** argv) {
+                 const char* v = std::getenv("STRATA_BATCH_DECODE_SHARE");
+                 return v != nullptr ? std::max(0.0, std::atof(v)) : 0.5;
+             }();
++            // STRATA_CICB_WINDOWS=N (continuous batching, research): the decode between two prompt chunks is N batch
++            // windows, not a share of the chunk's time.  The share above charges the decode half of every chunk; one
++            // window at ctx 16K costs 19.7 ms at 8 slots and 33.8 ms at 16 (raw/wide-decode.json), ~1 % of a 2.6 s
++            // 8K chunk.  Unset or < 0: the share (today's behaviour).  0: no decode between chunks (as
++            // STRATA_BATCH_DECODE_SHARE=0).  A window's rows depend only on the active slots, never on what ran
++            // before it, so every slot's tokens are the same either way - only the schedule changes (see
++            // swarm/phase2/CICB-BLUEPRINT.md, sections 1 and 2.2).
++            static const int cicb_windows = [] {
++                const char* v = std::getenv("STRATA_CICB_WINDOWS");
++                return v != nullptr && v[0] != '\0' ? std::atoi(v) : -1;
++            }();
+             bool batch_fatal = false;
+             int64_t il_parts = 0;   // the slots' windows run between this prompt's chunks
+             double il_ms = 0;
+@@ -22089,6 +22100,26 @@ int main(int argc, char** argv) {
+                                      std::chrono::duration<double, std::milli>(Clock::now() - td).count());
+                         continue;
+                     }
++                    if (cicb_windows >= 0) {   // STRATA_CICB_WINDOWS: a bounded number of windows, not a share of the chunk
++                        if (cicb_windows == 0 || !batch_on()) continue;
++                        const auto td = Clock::now();
++                        in_prompt_read = true;
++                        int ran = 0;
++                        for (int w = 0; w < cicb_windows; ++w) {
++                            if (!batch_on()) break;
++                            if (!batch_step()) { in_prompt_read = false; batch_fatal = true; e = "a batch window failed"; return false; }
++                            ++ran;
++                        }
++                        in_prompt_read = false;
++                        ++il_parts;
++                        il_ms += std::chrono::duration<double, std::milli>(Clock::now() - td).count();
++                        if (trace) {
++                            std::fprintf(stderr, "strata trace: prompt chunk to %lld, then the slots decoded %.0f ms (%d window(s))\n",
++                                         (long long) q, std::chrono::duration<double, std::milli>(Clock::now() - td).count(), ran);
++                            std::fflush(stderr);
++                        }
++                        continue;
++                    }
+                     if (decode_share <= 0.0 || !batch_on()) continue;
+                     const double budget = decode_share * std::chrono::duration<double, std::milli>(Clock::now() - tq).count();
+                     const auto td = Clock::now();

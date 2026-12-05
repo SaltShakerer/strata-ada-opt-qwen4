@@ -1,0 +1,74 @@
+[
+  {
+    "arm": "shipped(512)",
+    "run": "shipped_512-0",
+    "slots": 9580,
+    "decode": 284.16,
+    "prefill": 760.23,
+    "ttft": 578.7,
+    "vram_peak": 13949.0,
+    "ram_min": 1.4,
+    "arena": true,
+    "streamed": 560
+  },
+  {
+    "arm": "full(0)",
+    "run": "full_0-0",
+    "slots": 10054,
+    "decode": 327.36,
+    "prefill": 832.24,
+    "ttft": 525.9,
+    "vram_peak": 14573.0,
+    "ram_min": 1.32,
+    "arena": true,
+    "streamed": 292
+  },
+  {
+    "arm": "shipped(512)",
+    "run": "shipped_512-1",
+    "slots": 9575,
+    "decode": 298.63,
+    "prefill": 801.34,
+    "ttft": 541.5,
+    "vram_peak": 13943.0,
+    "ram_min": 1.45,
+    "arena": true,
+    "streamed": 563
+  },
+  {
+    "arm": "full(0)",
+    "run": "full_0-1",
+    "slots": 10081,
+    "decode": 308.54,
+    "prefill": 751.16,
+    "ttft": 574.5,
+    "vram_peak": 14485.0,
+    "ram_min": 1.5,
+    "arena": true,
+    "streamed": 282
+  },
+  {
+    "arm": "shipped(512)",
+    "run": "shipped_512-2",
+    "slots": 9575,
+    "decode": 285.78,
+    "prefill": 810.35,
+    "ttft": 541.6,
+    "vram_peak": 13919.0,
+    "ram_min": 1.16,
+    "arena": true,
+    "streamed": 563
+  },
+  {
+    "arm": "full(0)",
+    "run": "full_0-2",
+    "slots": 10054,
+    "decode": 333.61,
+    "prefill": 798.56,
+    "ttft": 540.8,
+    "vram_peak": 14455.0,
+    "ram_min": 1.57,
+    "arena": true,
+    "streamed": 292
+  }
+]

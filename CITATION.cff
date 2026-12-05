@@ -1,0 +1,87 @@
+cff-version: 1.2.0
+message: "If you use this optimization record or the accepted patch in your work, please cite it using the metadata below."
+type: software
+title: "Qwen4-35B-A3B Ada Optimization Campaign Record"
+version: 1.0.0
+date-released: "2026-12-05"
+abstract: >-
+  A reproducible optimization and measurement record for serving Qwen4-35B-A3B
+  (Unsloth Dynamic 2.0 GGUF, UD-IQ2_S and UD-IQ1_M) with the Strata inference
+  engine (v0.2.26, engine 0.1.74) on a single NVIDIA GeForce RTX 4090 Laptop GPU
+  (16 GiB VRAM, sm_89, 76 SMs) under Windows 11 WDDM. The record contains one
+  accepted upstream patch that eliminates two dead tensor copies from the MTP
+  drafter sidecar (-1,031 MiB resident, +966 expert-cache slots, token-identical
+  parity), the launch profiles that follow from it, and the full set of positive
+  and negative results behind them, including falsified hypotheses and corrected
+  earlier conclusions. Headline verified results are direct single-stream decode
+  of 215.1-261.0 tok/s (4.66-3.83 ms/token) with 10,240/10,240 experts resident,
+  6-turn interactive decode of 213.7 tok/s (4.68 ms/token, 9,731/10,240 slots),
+  128K context with INT8 KV at 214.3 tok/s (4.67 ms/token, 8,755/10,240 slots,
+  5/5 needles), and a zero-duplicate 40K-token perplexity gate separating
+  UD-IQ2_S from UD-IQ1_M (+4.00% PPL, z=+6.118). No model weights or engine
+  binaries are redistributed.
+authors:
+  - family-names: Inocencio
+    given-names: Lorenzo
+    alias: SaltShakerer
+license:
+  # Dual-licence split, per LICENSE: MIT covers code, patches, profiles and
+  # evaluation scripts; CC-BY-4.0 covers documentation and results/ artifacts.
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - local LLM inference
+  - Qwen4
+  - mixture of experts
+  - MoE
+  - speculative decoding
+  - MTP
+  - GGUF
+  - quantization
+  - perplexity
+  - RTX 4090
+  - Ada
+  - sm_89
+  - CUDA
+  - llama.cpp
+  - inference optimization
+  - benchmarking
+  - reproducibility
+  - negative results
+repository-code: "https://github.com/SaltShakerer/strata-ada-opt-qwen4"
+url: "https://github.com/SaltShakerer/strata-ada-opt-qwen4"
+references:
+  - type: software
+    title: "Ada SM89 Memory-Hierarchy, Shared-Prefix, and Selective SWA KV Optimizations for Looped MoE LLM Inference (Inkling-2-Mini on 16 GiB GDDR6)"
+    version: "2.0.0"
+    authors:
+      - family-names: Inocencio
+        given-names: Lorenzo
+        alias: SaltShakerer
+    repository-code: "https://github.com/SaltShakerer/strata-ada-opt"
+    license: MIT
+    notes: >-
+      Companion repository in the same broader Strata Ada (sm_89) inference
+      optimization research program, targeting Inkling-2-Mini on
+      Niko1221/Strata@03bb4f4.
+  - type: software
+    title: "Strata"
+    version: "0.2.26"
+    authors:
+      - name: "Niko1221 and the Strata contributors"
+    repository-code: "https://github.com/Niko1221/Strata"
+    commit: "119f81f"
+    license: MIT
+    notes: >-
+      Upstream inference engine this campaign optimized and patched. Base commit
+      for the accepted patch is 119f81f (Strata v0.2.26, engine 0.1.74).
+  - type: software
+    title: "llama.cpp"
+    authors:
+      - name: "The ggml authors"
+    repository-code: "https://github.com/ggml-org/llama.cpp"
+    license: MIT
+    notes: >-
+      Independent differential reference. llama-perplexity supplied the PPL
+      anchor and llama-tokenize supplied the token ids used to prove the
+      evaluation corpus contains zero duplicated token windows.

@@ -1,0 +1,62 @@
+[
+  {
+    "clients": 1,
+    "ok": 1,
+    "wall_s": 13.037,
+    "tokens": 35,
+    "aggregate_tok_s": 2.7,
+    "per_slot_tok_s_median": 41.2,
+    "ttft_ms_median": 12185.0,
+    "prefill_s_total": 12.163,
+    "decode_s_total": 0.85,
+    "prefill_share": 0.933,
+    "decode_parallelism": 0.07,
+    "prompt_tokens_median": 8007,
+    "tokens_per_round_median": null
+  },
+  {
+    "clients": 2,
+    "ok": 2,
+    "wall_s": 533.224,
+    "tokens": 64,
+    "aggregate_tok_s": 0.1,
+    "per_slot_tok_s_median": 0.3,
+    "ttft_ms_median": 344333.0,
+    "prefill_s_total": 438.561,
+    "decode_s_total": 348.447,
+    "prefill_share": 0.822,
+    "decode_parallelism": 0.65,
+    "prompt_tokens_median": 8007.0,
+    "tokens_per_round_median": null
+  },
+  {
+    "clients": 4,
+    "ok": 4,
+    "wall_s": 320.917,
+    "tokens": 134,
+    "aggregate_tok_s": 0.4,
+    "per_slot_tok_s_median": 4.1,
+    "ttft_ms_median": 310703.0,
+    "prefill_s_total": 296.803,
+    "decode_s_total": 143.187,
+    "prefill_share": 0.925,
+    "decode_parallelism": 0.45,
+    "prompt_tokens_median": 8007.0,
+    "tokens_per_round_median": null
+  },
+  {
+    "clients": 8,
+    "ok": 8,
+    "wall_s": 28.467,
+    "tokens": 261,
+    "aggregate_tok_s": 9.2,
+    "per_slot_tok_s_median": 17.4,
+    "ttft_ms_median": 15548.0,
+    "prefill_s_total": 26.046,
+    "decode_s_total": 13.674,
+    "prefill_share": 0.915,
+    "decode_parallelism": 0.48,
+    "prompt_tokens_median": 8007.0,
+    "tokens_per_round_median": null
+  }
+]

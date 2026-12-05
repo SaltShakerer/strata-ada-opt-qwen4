@@ -1,0 +1,181 @@
+{
+  "arm": "hyb_lkoff",
+  "suite": "longctx",
+  "lengths": [
+    131072
+  ],
+  "kv": "int8",
+  "reps": 1,
+  "warmup": 1,
+  "rows": [
+    {
+      "length": 131072,
+      "rep": 0,
+      "seed": 33554497,
+      "est_tokens": 122541,
+      "chars": 466749,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-131072-r0.txt",
+      "novelty": {
+        "windows": 4861,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 122563,
+        "cache_n": 0,
+        "ttft_s": 35.284,
+        "wall_s": 35.337,
+        "prompt_ms": 35196.7,
+        "prefill_tok_s": 3482.2,
+        "decode_tok_s": 134.2,
+        "ms_per_round": 7.45,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 122563,
+      "vram_free_mib": 1759,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 122559,
+        "cache_reused_pct": 109427.7,
+        "ttft_ms": 393,
+        "wall_s": 2.282,
+        "prompt_ms": 348.4,
+        "decode_ms": 1895.1,
+        "decode_tok_s": 135.1,
+        "ms_per_round": 7.403,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 256
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-X3215": true,
+          "TRB-X3432": true,
+          "TRB-I8284": true,
+          "TRB-Q3660": true,
+          "TRB-G4555": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The user wants the maintenance codes for five turbines. Let me find them in the log.\n\n1. \"The maintenance code for turbine TRB-X3215 is 948985.\"\n2. \"The maintenance code for turbine TRB-X3432 is 851646.\"\n3. \"The maintenance code for turbine TRB-I8284 is 503678.\"\n4. \"The maintenance code for turbine TRB-Q3660 is 146318.\"\n5. \"The maintenance code for turbine TRB-G4555 is 715298.\"\n\nLet me double-check each by scanning the text.\n\n- \"The maintenance code for turbine TRB-X3215 is 948985.\" — yes, found near \"A hollow fluctuation in the gearbox was traced to coupler C7164\".\n- \"The maintenance code for"
+      },
+      "clean": true,
+      "engine": "qwen4-hybrid",
+      "warmup": true,
+      "arm": "hyb_lkoff",
+      "warm_draft": {
+        "draft_n": 0,
+        "draft_n_accepted": 0,
+        "acceptance": null
+      },
+      "expert_slots": 9887
+    },
+    {
+      "length": 131072,
+      "rep": 1,
+      "seed": 33554505,
+      "est_tokens": 122400,
+      "chars": 466733,
+      "doc_path": "C:\\Strata-Qwen4-Bench\\swarm\\bench3way\\work\\longctx-131072-r1.txt",
+      "novelty": {
+        "windows": 4861,
+        "duplicates": 0,
+        "novel": true,
+        "window_chars": 96
+      },
+      "cold": {
+        "prompt_n": 122422,
+        "cache_n": 0,
+        "ttft_s": 34.488,
+        "wall_s": 34.538,
+        "prompt_ms": 34412.1,
+        "prefill_tok_s": 3557.5,
+        "decode_tok_s": 141.1,
+        "ms_per_round": 7.088,
+        "tpr": 1.0
+      },
+      "occupied_tokens": 122422,
+      "vram_free_mib": 1759,
+      "warm": {
+        "prompt_n": 112,
+        "cache_n": 122418,
+        "cache_reused_pct": 109301.8,
+        "ttft_ms": 424,
+        "wall_s": 1.704,
+        "prompt_ms": 376.5,
+        "decode_ms": 1286.5,
+        "decode_tok_s": 135.3,
+        "ms_per_round": 7.394,
+        "tpr": 1.0,
+        "rounds": null,
+        "rounds_source": "single-stream (1 token/round by construction)",
+        "gen_n": 174
+      },
+      "retrieval": {
+        "hits": {
+          "TRB-R4843": true,
+          "TRB-F2740": true,
+          "TRB-N2518": true,
+          "TRB-Y6052": true,
+          "TRB-T5141": true
+        },
+        "n_hits": 5,
+        "n": 5,
+        "accuracy": 1.0,
+        "reply_head": "The log contains maintenance codes for turbines:\n- TRB-R4843 is 567513\n- TRB-F2740 is 759763\n- TRB-N2518 is 320399\n- TRB-Y6052 is 633551\n- TRB-T5141 is 405596TRB-R4843: 567513\nTRB-F2740: 759763\nTRB-N2518: 320399\nTRB-Y6052: 633551\nTRB-T5141: 405596"
+      },
+      "clean": true,
+      "engine": "qwen4-hybrid",
+      "warmup": false,
+      "arm": "hyb_lkoff",
+      "warm_draft": {
+        "draft_n": 0,
+        "draft_n_accepted": 0,
+        "acceptance": null
+      },
+      "expert_slots": 9887
+    }
+  ],
+  "metrics_before": {
+    "vram_free_mib": 985,
+    "expert_slots": 9887,
+    "expert_cache_mib": 8913,
+    "kv": "int8",
+    "spec": 2,
+    "drafting_note": ""
+  },
+  "metrics_after": {
+    "vram_free_mib": 985,
+    "expert_slots": 9887,
+    "expert_cache_mib": 8913,
+    "kv": "int8",
+    "spec": 2,
+    "drafting_note": ""
+  },
+  "expert_slots": 9887,
+  "engines_after_stop": {},
+  "table": [
+    {
+      "length": 131072,
+      "status": "1 reps",
+      "occupied_tokens": 122422,
+      "warm_ttft_ms": 424,
+      "decode_tok_s": 135.3,
+      "decode_worst": 135.3,
+      "ms_per_round": 7.394,
+      "ms_per_round_worst": 7.394,
+      "tpr": 1.0,
+      "prefill_tok_s": 3557.5,
+      "cache_reused_pct": 109301.8,
+      "accuracy": 1.0,
+      "n_hits": 5,
+      "vram_free_mib": 1759,
+      "expert_slots": 9887,
+      "acceptance": null,
+      "draft_n": 0
+    }
+  ]
+}

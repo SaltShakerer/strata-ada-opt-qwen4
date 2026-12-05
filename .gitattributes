@@ -1,0 +1,4 @@
+# Preserve exact byte contents for checksummed primary artifacts and unified patches
+# so SHA256SUMS verification and `git apply` succeed identically on Windows, macOS, and Linux.
+results/** -text
+patches/** -text

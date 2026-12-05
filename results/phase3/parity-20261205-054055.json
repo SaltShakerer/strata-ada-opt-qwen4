@@ -1,0 +1,127 @@
+{
+  "suite": "parity",
+  "stamp": "20261205-054055",
+  "comparisons": {
+    "q6_1_vs_q6_0": {
+      "a": "hyb_q6_0",
+      "b": "hyb_q6_1",
+      "per_prompt": {
+        "prose": {
+          "identical": false,
+          "first_divergence": 0,
+          "chars_a": 304,
+          "chars_b": 321,
+          "a_head": "our precise sentences.\n\nKey points: WAL appends redo records (before/after image",
+          "b_head": "our precise sentences.\n\nKey points: WAL records intent (redo/undo) before data p"
+        },
+        "code": {
+          "identical": false,
+          "first_divergence": 0,
+          "chars_a": 225,
+          "chars_b": 225,
+          "a_head": "rint the result. Output only the code.\n\nSo I need",
+          "b_head": "rint the result. Output only the code.\n\nI need to"
+        },
+        "agentic": {
+          "identical": false,
+          "first_divergence": 0,
+          "chars_a": 133,
+          "chars_b": 216,
+          "a_head": " 45 = 540.\n\nReply with final number only.540",
+          "b_head": " 45 = 540.\n\nReply with final number only: 540.\n\nBut wait \u2014 should I be careful? "
+        }
+      },
+      "bitwise_identical": false
+    }
+  },
+  "arms": {
+    "hyb_q6_0": {
+      "arm": "hyb_q6_0",
+      "tag": "hyb_q6_0",
+      "reps": 3,
+      "prompts": {
+        "prose": {
+          "texts": [
+            "The user wants exactly four sentences explaining how WAL makes commit path crash-consistent. No preamble. Let me write four precise sentences.\n\nKey points: WAL appends redo records (before/after images, LSNs) to a durable append-only log before applying changes to data pages; fsync the log record before",
+            "The user wants exactly four sentences explaining how WAL makes commit path crash-consistent. No preamble. Let me write four precise sentences.\n\nKey points: WAL appends redo records (before/after images, LSNs) to a durable append-only log before applying changes to data pages; fsync the log record before",
+            "The user wants exactly four sentences explaining how WAL makes commit path crash-consistent. No preamble. Let me write four precise sentences.\n\nKey points: WAL appends redo records (before/after images, LSNs) to a durable append-only log before applying changes to data pages; fsync the log record before"
+          ],
+          "identical": true,
+          "chars": 304
+        },
+        "code": {
+          "texts": [
+            "The user wants a Python function `stable_partition(xs, pred)` returning (true_part, false_part) preserving order, then call it once on [3,1,4,1,5,9,2,6] with pred=is_even and print the result. Output only the code.\n\nSo I need",
+            "The user wants a Python function `stable_partition(xs, pred)` returning (true_part, false_part) preserving order, then call it once on [3,1,4,1,5,9,2,6] with pred=is_even and print the result. Output only the code.\n\nSo I need",
+            "The user wants a Python function `stable_partition(xs, pred)` returning (true_part, false_part) preserving order, then call it once on [3,1,4,1,5,9,2,6] with pred=is_even and print the result. Output only the code.\n\nSo I need"
+          ],
+          "identical": true,
+          "chars": 225
+        },
+        "agentic": {
+          "texts": [
+            "The user gives a protocol with results already provided. unit_price 12, quantity 45. 12 * 45 = 540.\n\nReply with final number only.540",
+            "The user gives a protocol with results already provided. unit_price 12, quantity 45. 12 * 45 = 540.\n\nReply with final number only.540",
+            "The user gives a protocol with results already provided. unit_price 12, quantity 45. 12 * 45 = 540.\n\nReply with final number only.540"
+          ],
+          "identical": true,
+          "chars": 133
+        }
+      },
+      "clean": true,
+      "model": "qwen4-hybrid",
+      "metrics": {
+        "vram_free_mib": 2007,
+        "expert_slots": 10240,
+        "expert_cache_mib": 9232,
+        "kv": "fp16",
+        "spec": 2,
+        "drafting_note": ""
+      }
+    },
+    "hyb_q6_1": {
+      "arm": "hyb_q6_1",
+      "tag": "hyb_q6_1",
+      "reps": 3,
+      "prompts": {
+        "prose": {
+          "texts": [
+            "The user wants exactly four sentences explaining how WAL makes commit path crash-consistent. No preamble. Let me write four precise sentences.\n\nKey points: WAL records intent (redo/undo) before data pages are modified; commit is made durable by fsync of the log record before the transaction is acknowledged; on recovery,",
+            "The user wants exactly four sentences explaining how WAL makes commit path crash-consistent. No preamble. Let me write four precise sentences.\n\nKey points: WAL records intent (redo/undo) before data pages are modified; commit is made durable by fsync of the log record before the transaction is acknowledged; on recovery,",
+            "The user wants exactly four sentences explaining how WAL makes commit path crash-consistent. No preamble. Let me write four precise sentences.\n\nKey points: WAL records intent (redo/undo) before data pages are modified; commit is made durable by fsync of the log record before the transaction is acknowledged; on recovery,"
+          ],
+          "identical": true,
+          "chars": 321
+        },
+        "code": {
+          "texts": [
+            "The user wants a Python function `stable_partition(xs, pred)` returning (true_part, false_part) preserving order, then call it once on [3,1,4,1,5,9,2,6] with pred=is_even and print the result. Output only the code.\n\nI need to",
+            "The user wants a Python function `stable_partition(xs, pred)` returning (true_part, false_part) preserving order, then call it once on [3,1,4,1,5,9,2,6] with pred=is_even and print the result. Output only the code.\n\nI need to",
+            "The user wants a Python function `stable_partition(xs, pred)` returning (true_part, false_part) preserving order, then call it once on [3,1,4,1,5,9,2,6] with pred=is_even and print the result. Output only the code.\n\nI need to"
+          ],
+          "identical": true,
+          "chars": 225
+        },
+        "agentic": {
+          "texts": [
+            "The user gives a protocol with results already provided. unit_price 12, quantity 45. 12 * 45 = 540.\n\nReply with final number only: 540.\n\nBut wait \u2014 should I be careful? The task says compute total value. The protocol",
+            "The user gives a protocol with results already provided. unit_price 12, quantity 45. 12 * 45 = 540.\n\nReply with final number only: 540.\n\nBut wait \u2014 should I be careful? The task says compute total value. The protocol",
+            "The user gives a protocol with results already provided. unit_price 12, quantity 45. 12 * 45 = 540.\n\nReply with final number only: 540.\n\nBut wait \u2014 should I be careful? The task says compute total value. The protocol"
+          ],
+          "identical": true,
+          "chars": 216
+        }
+      },
+      "clean": true,
+      "model": "qwen4-hybrid",
+      "metrics": {
+        "vram_free_mib": 2327,
+        "expert_slots": 10240,
+        "expert_cache_mib": 9232,
+        "kv": "fp16",
+        "spec": 2,
+        "drafting_note": ""
+      }
+    }
+  }
+}

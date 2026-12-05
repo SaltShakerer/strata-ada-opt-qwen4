@@ -1,0 +1,18 @@
+[
+ {
+  "arm": "base",
+  "rep": 0,
+  "env": {},
+  "ram_gib": 18.27,
+  "failed": "server exited rc=1"
+ },
+ {
+  "arm": "w1",
+  "rep": 0,
+  "env": {
+   "STRATA_CICB_WINDOWS": "1"
+  },
+  "ram_gib": 18.28,
+  "failed": "server exited rc=1"
+ }
+]
