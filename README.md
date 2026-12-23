@@ -1,3 +1,14 @@
+> **Archived & Consolidated into AdaStack (`SaltShakerer/adabackend`)**
+>
+> This repository has been superseded by the canonical **AdaStack** repository:
+> **[https://github.com/SaltShakerer/adabackend](https://github.com/SaltShakerer/adabackend)**
+>
+> All contents, SHA-256-verified results, patches, scripts, and documentation from this campaign are preserved under:
+> [`research/campaigns/qwen4-ada-opt/`](https://github.com/SaltShakerer/adabackend/tree/master/research/campaigns/qwen4-ada-opt)
+>
+> This repository remains archived in read-only form to preserve its original commit history, tag `v1.0.0`, release, and citations.
+
+---
 # Qwen4-35B-A3B Ada (`sm_89`) Optimization Campaign (`strata-ada-opt-qwen4`)
 
 > **Release Status:** **Archived Research & Engineering Artifact (`v1.0.0`)** — Published as-is for technical reference, reproducibility, and academic/portfolio citation. This is not an actively supported consumer product and carries no ongoing support or maintenance commitments. Zenodo archival and DOI registration are intentionally deferred.  
